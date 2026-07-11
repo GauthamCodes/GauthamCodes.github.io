@@ -1,13 +1,628 @@
 ---
-// Index page — Phase 0: empty shell inside the Base layout.
-// Sections (hero, systems index, field note, TTDW, publication, spec table,
-// log, archive, info, contact) arrive in Phase 1 per PORTFOLIO_SPEC.md §5.
+// Index page — Phase 1: static sections per PORTFOLIO_SPEC.md §5.
+// No Interaction A (preview panel — Phase 3) or B (Coco graph — Phase 2).
+// Copy voice: engineer's field notes. All copy verbatim from the spec.
+import { getCollection } from "astro:content"
 import Base from "../layouts/Base.astro"
+import site from "../content/site.json"
+
+const systems = (await getCollection("systems", ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.index.localeCompare(b.data.index)
+)
+
+// §5.5 Things That Didn't Work — final copy (approved).
+const ttdw = [
+  {
+    head: "THE TOPICS DISAPPEARED.",
+    body: "After migrating to ROS 2 Jazzy and Gazebo Harmonic, `ros2 topic list` returned nothing. The robot was fine; my mental model of the sim–ROS bridge wasn't.",
+    href: "/systems/coco/",
+    label: "Coco Robot",
+  },
+  {
+    head: "THE MODEL RAN. IT DETECTED NOTHING.",
+    body: "The dashboard's TFLite inference was silently wrong until I matched the model's real contract: grayscale, 96×96, INT8, softmax.",
+    href: "/systems/paamb/",
+    label: "PAAMB",
+  },
+  {
+    head: "THE BUS LIED.",
+    body: "Six daisy-chained serial-bus servos, intermittent faults, no microcontroller to blame. Debugging happened at the protocol level.",
+    href: "/systems/lerobot/",
+    label: "LeRobot arm",
+  },
+  {
+    head: "ONE ARDUINO WASN'T ENOUGH FOR ONE HAND.",
+    body: "The bionic hand's first power architecture browned out under the full actuator load. The fix wasn't code: the servo class changed (MG998-class → SG-series) and the system split across two Arduino boards.",
+    href: "/#archive",
+    label: "Bionic Hand (Archive)",
+  },
+]
+
+// §5.7 Systems I Work With — spec-sheet rows, verbatim.
+const specSheet = [
+  ["ROBOT MIDDLEWARE", "ROS 2 (Humble, Jazzy) — nodes, launch, TF2, ros2_control, Nav2, SLAM Toolbox"],
+  ["SIMULATION", "Gazebo (Classic → Harmonic migration), URDF/xacro from CAD meshes, ros_gz_bridge"],
+  ["PERCEPTION", "OpenCV, TFLite / Edge Impulse (FOMO, MobileNetV2), YOLOv8 (training/eval)"],
+  ["EMBEDDED", "ESP32, Arduino, PIC16F877A — I2C, SPI, UART, serial-bus servos, PCA9685"],
+  ["LANGUAGES", "Python (primary), Embedded C/C++, MATLAB"],
+  ["MECHANICAL", "Fusion 360, SolidWorks, FEA, FDM 3D printing"],
+  ["BACKEND & AI", "Flask, FastAPI, LangGraph, local inference (Ollama)"],
+  ["ENVIRONMENT", "Ubuntu 24.04, Git, dual-boot workflow, GitHub Actions"],
+]
 ---
 
 <Base>
-  <h1 class="sr-only">Gautham Anil — Robotics Software Engineer</h1>
-  <!-- Phase 1: §5.1 hero · §5.2 systems index · §5.4 field note · §5.5 TTDW
-       · §5.6 publication · §5.7 systems-i-work-with · §5.8 log · §5.9 archive
-       · §5.10 info · §5.11 contact -->
+  <!-- ═══ §5.1 HERO ═══════════════════════════════════════════════════ -->
+  <section class="hero graph-paper" aria-labelledby="hero-heading">
+    <div class="container grid-12 hero-grid">
+      <div class="hero-left">
+        <p class="mono hero-eyebrow enter">
+          <span class="mono-500">GAUTHAM ANIL</span>
+          <span class="hero-status"><span class="status-dot" aria-hidden="true"></span> OPEN TO WORK</span>
+          <span>ROBOTICS SOFTWARE ENGINEER</span>
+        </p>
+
+        <h1 id="hero-heading" class="t-hero enter">
+          I build, break, and fix robots<br />from the ground up.
+        </h1>
+
+        <p class="hero-lede enter">
+          Mechanism → firmware → ROS 2 → perception. I'm most at home where
+          a URDF meets a real motor and simulation survives contact with hardware.
+        </p>
+
+        <p class="mono hero-stack enter">ROS 2 · GAZEBO · EMBEDDED C/C++ · PYTHON · COMPUTER VISION</p>
+
+        <p class="hero-location enter">Kerala, India — open to relocation, including internationally.</p>
+
+        <p class="mono enter"><a class="hero-cta" href="#systems">[ SELECTED SYSTEMS ↓ ]</a></p>
+      </div>
+
+      <div class="hero-right enter">
+        <figure class="hero-media">
+          <img
+            src="/media/coco/gazebo-ramp.png"
+            alt="Coco robot — a four-wheel differential-drive robot with a manipulator arm — in a Gazebo simulation world with a ramp"
+            width="1280"
+            height="800"
+            loading="eager"
+            fetchpriority="high"
+          />
+          <figcaption class="mono mono-sm hero-media-caption">
+            POSTER STAND-IN — COCO / GAZEBO CLASSIC ERA
+          </figcaption>
+        </figure>
+        <p class="gm-marker">[GAUTHAM: provide media/hero.webm ≤3MB + poster]</p>
+        <dl class="mono hero-spec">
+          <div><dt>SYSTEM</dt><dd>4WD DIFF DRIVE + 3-DOF ARM</dd></div>
+          <div><dt>SIM</dt><dd>GAZEBO HARMONIC</dd></div>
+          <div><dt>ROS</dt><dd>ROS 2 JAZZY</dd></div>
+          <div><dt>STATUS</dt><dd><span class="status-dot" aria-hidden="true"></span> SIM RECORDING, REAL PROJECT</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ §5.2 SELECTED SYSTEMS ═══════════════════════════════════════ -->
+  <section id="systems" class="section" aria-labelledby="systems-heading">
+    <div class="container">
+      <p class="mono eyebrow enter"><span class="index-num">01</span> — SELECTED SYSTEMS</p>
+      <h2 id="systems-heading" class="sr-only">Selected Systems</h2>
+      <p class="section-lede enter">Real hardware, real simulation. Every system links to its source.</p>
+
+      <ol class="sys-index" role="list">
+        {systems.map((s) => (
+          <li class="enter">
+            <a class="sys-row" href={`/systems/${s.id}/`}>
+              <span class="mono index-num sys-num">{s.data.index}</span>
+              <span class="sys-title t-title">{s.data.title}</span>
+              <span class="mono sys-meta">{s.data.metaLine}</span>
+              <span class="mono sys-year">{s.data.year}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ═══ §5.4 FIELD NOTE — ISRO (dark panel) ═════════════════════════ -->
+  <section id="field-note" class="section panel-section" aria-labelledby="fieldnote-heading">
+    <div class="container grid-12 fn-grid">
+      <div class="fn-left">
+        <p class="mono fn-eyebrow enter">
+          FIELD NOTE / 2025<br />
+          U R RAO SATELLITE CENTRE — ISRO<br />
+          MULTI-ROBOT SYSTEMS
+        </p>
+        <blockquote class="fn-quote enter">
+          <p id="fieldnote-heading" class="t-title">
+            "Planning movement for one robot is a navigation problem. Add more
+            robots and every path becomes a constraint on every other."
+          </p>
+        </blockquote>
+        <p class="mono enter"><a href="/systems/isro/">READ THE CASE STUDY →</a></p>
+      </div>
+
+      <figure class="fn-figure enter">
+        <!-- Static SVG (§5.4): three grid paths, one conflict cell in --signal,
+             its resolved alternative dashed. No scroll animation (R13). -->
+        <svg viewBox="0 0 520 320" role="img" aria-labelledby="fn-svg-title" class="fn-svg">
+          <title id="fn-svg-title">Three robot paths on a planning grid; one shared cell marked as a conflict, with a resolved detour around it</title>
+          <!-- grid -->
+          <g stroke="#2A2F2C" stroke-width="1">
+            {Array.from({ length: 12 }, (_, i) => (
+              <line x1={20 + i * 40} y1="20" x2={20 + i * 40} y2="300" />
+            ))}
+            {Array.from({ length: 8 }, (_, i) => (
+              <line x1="20" y1={20 + i * 40} x2="460" y2={20 + i * 40} />
+            ))}
+          </g>
+          <!-- conflict cell (the one signal accent) -->
+          <rect x="220" y="140" width="40" height="40" fill="#E8490F" fill-opacity="0.85" />
+          <!-- ROBOT A: horizontal through the conflict cell -->
+          <polyline points="20,160 220,160 240,160 460,160" fill="none" stroke="#E6E8E3" stroke-width="2.5" />
+          <circle cx="20" cy="160" r="6" fill="#E6E8E3" />
+          <!-- ROBOT B: original path crosses the same cell (thin, faded) -->
+          <polyline points="240,300 240,180 240,160 240,20" fill="none" stroke="#E6E8E3" stroke-width="1.2" stroke-opacity="0.35" />
+          <!-- ROBOT B resolved: detour around the conflict (dashed) -->
+          <polyline points="240,300 240,200 200,200 200,120 240,120 240,20" fill="none" stroke="#E6E8E3" stroke-width="2.5" stroke-dasharray="6 5" />
+          <circle cx="240" cy="300" r="6" fill="#E6E8E3" />
+          <!-- ROBOT C: lower path, no conflict -->
+          <polyline points="20,260 340,260 340,220 460,220" fill="none" stroke="#E6E8E3" stroke-width="2.5" stroke-opacity="0.55" />
+          <circle cx="20" cy="260" r="6" fill="#E6E8E3" fill-opacity="0.55" />
+          <!-- labels -->
+          <g fill="#E6E8E3" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="0.08em">
+            <text x="26" y="150">ROBOT A</text>
+            <text x="248" y="292">ROBOT B</text>
+            <text x="26" y="250">ROBOT C</text>
+            <text x="268" y="150" fill="#E8490F">CONFLICT t=7</text>
+            <text x="120" y="110">RESOLVED −</text>
+          </g>
+        </svg>
+        <figcaption class="mono mono-sm fn-caption">
+          Conceptual visualisation. No proprietary systems or data shown.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ═══ §5.5 THINGS THAT DIDN'T WORK ════════════════════════════════ -->
+  <section id="ttdw" class="section" aria-labelledby="ttdw-heading">
+    <div class="container">
+      <p class="mono eyebrow enter"><span class="index-num">03</span> — THINGS THAT DIDN'T WORK</p>
+      <h2 id="ttdw-heading" class="sr-only">Things That Didn't Work</h2>
+      <p class="section-lede enter">Every one of these taught me more than the demos did.</p>
+
+      <ol class="ttdw-list" role="list">
+        {ttdw.map((t) => (
+          <li class="ttdw-item enter">
+            <h3 class="mono mono-500 ttdw-head">{t.head}</h3>
+            <p class="ttdw-body">{t.body}</p>
+            <p class="mono ttdw-link"><a href={t.href}>→ {t.label}</a></p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ═══ §5.6 PUBLICATION ════════════════════════════════════════════ -->
+  <section id="publication" class="section" aria-labelledby="pub-heading">
+    <div class="container">
+      <div class="pub enter">
+        <div class="pub-top mono">
+          <span>PUBLICATION / <span class="index-num">01</span></span>
+          <span>IEEE ICRM 2025 · XPLORE · SCOPUS</span>
+        </div>
+        <h2 id="pub-heading" class="t-title pub-title">
+          Design and Implementation of the Platform for Testing a Differential
+          Drive Robot Using ROS2
+        </h2>
+        <p class="pub-authors">
+          Gautham Anil et al. — Amrita Vishwa Vidyapeetham
+          <span class="mono pub-doc">DOC 11349105</span>
+        </p>
+        <p class="mono pub-links">
+          <a href={site.ieee} target="_blank" rel="noopener">[ READ ON IEEE XPLORE ↗ ]</a>
+          <a href="/systems/coco/">[ RELATED SYSTEM: COCO ROBOT → ]</a>
+        </p>
+        <p class="gm-marker">[GAUTHAM: one sentence stating the paper's core finding in plain words]</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ §5.7 SYSTEMS I WORK WITH ════════════════════════════════════ -->
+  <section id="stack" class="section" aria-labelledby="stack-heading">
+    <div class="container">
+      <p class="mono eyebrow enter">SYSTEMS I WORK WITH</p>
+      <h2 id="stack-heading" class="sr-only">Systems I Work With</h2>
+      <dl class="spec-sheet">
+        {specSheet.map(([k, v]) => (
+          <div class="spec-row enter">
+            <dt class="mono">{k}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- ═══ §5.10 INFO / ABOUT ══════════════════════════════════════════ -->
+  <section id="info" class="section" aria-labelledby="info-heading">
+    <div class="container">
+      <p class="mono eyebrow enter"><span class="index-num">02</span> — INFO</p>
+      <h2 id="info-heading" class="sr-only">Info</h2>
+      <div class="info-body">
+        <p class="enter">
+          I got into robotics through things that didn't behave the way I expected.
+          A simulated rover became a published test platform. A final-year project
+          became a snake robot with seven joints and three gaits. An internship at
+          ISRO turned "shortest path" into a negotiation between robots.
+        </p>
+        <p class="enter">
+          Most of my work sits in the messy middle — where a URDF meets a real
+          motor, where a control loop meets a serial-bus fault. I like getting a
+          system running. I like even more finding out why it wasn't.
+        </p>
+        <p class="enter">B.Tech Automation &amp; Robotics, Amrita Vishwa Vidyapeetham, 2026.</p>
+      </div>
+      <p class="mono info-facts enter">BASE KERALA, IN · RELOCATION OPEN, INCL. INTERNATIONAL</p>
+      <p class="mono info-facts enter">
+        TRAJECTORY LINE FOLLOWER ('23) → PI + PYTHON ('24) → ROS 2 ('25) → IEEE ('25)
+        · OUTREACH LED ARDUINO WORKSHOP FOR ~50 SCHOOL STUDENTS
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══ §5.11 CONTACT ═══════════════════════════════════════════════ -->
+  <section id="contact" class="section" aria-labelledby="contact-heading">
+    <div class="container">
+      <p class="mono eyebrow enter"><span class="index-num">06</span> — CONTACT</p>
+      <h2 id="contact-heading" class="t-section contact-ask enter">
+        Have a robot problem worth thinking about?
+      </h2>
+      <p class="contact-email-row enter">
+        <a class="contact-email" href={`mailto:${site.email}`}>{site.email}</a>
+        <button id="copy-email" class="mono mono-500 copy-btn" data-email={site.email} type="button">
+          [ COPY ]
+        </button>
+        <span id="copy-status" class="sr-only" role="status" aria-live="polite"></span>
+      </p>
+      <ul class="mono contact-links" role="list">
+        <li><a href={site.github} rel="me noopener" target="_blank">GITHUB</a></li>
+        <li><a href={site.linkedin} rel="me noopener" target="_blank">LINKEDIN</a></li>
+        <li><a href={site.ieee} rel="noopener" target="_blank">IEEE XPLORE</a></li>
+        <li><a href={site.resumeUrl}>RESUME (PDF)</a></li>
+      </ul>
+    </div>
+  </section>
 </Base>
+
+<script>
+  // §5.11: copy-to-clipboard is the only JS in the contact section.
+  const btn = document.getElementById("copy-email") as HTMLButtonElement | null
+  const status = document.getElementById("copy-status")
+  btn?.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(btn.dataset.email ?? "")
+      btn.textContent = "[ COPIED ]"
+      if (status) status.textContent = "Email address copied to clipboard"
+      setTimeout(() => {
+        btn.textContent = "[ COPY ]"
+        if (status) status.textContent = ""
+      }, 2000)
+    } catch {
+      // Clipboard unavailable (permissions/http): leave the mailto link as the path.
+    }
+  })
+</script>
+
+<style>
+  /* ── Hero (§5.1): 7/12 left, 5/12 right, stacks on mobile ── */
+  .hero {
+    padding-block: calc(var(--space-section) * 0.75) var(--space-section);
+  }
+  .hero-grid {
+    align-items: start;
+    row-gap: 3rem;
+  }
+  .hero-left {
+    grid-column: 1 / span 12;
+  }
+  .hero-right {
+    grid-column: 1 / span 12;
+  }
+  @media (min-width: 900px) {
+    .hero-left { grid-column: 1 / span 7; }
+    .hero-right { grid-column: 8 / span 5; }
+  }
+  .hero-eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.75rem;
+    margin-bottom: 2.25rem;
+  }
+  .hero-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+  }
+  .hero-lede {
+    margin-top: 1.75rem;
+    max-width: 46ch;
+  }
+  .hero-stack {
+    margin-top: 1.5rem;
+    color: var(--ink-soft);
+  }
+  .hero-location {
+    margin-top: 0.75rem;
+    color: var(--ink-soft);
+    font-size: 1rem;
+  }
+  .hero-cta {
+    display: inline-block;
+    margin-top: 1.5rem;
+  }
+  .hero-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: var(--hairline);
+    border-radius: var(--radius);
+  }
+  .hero-media-caption {
+    margin-top: 0.5rem;
+    color: var(--ink-soft);
+  }
+  .hero-media + .gm-marker {
+    margin-top: 0.75rem;
+  }
+  .hero-spec {
+    margin: 1.5rem 0 0;
+    border-top: var(--hairline);
+  }
+  .hero-spec div {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: 1rem;
+    padding-block: 0.55rem;
+    border-bottom: var(--hairline);
+  }
+  .hero-spec dt {
+    color: var(--ink-soft);
+  }
+  .hero-spec dd {
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  /* ── Shared section furniture ── */
+  .section-lede {
+    color: var(--ink-soft);
+    margin-bottom: 3rem;
+  }
+
+  /* ── Selected Systems (§5.2): editorial index, hairline rows ── */
+  .sys-index {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: var(--hairline);
+  }
+  .sys-row {
+    display: grid;
+    grid-template-columns: 3rem 1fr auto auto;
+    align-items: baseline;
+    gap: 1rem 1.5rem;
+    padding-block: 1.4rem;
+    border-bottom: var(--hairline);
+  }
+  .sys-row:hover .sys-title {
+    color: var(--signal-text);
+  }
+  .sys-meta,
+  .sys-year {
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+  @media (max-width: 720px) {
+    .sys-row {
+      grid-template-columns: 3rem 1fr;
+    }
+    .sys-meta {
+      grid-column: 2;
+      white-space: normal;
+    }
+    .sys-year {
+      grid-column: 2;
+    }
+  }
+
+  /* ── Field note (§5.4): dark panel ── */
+  .fn-grid {
+    row-gap: 3rem;
+  }
+  .fn-left {
+    grid-column: 1 / span 12;
+  }
+  .fn-figure {
+    grid-column: 1 / span 12;
+    margin: 0;
+  }
+  @media (min-width: 900px) {
+    .fn-left { grid-column: 1 / span 6; }
+    .fn-figure { grid-column: 7 / span 6; }
+  }
+  .fn-eyebrow {
+    color: var(--panel-ink);
+    opacity: 0.75;
+    margin-bottom: 2rem;
+    line-height: 1.9;
+  }
+  .fn-quote {
+    margin: 0 0 2rem;
+    max-width: 34ch;
+  }
+  .fn-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: var(--hairline-panel);
+    border-radius: var(--radius);
+  }
+  .fn-caption {
+    margin-top: 0.6rem;
+    color: var(--panel-ink);
+    opacity: 0.65;
+  }
+  .panel-section a:hover {
+    color: var(--panel-ink);
+    box-shadow: inset 0 -2px 0 var(--signal);
+  }
+
+  /* ── TTDW (§5.5) ── */
+  .ttdw-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0;
+    border-top: var(--hairline);
+  }
+  .ttdw-item {
+    padding-block: 2rem;
+    border-bottom: var(--hairline);
+  }
+  .ttdw-head {
+    font-size: var(--size-mono);
+  }
+  .ttdw-body {
+    margin-top: 0.75rem;
+    max-width: 62ch;
+  }
+  .ttdw-link {
+    margin-top: 0.9rem;
+  }
+  @media (min-width: 900px) {
+    .ttdw-list {
+      grid-template-columns: 1fr 1fr;
+      border-top: none;
+    }
+    .ttdw-item {
+      border-top: var(--hairline);
+      padding-right: 2.5rem;
+    }
+  }
+
+  /* ── Publication (§5.6): citation object, not a card ── */
+  .pub {
+    border-top: 2px solid var(--ink);
+    padding-top: 1.25rem;
+  }
+  .pub-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    color: var(--ink-soft);
+  }
+  .pub-title {
+    margin-top: 2rem;
+    max-width: 28ch;
+  }
+  .pub-authors {
+    margin-top: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 2rem;
+  }
+  .pub-doc {
+    color: var(--ink-soft);
+  }
+  .pub-links {
+    margin-top: 1.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2.5rem;
+  }
+  .pub .gm-marker {
+    margin-top: 1.75rem;
+  }
+
+  /* ── Spec sheet (§5.7): hairline rows, mono left, sans right ── */
+  .spec-sheet {
+    margin: 0;
+    border-top: var(--hairline);
+  }
+  .spec-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.35rem 2rem;
+    padding-block: 1rem;
+    border-bottom: var(--hairline);
+  }
+  .spec-row dt {
+    color: var(--ink-soft);
+  }
+  .spec-row dd {
+    margin: 0;
+    max-width: var(--measure);
+  }
+  @media (min-width: 720px) {
+    .spec-row {
+      grid-template-columns: 14rem 1fr;
+    }
+  }
+
+  /* ── Info (§5.10) ── */
+  .info-body p + p {
+    margin-top: 1.25rem;
+  }
+  .info-facts {
+    color: var(--ink-soft);
+    margin-top: 2.5rem;
+    max-width: none;
+  }
+  .info-facts + .info-facts {
+    margin-top: 0.6rem;
+  }
+
+  /* ── Contact (§5.11) ── */
+  .contact-ask {
+    margin-top: 0.5rem;
+    max-width: 18ch;
+  }
+  .contact-email-row {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 1rem 1.5rem;
+  }
+  .contact-email {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.2rem, 3vw, 1.9rem);
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+  }
+  .copy-btn {
+    background: none;
+    border: none;
+    padding: 0.25rem 0;
+    cursor: pointer;
+    color: var(--signal-text);
+  }
+  .contact-links {
+    list-style: none;
+    margin: 3rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+  }
+</style>

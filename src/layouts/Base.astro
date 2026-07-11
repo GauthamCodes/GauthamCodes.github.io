@@ -73,6 +73,10 @@ const NAV = [
     <meta name="twitter:image" content={ogImageAbs} />
 
     <script type="application/ld+json" set:html={jsonLd} />
+
+    <!-- Flags JS availability before first paint so .enter elements can start
+         hidden. Without JS this never runs and all content stays visible. -->
+    <script is:inline>document.documentElement.classList.add("js")</script>
   </head>
   <body>
     <a class="skip-link mono" href="#main">Skip to content</a>
@@ -106,6 +110,27 @@ const NAV = [
         </p>
       </div>
     </footer>
+
+    <script>
+      // §4 entrance: translateY(16px)→0 + fade, 500ms, once per element.
+      // Not one of the two §6 interactions — this is the ambient motion §4
+      // explicitly allows. Reduced-motion users never see hidden content
+      // (CSS override) and the observer is skipped entirely.
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                e.target.classList.add("enter-in")
+                io.unobserve(e.target)
+              }
+            }
+          },
+          { threshold: 0.1, rootMargin: "0px 0px -5% 0px" }
+        )
+        document.querySelectorAll(".enter").forEach((el) => io.observe(el))
+      }
+    </script>
   </body>
 </html>
 

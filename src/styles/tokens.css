@@ -20,6 +20,13 @@
   /* Signal orange is reserved for: active-status dot, section index numbers,
      links on hover, one accent per diagram. Nothing else. */
 
+  /* Derived token — NOT a new hue. Pure #E8490F on --paper measures ~3.3:1,
+     below the AA 4.5:1 floor for small text (R17 is a hard rule). Small
+     signal-colored TEXT (mono indices, marker labels, link hover) uses this
+     darkened rendition; graphic uses (status dot, diagram accent, underlines,
+     large display accents) keep pure --signal. */
+  --signal-text: #C13A08;
+
   /* ── Typography (§4) ──────────────────────────────────────────────── */
   --font-display: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-body:    "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -135,9 +142,16 @@ p {
   font-weight: 500;
 }
 
-/* Section index numbers get the signal color (§4: allowed use) */
+/* Section index numbers get the signal color (§4: allowed use).
+   --signal-text rendition at mono sizes for AA contrast (R17). */
 .index-num {
-  color: var(--signal);
+  color: var(--signal-text);
+}
+
+/* Section eyebrow: mono index + title, the field-log heading language. */
+.eyebrow {
+  display: block;
+  margin-bottom: 1.25rem;
 }
 
 /* ═══ Links ══════════════════════════════════════════════════════════ */
@@ -147,7 +161,23 @@ a {
   text-decoration: none;
 }
 a:hover {
-  color: var(--signal); /* links on hover: allowed signal use */
+  color: var(--signal-text); /* links on hover: allowed signal use (AA rendition) */
+}
+
+/* ═══ [GAUTHAM: …] markers (§8 Phase 1) ══════════════════════════════
+   Unresolved content placeholders render in an OBVIOUS --signal outline
+   so nothing fake ships silently. Removed only when content is real. */
+.gm-marker {
+  display: inline-block;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--signal);
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: var(--size-mono);
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  color: var(--signal-text);
+  background: var(--paper-raised);
 }
 
 /* Visible keyboard focus everywhere (R17) */
