@@ -25,8 +25,16 @@ pnpm-debug.log*
 .DS_Store
 Thumbs.db
 
-# Raw media originals (site uses the curated copies in public/media)
+# Raw media originals — READ-ONLY SOURCE ARCHIVE, never modified by tooling.
+# Phase-3 pipeline reads from here and writes web-ready output to public/media/.
 /media/
+/raw-media/
+
+# windows shortcuts
+*.lnk
+
+# astro
+.astro/
 
 # local claude settings
 .claude/

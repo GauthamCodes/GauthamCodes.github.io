@@ -1,0 +1,183 @@
+---
+// Base layout: head (SEO/OG per §7), self-hosted fonts, sticky nav (§5.0),
+// footer (§5.11 shell). Per-page OG props for case studies/log posts later.
+import "@fontsource/schibsted-grotesk/700.css"
+import "@fontsource/inter/400.css"
+import "@fontsource/inter/500.css"
+import "@fontsource/ibm-plex-mono/400.css"
+import "@fontsource/ibm-plex-mono/500.css"
+import "../styles/tokens.css"
+import site from "../content/site.json"
+
+interface Props {
+  title?: string
+  description?: string
+  ogImage?: string
+}
+
+const {
+  title = "Gautham Anil — Robotics Software Engineer",
+  description = "Robotics software engineer — ROS 2, Gazebo, embedded firmware, computer vision. ISRO-URSC intern, IEEE ICRM 2025 author. Real hardware, honest engineering.",
+  ogImage = "/og.png",
+} = Astro.props
+
+const canonical = new URL(Astro.url.pathname, Astro.site)
+const ogImageAbs = new URL(ogImage, Astro.site)
+
+// Robot-head mark from v1, recolored to --ink on --paper (§7).
+const favicon =
+  "data:image/svg+xml," +
+  encodeURIComponent(
+    `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='#EDEFEA'/><path d='M30 68 V42 a20 20 0 0 1 40 0 v26' fill='none' stroke='#16181A' stroke-width='8' stroke-linecap='round'/><circle cx='50' cy='30' r='7' fill='#16181A'/></svg>`
+  )
+
+const jsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  jobTitle: site.title,
+  email: `mailto:${site.email}`,
+  url: Astro.site?.toString(),
+  sameAs: [site.github, site.linkedin, site.ieee],
+})
+
+const NAV = [
+  { href: "/#systems", label: "SYSTEMS" },
+  { href: "/#field-note", label: "FIELD NOTE" },
+  { href: "/#log", label: "LOG" },
+  { href: "/#archive", label: "ARCHIVE" },
+  { href: "/#info", label: "INFO" },
+]
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={site.name} />
+    <meta name="theme-color" content="#EDEFEA" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={favicon} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageAbs} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageAbs} />
+
+    <script type="application/ld+json" set:html={jsonLd} />
+  </head>
+  <body>
+    <a class="skip-link mono" href="#main">Skip to content</a>
+
+    <header class="site-nav hairline-bottom">
+      <nav class="container nav-inner" aria-label="Site">
+        <a class="mono mono-500 nav-brand" href="/">GA — 2026</a>
+        <ul class="mono nav-links" role="list">
+          {NAV.map((item) => (
+            <li><a href={item.href}>{item.label}</a></li>
+          ))}
+        </ul>
+        <a class="mono mono-500 nav-resume" href={site.resumeUrl}>RESUME ↗</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer hairline-top">
+      <div class="container footer-inner">
+        <ul class="mono footer-links" role="list">
+          <li><a href={site.github} rel="me noopener" target="_blank">GITHUB</a></li>
+          <li><a href={site.linkedin} rel="me noopener" target="_blank">LINKEDIN</a></li>
+          <li><a href={site.ieee} rel="noopener" target="_blank">IEEE XPLORE</a></li>
+          <li><a href={site.resumeUrl}>RESUME (PDF)</a></li>
+        </ul>
+        <p class="mono mono-sm footer-colophon">
+          GAUTHAM ANIL — 2026 · BUILT WITH ASTRO · NO TRACKERS BEYOND PAGE COUNTS
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  /* ── Nav (§5.0): sticky, 60px, hairline bottom, mono 12px.
+       Mobile: same items, horizontal scroll — no hamburger. ── */
+  .site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: var(--nav-height);
+    background: var(--paper);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 3vw, 2.5rem);
+    height: 100%;
+  }
+  .nav-brand {
+    flex-shrink: 0;
+  }
+  .nav-links {
+    display: flex;
+    gap: clamp(0.9rem, 2.5vw, 2rem);
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+  .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+  .nav-links a,
+  .nav-resume,
+  .nav-brand {
+    display: inline-block;
+    padding-block: 0.25rem;
+  }
+  /* Active section underlined in --signal (scroll-spy wiring lands with
+     page sections; hover shows the same underline) */
+  .nav-links a:hover,
+  .nav-links a[aria-current="true"] {
+    box-shadow: inset 0 -2px 0 var(--signal);
+  }
+  .nav-resume {
+    flex-shrink: 0;
+  }
+
+  /* ── Footer (§5.11 static shell) ── */
+  .site-footer {
+    padding-block: 2.5rem;
+    background: var(--paper);
+  }
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+  }
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .footer-colophon {
+    color: var(--ink-soft);
+  }
+</style>
