@@ -6,6 +6,10 @@ import "@fontsource/inter/400.css"
 import "@fontsource/inter/500.css"
 import "@fontsource/ibm-plex-mono/400.css"
 import "@fontsource/ibm-plex-mono/500.css"
+// Preload the two fonts that paint the LCP text (display H1 + body lede) so
+// the swap repaint lands early instead of re-triggering LCP seconds in.
+import schibsted700 from "@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-700-normal.woff2?url"
+import inter400 from "@fontsource/inter/files/inter-latin-400-normal.woff2?url"
 import "../styles/tokens.css"
 import site from "../content/site.json"
 
@@ -63,6 +67,8 @@ const NAV = [
     <meta name="theme-color" content="#EDEFEA" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href={favicon} />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href={schibsted700} />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href={inter400} />
     {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
 
     <meta property="og:type" content="website" />

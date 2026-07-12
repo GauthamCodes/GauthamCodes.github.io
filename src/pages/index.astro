@@ -2,7 +2,7 @@
 // Index page — Phase 1: static sections per PORTFOLIO_SPEC.md §5.
 // No Interaction A (preview panel — Phase 3) or B (Coco graph — Phase 2).
 // Copy voice: engineer's field notes. All copy verbatim from the spec.
-import { getCollection } from "astro:content"
+import { getCollection, render } from "astro:content"
 import Base from "../layouts/Base.astro"
 import site from "../content/site.json"
 
@@ -53,6 +53,15 @@ const ttdw = [
     label: "Bionic Hand (Archive)",
   },
 ]
+
+// §5.8 log (published only — drafts never appear) + §5.9 archive.
+const logEntries = (await getCollection("log", ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.localeCompare(a.data.date))
+  .slice(0, 5)
+const archive = (await getCollection("archive", ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.order - b.data.order
+)
+const archiveBodies = await Promise.all(archive.map((e) => render(e)))
 
 // §5.7 Systems I Work With — spec-sheet rows, verbatim.
 const specSheet = [
@@ -293,6 +302,77 @@ const specSheet = [
           </div>
         ))}
       </dl>
+    </div>
+  </section>
+
+  <!-- ═══ §5.8 ENGINEERING LOG ════════════════════════════════════════ -->
+  <section id="log" class="section" aria-labelledby="log-heading">
+    <div class="container">
+      <p class="mono eyebrow enter">ENGINEERING LOG</p>
+      <h2 id="log-heading" class="sr-only">Engineering Log</h2>
+      {logEntries.length > 0 ? (
+        <ol class="log-list" role="list">
+          {logEntries.map((e) => (
+            <li class="enter">
+              <a class="log-row" href={`/log/${e.id}/`}>
+                <span class="mono log-row-date">{e.data.date}</span>
+                <span class="log-row-title">{e.data.title}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p class="mono log-pending enter">SIX ENTRIES IN DRAFT — NOTHING PUBLISHED YET.</p>
+      )}
+    </div>
+  </section>
+
+  <!-- ═══ §5.9 ARCHIVE — earlier builds ═══════════════════════════════ -->
+  <section id="archive" class="section" aria-labelledby="archive-heading">
+    <div class="container">
+      <p class="mono eyebrow enter"><span class="index-num">06</span> — ARCHIVE</p>
+      <h2 id="archive-heading" class="sr-only">Archive — earlier builds</h2>
+      <p class="section-lede enter">
+        Earlier builds, 2023–2025. Screenshots are what survive. The trajectory:
+        sensors on an Arduino → Python on a Pi → ROS 2 → a published platform.
+      </p>
+
+      <ol class="arc-list" role="list">
+        {archive.map((e, i) => {
+          const Body = archiveBodies[i].Content
+          return (
+            <li class={`arc-entry enter${e.data.featured ? " arc-featured" : ""}`}>
+              <p class="mono arc-eyebrow">
+                {e.data.eyebrow}
+                {e.data.featured && <span class="arc-flag"> — FEATURED</span>}
+              </p>
+              <h3 class="arc-title">{e.data.title}</h3>
+              <div class="arc-body"><Body /></div>
+              <p class="mono arc-tech">{e.data.tech}</p>
+              {e.data.linkedinPost && (
+                <p class="mono arc-link">
+                  <a href={e.data.linkedinPost} target="_blank" rel="noopener">[ WRITE-UP ON LINKEDIN ↗ ]</a>
+                </p>
+              )}
+              {e.data.marker && <p class="gm-marker">{e.data.marker}</p>}
+              <div class="arc-media">
+                {e.data.image && (
+                  <figure>
+                    <img src={e.data.image.src} alt={e.data.image.alt} width={e.data.image.width} height={e.data.image.height} loading="lazy" decoding="async" />
+                    {e.data.image.caption && <figcaption class="mono mono-sm">{e.data.image.caption}</figcaption>}
+                  </figure>
+                )}
+                {e.data.image2 && (
+                  <figure>
+                    <img src={e.data.image2.src} alt={e.data.image2.alt} width={e.data.image2.width} height={e.data.image2.height} loading="lazy" decoding="async" />
+                    {e.data.image2.caption && <figcaption class="mono mono-sm">{e.data.image2.caption}</figcaption>}
+                  </figure>
+                )}
+              </div>
+            </li>
+          )
+        })}
+      </ol>
     </div>
   </section>
 
@@ -745,6 +825,121 @@ const specSheet = [
     .spec-row {
       grid-template-columns: 14rem 1fr;
     }
+  }
+
+  /* ── Engineering log (§5.8) ── */
+  .log-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: var(--hairline);
+  }
+  .log-row {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: 1rem 2rem;
+    align-items: baseline;
+    padding-block: 1.1rem;
+    border-bottom: var(--hairline);
+  }
+  .log-row-date {
+    color: var(--ink-soft);
+  }
+  .log-row:hover .log-row-title {
+    color: var(--signal-text);
+  }
+  .log-pending {
+    color: var(--ink-soft);
+  }
+
+  /* ── Archive (§5.9): dense single column, chronological ascending.
+       Unifying treatment lives HERE, not baked into files: slight
+       desaturation + --rule border + mono caption. ── */
+  .arc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: var(--hairline);
+  }
+  .arc-entry {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.4rem 3rem;
+    padding-block: 2.25rem;
+    border-bottom: var(--hairline);
+  }
+  @media (min-width: 820px) {
+    .arc-entry {
+      grid-template-columns: 1fr 300px;
+    }
+    .arc-media {
+      grid-column: 2;
+      grid-row: 1 / span 6;
+    }
+  }
+  .arc-eyebrow {
+    color: var(--ink-soft);
+  }
+  .arc-flag {
+    color: var(--signal-text);
+  }
+  .arc-title {
+    font-size: 1.35rem;
+    margin-top: 0.4rem;
+    max-width: 30ch;
+  }
+  .arc-body {
+    margin-top: 0.6rem;
+    max-width: 58ch;
+  }
+  .arc-body :global(p) {
+    font-size: 1rem;
+  }
+  .arc-body :global(em) {
+    display: block;
+    font-style: italic;
+    color: var(--ink-soft);
+    margin-bottom: 0.4rem;
+  }
+  .arc-tech {
+    margin-top: 0.9rem;
+    color: var(--ink-soft);
+  }
+  .arc-link {
+    margin-top: 0.6rem;
+  }
+  .arc-entry .gm-marker {
+    margin-top: 0.9rem;
+    justify-self: start;
+  }
+  .arc-media {
+    margin-top: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .arc-media figure {
+    margin: 0;
+  }
+  .arc-media img {
+    display: block;
+    max-height: 180px;
+    width: auto;
+    max-width: 100%;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    filter: saturate(0.82); /* §5.9 unifying desaturation — CSS, not baked */
+  }
+  .arc-media figcaption {
+    margin-top: 0.4rem;
+    color: var(--ink-soft);
+  }
+  /* Featured entry (bionic hand): double vertical room, two images */
+  .arc-featured {
+    padding-block: 4rem;
+  }
+  .arc-featured .arc-media img {
+    max-height: 260px;
   }
 
   /* ── Info (§5.10) ── */

@@ -76,6 +76,8 @@ const archive = defineCollection({
         src: z.string(),
         alt: z.string(),
         caption: z.string().optional(),
+        width: z.number().optional(),
+        height: z.number().optional(),
       })
       .optional(),
     image2: z
@@ -83,9 +85,12 @@ const archive = defineCollection({
         src: z.string(),
         alt: z.string(),
         caption: z.string().optional(),
+        width: z.number().optional(),
+        height: z.number().optional(),
       })
       .optional(), // featured entry may carry two images (§5.9)
     linkedinPost: z.string().url().optional(),
+    marker: z.string().optional(), // visible [GAUTHAM] note (e.g. semester confirm)
     draft: z.boolean().default(true), // §8 Phase 4: draft until its screenshot lands
   }),
 })

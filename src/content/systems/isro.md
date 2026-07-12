@@ -19,7 +19,11 @@ media:
     height: 770
     alt: "The Pygame planning simulator: a 30 by 30 grid with three robot sprites, goal cells, crate obstacles, and a status bar reading Mode ROBOT, Robots 3, Goals 3, Algorithm A-star"
     caption: "PLANNER VIEW — 3 ROBOTS, A*, STATIC + DYNAMIC OBSTACLES. SIMULATOR OUTPUT ONLY; NO PROPRIETARY SYSTEMS OR DATA SHOWN."
-mediaMarker: "[GAUTHAM: re-capture with heatmap mode ON — current screenshot shows the planner view (HUD reads 'Heatmap: None')]"
+  - src: "/media/isro/heatmap-view.jpg"
+    width: 880
+    height: 960
+    alt: "Heatmap mode in the simulator: yellow cells marking path-frequency corridors along the robots' approach routes during a BFS run"
+    caption: "PATH-FREQUENCY HEATMAP — BFS RUN, CONTESTED CORRIDORS IN YELLOW. SIMULATOR OUTPUT ONLY; NO PROPRIETARY SYSTEMS OR DATA SHOWN."
 problem:
   - "A* hands one robot its shortest path. Put three robots on the same grid and every path becomes a constraint on every other — a plan is now a promise about where you will be, and when."
   - "Built during my internship at U R Rao Satellite Centre (Mission Planning & Operations, under Mr. M. Srikanth): a simulator to compare planners and coordination strategies under multi-agent constraints."

@@ -209,6 +209,12 @@ a:hover {
 .section {
   padding-block: var(--space-section);
   border-top: var(--hairline);
+  /* Long-page render cost: below-fold sections skip style/layout until
+     scrolled near (each webfont arrival was re-laying-out the whole
+     document — 2.2s of Style & Layout on throttled mobile without this).
+     The intrinsic-size estimate keeps the scrollbar stable. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
 }
 
 /* Dark panel sections (ISRO field note) */

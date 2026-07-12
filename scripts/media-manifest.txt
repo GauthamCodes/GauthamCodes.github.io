@@ -48,6 +48,22 @@ poster|media/turtlebot open cv/gazebo_world.png|public/media/turtlebot/thumb.jpg
 # ── UAV (source is the repo docs PNG already in public/ — thumb only) ────
 poster|public/media/uav/dashboard-3d.png|public/media/uav/thumb.jpg|480
 
+# ── ISRO heatmap still (Phase 4) ─────────────────────────────────────────
+# True heatmap-mode frame from the raw recording's ~40s region (BFS run,
+# path-frequency corridors). Retires the re-capture marker. Source untouched.
+frameposter|media/ISRO project/output vid.mp4|public/media/isro/heatmap-view.jpg|40
+
+# ── Archive (§5.9, Phase 4) — 800w thumbs; featured bionic at 1600w ──────
+image|media/Sound-Sensing Line-Following Rover/3.jpeg|public/media/archive/line-rover.jpg|800|80
+image|media/A joyRobot — Interactive Moving and Talking Robot/pic q.jpeg|public/media/archive/joyrobot.jpg|800|80
+image|media/Raspberry Pi Four-Wheel Rover/pic 1.jpeg|public/media/archive/rpi-rover.jpg|800|80
+image|media/Solar Panel Cleaning Robot/prototype pic 1.jpeg|public/media/archive/solar-robot.jpg|800|80
+image|media/Gesture-Controlled Bionic Hand  Bionic Arm/completed pic 2.jpeg|public/media/archive/bionic-hand.jpg|1600|82
+image|media/Gesture-Controlled Bionic Hand  Bionic Arm/design pic 1.jpeg|public/media/archive/bionic-design.jpg|1600|88
+# Workshop: the 6-person TEAM SELFIE — the only workshop frame with no
+# schoolchildren (minors) in it. Student photos are never published.
+image|media/Arduino Hands-On Workshop/vlcsnap-2024-12-04-15h21m52s649.png|public/media/archive/workshop-team.jpg|800|80
+
 # NOTE — deliberately absent:
 #   media/Raspberry Pi Four-Wheel Rover/video.mp4 (13.2MB): §5.9 archive uses
 #   screenshots; the video is SKIPPED, pic 1.jpeg will serve in Phase 4.
