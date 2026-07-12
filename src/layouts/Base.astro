@@ -1,17 +1,14 @@
 ---
 // Base layout: head (SEO/OG per §7), self-hosted fonts, sticky nav (§5.0),
 // footer (§5.11 shell). Per-page OG props for case studies/log posts later.
-import "@fontsource/schibsted-grotesk/700.css"
-import "@fontsource/inter/400.css"
-import "@fontsource/inter/500.css"
-import "@fontsource/ibm-plex-mono/400.css"
-import "@fontsource/ibm-plex-mono/500.css"
-// Preload the two fonts that paint the LCP text (display H1 + body lede) so
-// the swap repaint lands early instead of re-triggering LCP seconds in.
-import schibsted700 from "@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-700-normal.woff2?url"
-import inter400 from "@fontsource/inter/files/inter-latin-400-normal.woff2?url"
+// Fonts are subset woff2 files in public/fonts/ (scripts/subset-fonts.py);
+// @font-face rules live in tokens.css. The two LCP-critical faces are
+// preloaded below (display H1 + body lede).
 import "../styles/tokens.css"
 import site from "../content/site.json"
+
+const schibsted700 = "/fonts/schibsted-700.woff2"
+const inter400 = "/fonts/inter-400.woff2"
 
 interface Props {
   title?: string
@@ -30,21 +27,19 @@ const {
 const canonical = new URL(Astro.url.pathname, Astro.site)
 const ogImageAbs = new URL(ogImage, Astro.site)
 
-// Robot-head mark from v1, recolored to --ink on --paper (§7).
-const favicon =
-  "data:image/svg+xml," +
-  encodeURIComponent(
-    `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='#EDEFEA'/><path d='M30 68 V42 a20 20 0 0 1 40 0 v26' fill='none' stroke='#16181A' stroke-width='8' stroke-linecap='round'/><circle cx='50' cy='30' r='7' fill='#16181A'/></svg>`
-  )
 
 const jsonLd = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "Person",
   name: site.name,
-  jobTitle: site.title,
+  jobTitle: "Robotics Software Engineer",
   email: `mailto:${site.email}`,
   url: Astro.site?.toString(),
   sameAs: [site.github, site.linkedin, site.ieee],
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "Amrita Vishwa Vidyapeetham",
+  },
 })
 
 const NAV = [
@@ -66,7 +61,10 @@ const NAV = [
     <meta name="author" content={site.name} />
     <meta name="theme-color" content="#EDEFEA" />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href={favicon} />
+    <!-- Favicon set (§7): robot-head mark, --ink on --paper -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" as="font" type="font/woff2" crossorigin href={schibsted700} />
     <link rel="preload" as="font" type="font/woff2" crossorigin href={inter400} />
     {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
@@ -86,6 +84,16 @@ const NAV = [
     <!-- Flags JS availability before first paint so .enter elements can start
          hidden. Without JS this never runs and all content stays visible. -->
     <script is:inline>document.documentElement.classList.add("js")</script>
+
+    {
+      /* GoatCounter — privacy-friendly page counts, no cookies, the site's
+         only third-party request. Production builds only; count.js also
+         skips localhost by itself, so local preview never pollutes stats.
+         The footer's "no trackers beyond page counts" stays accurate. */
+      import.meta.env.PROD && site.analyticsEndpoint && (
+        <script data-goatcounter={site.analyticsEndpoint} async src="https://gc.zgo.at/count.js" is:inline />
+      )
+    }
   </head>
   <body>
     <a class="skip-link mono" href="#main">Skip to content</a>

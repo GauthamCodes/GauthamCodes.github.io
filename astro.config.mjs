@@ -1,4 +1,5 @@
 import { defineConfig } from "astro/config"
+import sitemap from "@astrojs/sitemap"
 
 // Static output (R14: every word of content present in built HTML).
 // `site` enables canonical URLs + correct OG absolute URLs (§7).
@@ -6,4 +7,5 @@ import { defineConfig } from "astro/config"
 export default defineConfig({
   site: "https://gauthamcodes.github.io",
   output: "static",
+  integrations: [sitemap()],
 })

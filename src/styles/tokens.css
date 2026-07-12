@@ -1,3 +1,42 @@
+/* ── Self-hosted fonts — subset to used glyphs (scripts/subset-fonts.py).
+     Sources are the @fontsource latin woff2 files; arrows (↗ →) were never
+     in those subsets and render via system fallback, unchanged. ── */
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/schibsted-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/inter-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/inter-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/plex-mono-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/plex-mono-500.woff2") format("woff2");
+}
+
 /* ═══════════════════════════════════════════════════════════════════════
    tokens.css — the ENTIRE design system as CSS custom properties.
    Source of truth: PORTFOLIO_SPEC.md §4 "Engineering Notebook / Instrument
@@ -264,6 +303,45 @@ a:hover {
 @keyframes dot-pulse {
   0%, 100% { opacity: 1; }
   50%      { opacity: 0.4; }
+}
+
+/* ── Print (case studies read as B&W field notes) ────────────────────── */
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+  .site-nav,
+  .site-footer,
+  .sys-panel,
+  .skip-link,
+  video {
+    display: none !important;
+  }
+  .graph-paper {
+    background-image: none;
+  }
+  .panel-section {
+    background: #fff;
+    color: #000;
+  }
+  .panel-section h1,
+  .panel-section h2,
+  .panel-section h3 {
+    color: #000;
+  }
+  /* External links print their URLs */
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-family: var(--font-mono);
+    font-size: 0.7em;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  img {
+    max-height: 3in;
+    width: auto;
+  }
 }
 
 /* R17: all animation off under reduced motion. */
