@@ -1,0 +1,74 @@
+---
+// /notes (5.5A §5) — the five curated LinkedIn posts as editorial cards.
+// No embeds, no auto-sync: mono NOTE index + date, title, honest 1–2
+// sentence summary (marked for polish), tags, VIEW ORIGINAL link, and
+// CONNECTED WORK cross-links.
+import { getCollection, render } from "astro:content"
+import Base from "../layouts/Base.astro"
+
+const notes = (await getCollection("notes")).sort((a, b) =>
+  a.data.index.localeCompare(b.data.index)
+)
+const bodies = await Promise.all(notes.map((n) => render(n)))
+---
+
+<Base
+  title="Notes — Gautham Anil"
+  description="Field notes originally published on LinkedIn — the PAAMB build, the ISRO internship, the LeRobot arm, the Evolve internship, and the Arduino workshop."
+>
+  <div class="container nt-head">
+    <p class="mono eyebrow enter"><span class="index-num">01</span> — NOTES</p>
+    <h1 class="t-section enter">Written when it happened.</h1>
+    <p class="section-lede enter">
+      Five posts, originally published on LinkedIn, curated here. Summaries are
+      the site's words; the originals are one click away.
+    </p>
+  </div>
+
+  <section class="section" aria-label="Notes">
+    <div class="container">
+      <ol class="nt-list" role="list">
+        {notes.map((n, i) => {
+          const Body = bodies[i].Content
+          return (
+            <li class="nt-card enter" id={n.id}>
+              <p class="mono nt-meta">
+                <span class="index-num">{n.data.index}</span> · {n.data.date}
+              </p>
+              <h2 class="t-title nt-title">{n.data.title}</h2>
+              <div class="nt-summary"><Body /></div>
+              {n.data.marker && <p class="gm-marker">{n.data.marker}</p>}
+              <p class="mono nt-tags">{n.data.tags.join(" · ")}</p>
+              <footer class="mono nt-links">
+                <a href={n.data.linkedinPost} target="_blank" rel="noopener">
+                  ORIGINALLY PUBLISHED ON LINKEDIN — VIEW ORIGINAL ↗
+                </a>
+                {n.data.connected?.map((c) => <a href={c.href}>[ {c.label} → ]</a>)}
+              </footer>
+            </li>
+          )
+        })}
+      </ol>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nt-head { padding-block: 3.5rem 0; }
+  .nt-head h1 { max-width: 20ch; margin-top: 1rem; }
+  .section-lede { color: var(--ink-soft); margin-top: 1rem; max-width: 58ch; }
+
+  .nt-list { list-style: none; margin: 0; padding: 0; border-top: var(--hairline); }
+  .nt-card {
+    padding-block: 2.5rem;
+    border-bottom: var(--hairline);
+    scroll-margin-top: calc(var(--nav-height) + 1rem);
+  }
+  .nt-meta { color: var(--ink-soft); }
+  .nt-title { margin-top: 0.5rem; max-width: 30ch; }
+  .nt-summary { margin-top: 0.75rem; }
+  .nt-summary :global(p) { max-width: 62ch; color: var(--ink); }
+  .nt-card .gm-marker { margin-top: 0.9rem; }
+  .nt-tags { margin-top: 1rem; color: var(--ink-soft); }
+  .nt-links { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.6rem 2.25rem; }
+</style>

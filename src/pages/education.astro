@@ -1,0 +1,157 @@
+---
+// /education (5.5A §4 + Addendum B). Amrita detailed; Loyola compact —
+// grades 1–12 at one institution, resolved input, no marker. CGPA lives on
+// the resume PDF, not here. Locations are text + maps links — no embeds.
+import Base from "../layouts/Base.astro"
+
+const amritaAreas = [
+  "Kinematics & dynamics",
+  "Control systems",
+  "Embedded systems",
+  "Sensors & instrumentation",
+  "Industrial automation & PLC",
+  "AI in robotics",
+]
+
+const progression = [
+  "PHYSICAL ROBOTICS",
+  "CONTROL",
+  "ROS 2",
+  "SIMULATION",
+  "NAVIGATION",
+  "MULTI-ROBOT SYSTEMS",
+]
+---
+
+<Base
+  title="Education — Gautham Anil"
+  description="B.Tech Automation & Robotics Engineering at Amrita Vishwa Vidyapeetham (2022–2026, Amritapuri); complete schooling at Loyola School, Thiruvananthapuram."
+>
+  <div class="container ed-head">
+    <p class="mono eyebrow enter"><span class="index-num">01</span> — EDUCATION</p>
+    <h1 class="t-section enter">Where the direction was set.</h1>
+  </div>
+
+  <!-- ═══ AMRITA ═══════════════════════════════════════════════════════ -->
+  <section class="section" aria-labelledby="amrita-heading">
+    <div class="container ed-entry">
+      <div class="ed-marks" aria-hidden="true">
+        <img class="ed-logo" src="/media/logos/amrita.png" alt="" loading="lazy" decoding="async" />
+      </div>
+      <div class="ed-main">
+        <h2 id="amrita-heading" class="t-title">Amrita Vishwa Vidyapeetham</h2>
+        <p class="ed-degree">B.Tech, Automation &amp; Robotics Engineering — 2022–2026</p>
+        <p class="mono ed-meta">
+          AMRITAPURI CAMPUS · KERALA, INDIA ·
+          <a href="https://www.google.com/maps/search/?api=1&query=Amrita+Vishwa+Vidyapeetham+Amritapuri" target="_blank" rel="noopener">OPEN IN MAPS ↗</a>
+        </p>
+
+        <div class="ed-grid">
+          <div>
+            <h3 class="mono mono-500 ed-label">CORE STUDY AREAS</h3>
+            <ul class="ed-areas" role="list">
+              {amritaAreas.map((a) => <li>{a}</li>)}
+            </ul>
+
+            <h3 class="mono mono-500 ed-label">ENGINEERING DIRECTION</h3>
+            <p class="mono ed-progression">{progression.join(" → ")}</p>
+            <p class="ed-note">
+              The degree reads left to right: it started with physical robots and
+              control, and each year moved one layer up the stack — into ROS 2,
+              simulation, navigation, and finally multi-robot systems at ISRO.
+            </p>
+          </div>
+          <figure class="ed-figure">
+            <img
+              src="/media/education/amrita-campus.jpg"
+              alt="The Amritapuri campus of Amrita Vishwa Vidyapeetham — buildings between palms, backwaters behind"
+              width="703"
+              height="284"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption class="mono mono-sm">AMRITAPURI CAMPUS</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ LOYOLA (compact) ═════════════════════════════════════════════ -->
+  <section class="section" aria-labelledby="loyola-heading">
+    <div class="container ed-entry ed-entry--compact">
+      <div class="ed-marks" aria-hidden="true">
+        <img class="ed-logo" src="/media/logos/loyola.jpg" alt="" loading="lazy" decoding="async" />
+      </div>
+      <div class="ed-main">
+        <h2 id="loyola-heading" class="t-title">Loyola School, Thiruvananthapuram</h2>
+        <p class="ed-degree">Grades 1–12 — complete schooling, primary through higher secondary</p>
+        <p class="mono ed-meta">
+          THIRUVANANTHAPURAM, KERALA, INDIA ·
+          <a href="https://www.google.com/maps/search/?api=1&query=Loyola+School+Thiruvananthapuram" target="_blank" rel="noopener">OPEN IN MAPS ↗</a>
+        </p>
+        <p class="ed-note">
+          Twelve years at a single school — the whole run, first bell to board
+          exams, at one institution.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ed-head { padding-block: 3.5rem 0; }
+  .ed-head h1 { max-width: 20ch; margin-top: 1rem; }
+
+  .ed-entry {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem 2.5rem;
+  }
+  @media (min-width: 720px) {
+    .ed-entry { grid-template-columns: 120px 1fr; align-items: start; }
+  }
+  .ed-logo {
+    display: block;
+    width: 96px;
+    height: auto;
+    filter: grayscale(1) contrast(1.05);
+    opacity: 0.85;
+    transition: filter 0.25s ease, opacity 0.25s ease;
+  }
+  .ed-entry:hover .ed-logo { filter: none; opacity: 1; }
+  .ed-degree { color: var(--ink-soft); margin-top: 0.4rem; }
+  .ed-meta { margin-top: 0.6rem; color: var(--ink-soft); }
+  .ed-label { margin-top: 2rem; color: var(--ink-soft); font-size: var(--size-mono); }
+  .ed-areas {
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.4rem 2rem;
+  }
+  .ed-areas li { padding-left: 1.2rem; position: relative; font-size: 0.98rem; }
+  .ed-areas li::before { content: "—"; position: absolute; left: 0; color: var(--ink-soft); }
+  .ed-progression { margin-top: 0.75rem; color: var(--ink); }
+  .ed-note { margin-top: 1rem; color: var(--ink-soft); max-width: 58ch; }
+  .ed-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem 3rem;
+    margin-top: 0.5rem;
+  }
+  @media (min-width: 960px) {
+    .ed-grid { grid-template-columns: 1fr 340px; align-items: start; }
+  }
+  .ed-figure { margin: 2rem 0 0; }
+  .ed-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+  }
+  .ed-figure figcaption { margin-top: 0.5rem; color: var(--ink-soft); }
+  .ed-entry--compact { padding-bottom: 1rem; }
+</style>

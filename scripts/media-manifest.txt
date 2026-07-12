@@ -64,6 +64,19 @@ image|media/Gesture-Controlled Bionic Hand  Bionic Arm/design pic 1.jpeg|public/
 # schoolchildren (minors) in it. Student photos are never published.
 image|media/Arduino Hands-On Workshop/vlcsnap-2024-12-04-15h21m52s649.png|public/media/archive/workshop-team.jpg|800|80
 
+# ── Phase 5.5A: logos + education/experience/info media ──────────────────
+# Supplied logo files (DISCOVERY_ADDENDUM). Monochrome treatment is CSS.
+image|media/loyola school logo.jpg|public/media/logos/loyola.jpg|480|85
+image|media/amrita logo.png|public/media/logos/amrita.png|480|png
+image|media/ISRO LOGO.png|public/media/logos/isro.png|480|png
+image|media/URSC LOGO.jpg|public/media/logos/ursc.jpg|480|85
+image|media/hut labs logo.png|public/media/logos/hutlabs.png|480|png
+image|media/evolve robotics logo.png|public/media/logos/evolve.png|480|png
+image|media/amrita campus pic.jpg|public/media/education/amrita-campus.jpg|800|82
+image|media/ursc.jpg|public/media/experience/ursc-gate.jpg|808|82
+image|media/evolve robotics internship/WhatsApp Image 2025-03-22 at 10.50.58_e56712b4.jpg|public/media/experience/evolve-bench.jpg|800|80
+image|media/Gautham.jpg|public/media/info/gautham.jpg|480|82
+
 # NOTE — deliberately absent:
 #   media/Raspberry Pi Four-Wheel Rover/video.mp4 (13.2MB): §5.9 archive uses
 #   screenshots; the video is SKIPPED, pic 1.jpeg will serve in Phase 4.

@@ -1,0 +1,56 @@
+---
+// /log — the engineering log index. All six scaffolds are drafts until
+// Gautham writes them; the pending state is the honest state (§5.8).
+import { getCollection } from "astro:content"
+import Base from "../../layouts/Base.astro"
+
+const entries = (await getCollection("log", ({ data }) => !data.draft)).sort((a, b) =>
+  b.data.date.localeCompare(a.data.date)
+)
+---
+
+<Base
+  title="Engineering Log — Gautham Anil"
+  description="Field-note entries on ROS 2 migrations, TFLite input contracts, serial-bus debugging, and multi-robot planning — written as they happened."
+>
+  <div class="container lg-head">
+    <p class="mono eyebrow enter"><span class="index-num">01</span> — ENGINEERING LOG</p>
+    <h1 class="t-section enter">One mistake and one takeaway per entry.</h1>
+  </div>
+
+  <section class="section" aria-label="Log entries">
+    <div class="container">
+      {entries.length > 0 ? (
+        <ol class="log-list" role="list">
+          {entries.map((e) => (
+            <li class="enter">
+              <a class="log-row" href={`/log/${e.id}/`}>
+                <span class="mono log-row-date">{e.data.date}</span>
+                <span class="log-row-title">{e.data.title}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p class="mono log-pending enter">SIX ENTRIES IN DRAFT — NOTHING PUBLISHED YET.</p>
+      )}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lg-head { padding-block: 3.5rem 0; }
+  .lg-head h1 { max-width: 24ch; margin-top: 1rem; }
+  .log-list { list-style: none; margin: 0; padding: 0; border-top: var(--hairline); }
+  .log-row {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: 1rem 2rem;
+    align-items: baseline;
+    padding-block: 1.1rem;
+    border-bottom: var(--hairline);
+  }
+  .log-row-date { color: var(--ink-soft); }
+  .log-row:hover .log-row-title { color: var(--signal-text); }
+  .log-pending { color: var(--ink-soft); }
+</style>

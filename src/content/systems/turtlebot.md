@@ -4,6 +4,17 @@ title: "TurtleBot3 Red Ball Tracker"
 metaLine: "Visual servoing / Nav2"
 year: "2025"
 hook: "Find the red ball. Then actually drive to it."
+subtitle: "Camera-to-Nav2 visual servoing demo"
+status: "SIMULATED"
+myScope:
+  - "HSV detection node with bearing/distance estimation"
+  - "Search → detect → navigate behavior state machine"
+  - "Integrated Nav2 for goal execution (adapted stack)"
+connected:
+  - label: "REPOSITORY, EXPLAINED"
+    href: "/code/#red-ball-nav"
+  - label: "ALL SYSTEMS + EARLIER BUILDS"
+    href: "/systems/"
 treatment: "compact"
 repo: "https://github.com/GauthamCodes/red_ball_nav"
 draft: false

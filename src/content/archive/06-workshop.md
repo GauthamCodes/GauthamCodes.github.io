@@ -3,6 +3,7 @@ order: 6
 eyebrow: "SEM 5 · 2024"
 title: "Arduino Hands-On Workshop (outreach)"
 tech: "LEADERSHIP · TEACHING · ARDUINO"
+status: "OUTREACH"
 image:
   src: "/media/archive/workshop-team.jpg"
   width: 800

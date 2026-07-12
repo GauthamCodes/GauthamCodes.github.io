@@ -3,6 +3,7 @@ order: 3
 eyebrow: "SEM 4 · 2024"
 title: "Raspberry Pi Four-Wheel Rover"
 tech: "RASPBERRY PI · PYTHON · DC MOTOR CONTROL"
+status: "PHYSICAL"
 image:
   src: "/media/archive/rpi-rover.jpg"
   width: 800

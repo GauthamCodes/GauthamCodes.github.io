@@ -1,83 +1,33 @@
 ---
-// Index page — Phase 1: static sections per PORTFOLIO_SPEC.md §5.
-// No Interaction A (preview panel — Phase 3) or B (Coco graph — Phase 2).
-// Copy voice: engineer's field notes. All copy verbatim from the spec.
-import { getCollection, render } from "astro:content"
+// HOME (Phase 5.5A) — the compressed recruiter interface. Target ≤5,500px
+// desktop. Hero + proof strip + 3 featured systems + experience strip +
+// publication + tightened TTDW + info + contact. The full systems index,
+// archive, and spec-sheet table live on /systems; Interaction A lives there.
+import { getCollection } from "astro:content"
 import Base from "../layouts/Base.astro"
 import site from "../content/site.json"
 
 const systems = (await getCollection("systems", ({ data }) => !data.draft)).sort(
   (a, b) => a.data.index.localeCompare(b.data.index)
 )
+const featured = systems.filter((s) => ["paamb", "coco", "isro"].includes(s.id))
+const experience = (await getCollection("experience")).sort((a, b) => a.data.order - b.data.order)
 
-// Interaction A data: each row's preview medium + thumb (mobile inline).
-// Thumbs are pipeline outputs at /media/<id>/thumb.jpg; ap-agent has no
-// camera media and gets a typographic placeholder instead.
-const panel = systems.map((s) => {
-  const m = s.data.media?.[0]
-  return {
-    id: s.id,
-    hook: s.data.hook,
-    kind: m ? m.type : "none",
-    src: m?.src,
-    poster: m?.type === "video" ? m.poster : undefined,
-    thumb: m ? `/media/${s.id}/thumb.jpg` : undefined,
-    alt: m?.alt ?? "",
-  }
-})
-
-// §5.5 Things That Didn't Work — final copy (approved).
+// §5.5 Things That Didn't Work — final copy (approved), tightened layout.
 const ttdw = [
-  {
-    head: "THE TOPICS DISAPPEARED.",
-    body: "After migrating to ROS 2 Jazzy and Gazebo Harmonic, `ros2 topic list` returned nothing. The robot was fine; my mental model of the sim–ROS bridge wasn't.",
-    href: "/systems/coco/",
-    label: "Coco Robot",
-  },
-  {
-    head: "THE MODEL RAN. IT DETECTED NOTHING.",
-    body: "The dashboard's TFLite inference was silently wrong until I matched the model's real contract: grayscale, 96×96, INT8, softmax.",
-    href: "/systems/paamb/",
-    label: "PAAMB",
-  },
-  {
-    head: "THE BUS LIED.",
-    body: "Six daisy-chained serial-bus servos, intermittent faults, no microcontroller to blame. Debugging happened at the protocol level.",
-    href: "/systems/lerobot/",
-    label: "LeRobot arm",
-  },
-  {
-    head: "ONE ARDUINO WASN'T ENOUGH FOR ONE HAND.",
-    body: "The bionic hand's first power architecture browned out under the full actuator load. The fix wasn't code: the servo class changed (MG998-class → SG-series) and the system split across two Arduino boards.",
-    href: "/#archive",
-    label: "Bionic Hand (Archive)",
-  },
+  { head: "THE TOPICS DISAPPEARED.", body: "After migrating to ROS 2 Jazzy and Gazebo Harmonic, `ros2 topic list` returned nothing. The robot was fine; my mental model of the sim–ROS bridge wasn't.", href: "/systems/coco/", label: "Coco Robot" },
+  { head: "THE MODEL RAN. IT DETECTED NOTHING.", body: "The dashboard's TFLite inference was silently wrong until I matched the model's real contract: grayscale, 96×96, INT8, softmax.", href: "/systems/paamb/", label: "PAAMB" },
+  { head: "THE BUS LIED.", body: "Six daisy-chained serial-bus servos, intermittent faults, no microcontroller to blame. Debugging happened at the protocol level.", href: "/systems/lerobot/", label: "LeRobot arm" },
+  { head: "ONE ARDUINO WASN'T ENOUGH FOR ONE HAND.", body: "The bionic hand's first power architecture browned out under the full actuator load. The fix wasn't code: the servo class changed (MG998-class → SG-series) and the system split across two Arduino boards.", href: "/systems/#archive", label: "Bionic Hand (Archive)" },
 ]
 
-// §5.8 log (published only — drafts never appear) + §5.9 archive.
-const logEntries = (await getCollection("log", ({ data }) => !data.draft))
-  .sort((a, b) => b.data.date.localeCompare(a.data.date))
-  .slice(0, 5)
-const archive = (await getCollection("archive", ({ data }) => !data.draft)).sort(
-  (a, b) => a.data.order - b.data.order
-)
-const archiveBodies = await Promise.all(archive.map((e) => render(e)))
-
-// §5.7 Systems I Work With — spec-sheet rows, verbatim.
-const specSheet = [
-  ["ROBOT MIDDLEWARE", "ROS 2 (Humble, Jazzy) — nodes, launch, TF2, ros2_control, Nav2, SLAM Toolbox"],
-  ["SIMULATION", "Gazebo (Classic → Harmonic migration), URDF/xacro from CAD meshes, ros_gz_bridge"],
-  ["PERCEPTION", "OpenCV, TFLite / Edge Impulse (FOMO, MobileNetV2), YOLOv8 (training/eval)"],
-  ["EMBEDDED", "ESP32, Arduino, PIC16F877A — I2C, SPI, UART, serial-bus servos, PCA9685"],
-  ["LANGUAGES", "Python (primary), Embedded C/C++, MATLAB"],
-  ["MECHANICAL", "Fusion 360, SolidWorks, FEA, FDM 3D printing"],
-  ["BACKEND & AI", "Flask, FastAPI, LangGraph, local inference (Ollama)"],
-  ["ENVIRONMENT", "Ubuntu 24.04, Git, dual-boot workflow, GitHub Actions"],
-]
+// Featured rows render the pipeline's 480w thumbs (12–44KB) — right-sized
+// for the 280px column, cheap enough to load eagerly.
+const featuredThumb = (id: string) => `/media/${id}/thumb.jpg`
 ---
 
 <Base>
-  <!-- ═══ §5.1 HERO ═══════════════════════════════════════════════════ -->
+  <!-- ═══ HERO ════════════════════════════════════════════════════════ -->
   <section class="hero graph-paper" aria-labelledby="hero-heading">
     <div class="container grid-12 hero-grid">
       <div class="hero-left">
@@ -88,7 +38,7 @@ const specSheet = [
         </p>
 
         <h1 id="hero-heading" class="t-hero enter">
-          I build, break, and fix robots<br />from the ground up.
+          I take robots from CAD file<br />to moving machine.
         </h1>
 
         <p class="hero-lede enter">
@@ -96,7 +46,13 @@ const specSheet = [
           a URDF meets a real motor and simulation survives contact with hardware.
         </p>
 
-        <p class="mono hero-stack enter">ROS 2 · GAZEBO · EMBEDDED C/C++ · PYTHON · COMPUTER VISION</p>
+        <p class="mono hero-proof enter" aria-label="Proof points">
+          ISRO — URSC&ensp;·&ensp;IEEE ICRM 2025&ensp;·&ensp;3 INTERNSHIPS&ensp;·&ensp;7 SYSTEMS
+        </p>
+
+        <p class="mono hero-trajectory enter">
+          TRAJECTORY&ensp;LINE FOLLOWER ('23) → PI + PYTHON ('24) → ROS 2 ('25) → IEEE ('25)
+        </p>
 
         <p class="hero-location enter">Kerala, India — open to relocation, including internationally.</p>
 
@@ -105,167 +61,92 @@ const specSheet = [
 
       <div class="hero-right enter">
         <figure class="hero-media">
-          <video
-            src="/media/paamb/gait-serpentine.webm"
-            poster="/media/paamb/gait-serpentine-poster.jpg"
-            width="848"
-            height="478"
-            data-autoplay
-            loop
-            muted
-            playsinline
-            preload="none"
-            aria-label="The seven-joint PAAMB snake robot performing its serpentine gait — real hardware"
-          />
+          <div class="hero-crop">
+            <video
+              src="/media/paamb/gait-serpentine.webm"
+              poster="/media/paamb/gait-serpentine-poster.jpg"
+              width="848"
+              height="478"
+              data-autoplay
+              loop
+              muted
+              playsinline
+              preload="none"
+              aria-label="The seven-joint PAAMB snake robot performing its serpentine gait — real hardware"
+            />
+          </div>
           <figcaption class="mono mono-sm hero-media-caption">
             PAAMB SERPENTINE GAIT — HERO STAND-IN UNTIL THE COCO/HARMONIC LOOP IS RECORDED
           </figcaption>
         </figure>
         <dl class="mono hero-spec">
           <div><dt>SYSTEM</dt><dd>7-JOINT SERPENTINE SNAKE</dd></div>
-          <div><dt>GAITS</dt><dd>UNDULATION · SIDEWINDING · CONCERTINA</dd></div>
-          <div><dt>FIRMWARE</dt><dd>ESP32 + PCA9685 · 7× MG996R</dd></div>
           <div><dt>STATUS</dt><dd><span class="status-dot" aria-hidden="true"></span> HARDWARE RECORDING, REAL ROBOT</dd></div>
         </dl>
       </div>
     </div>
   </section>
 
-  <!-- ═══ §5.2 SELECTED SYSTEMS ═══════════════════════════════════════ -->
-  <section id="systems" class="section" aria-labelledby="systems-heading">
+  <!-- ═══ 01 FEATURED SYSTEMS ═════════════════════════════════════════ -->
+  <section id="systems" class="section" aria-labelledby="feat-heading">
     <div class="container">
       <p class="mono eyebrow enter"><span class="index-num">01</span> — SELECTED SYSTEMS</p>
-      <h2 id="systems-heading" class="sr-only">Selected Systems</h2>
-      <p class="section-lede enter">Real hardware, real simulation. Every system links to its source.</p>
+      <h2 id="feat-heading" class="sr-only">Selected Systems</h2>
 
-      <div class="sys-layout">
-        <ol class="sys-index" role="list">
-          {systems.map((s, i) => (
-            <li class="enter">
-              <a class="sys-row" href={`/systems/${s.id}/`} data-i={i} data-hook={s.data.hook}>
-                {panel[i].thumb ? (
-                  <img class="sys-thumb" src={panel[i].thumb} alt="" loading="lazy" decoding="async" />
-                ) : (
-                  <span class="sys-thumb sys-thumb--empty mono" aria-hidden="true">{s.data.index}</span>
-                )}
-                <span class="mono index-num sys-num">{s.data.index}</span>
-                <span class="sys-title t-title">{s.data.title}</span>
-                <span class="mono sys-meta">{s.data.metaLine}</span>
-                <span class="mono sys-year">{s.data.year}</span>
+      <ol class="feat-list" role="list">
+        {featured.map((s) => {
+          return (
+            <li class="feat-row enter">
+              <a class="feat-media" href={`/systems/${s.id}/`} tabindex="-1" aria-hidden="true">
+                <img src={featuredThumb(s.id)} alt="" width="480" height="300" loading="eager" decoding="async" />
               </a>
-            </li>
-          ))}
-        </ol>
-
-        <!-- Interaction A (§6): sticky preview panel, desktop only, JS only.
-             Decorative duplicate of row content — hidden from the a11y tree.
-             The site's second and FINAL interaction (R13). -->
-        <aside class="sys-panel" aria-hidden="true">
-          <div class="sys-panel-media">
-            {panel.map((p, i) => (
-              <div class={`sys-layer${i === 0 ? " active" : ""}`} data-i={i}>
-                {p.kind === "video" && (
-                  <video src={p.src} poster={p.poster} muted loop playsinline preload="none" tabindex="-1" />
-                )}
-                {p.kind === "img" && <img src={p.src} alt="" loading="lazy" decoding="async" />}
-                {p.kind === "none" && (
-                  <div class="sys-layer-empty mono">SUPERVISOR / WORKER PIPELINE — SEE THE CASE PAGE</div>
-                )}
+              <div class="feat-body">
+                <p class="mono feat-meta">
+                  <span class="index-num">{s.data.index}</span> · {s.data.status} · {s.data.year}
+                </p>
+                <h3 class="t-title"><a href={`/systems/${s.id}/`}>{s.data.title}</a></h3>
+                <p class="feat-subtitle">{s.data.subtitle}</p>
+                <p class="mono feat-scope">MY SCOPE — {s.data.myScope?.[0]}</p>
+                <p class="mono feat-open"><a href={`/systems/${s.id}/`}>[ OPEN SYSTEM → ]</a></p>
               </div>
-            ))}
-          </div>
-          <p class="mono sys-panel-hook" id="sys-hook">{panel[0].hook}</p>
-        </aside>
-      </div>
+            </li>
+          )
+        })}
+      </ol>
+
+      <p class="mono feat-all enter">
+        <a href="/systems/">[ ALL SYSTEMS + EARLIER BUILDS → ]</a>
+      </p>
     </div>
   </section>
 
-  <!-- ═══ §5.4 FIELD NOTE — ISRO (dark panel) ═════════════════════════ -->
-  <section id="field-note" class="section panel-section" aria-labelledby="fieldnote-heading">
-    <div class="container grid-12 fn-grid">
-      <div class="fn-left">
-        <p class="mono fn-eyebrow enter">
-          <span class="index-num">02</span> — FIELD NOTE / 2025<br />
-          U R RAO SATELLITE CENTRE — ISRO<br />
-          MULTI-ROBOT SYSTEMS
-        </p>
-        <blockquote class="fn-quote enter">
-          <p id="fieldnote-heading" class="t-title">
-            "Planning movement for one robot is a navigation problem. Add more
-            robots and every path becomes a constraint on every other."
-          </p>
-        </blockquote>
-        <p class="mono enter"><a href="/systems/isro/">READ THE CASE STUDY →</a></p>
-      </div>
-
-      <figure class="fn-figure enter">
-        <!-- Static SVG (§5.4): three grid paths, one conflict cell in --signal,
-             its resolved alternative dashed. No scroll animation (R13). -->
-        <svg viewBox="0 0 520 320" role="img" aria-labelledby="fn-svg-title" class="fn-svg">
-          <title id="fn-svg-title">Three robot paths on a planning grid; one shared cell marked as a conflict, with a resolved detour around it</title>
-          <!-- grid -->
-          <g stroke="#2A2F2C" stroke-width="1">
-            {Array.from({ length: 12 }, (_, i) => (
-              <line x1={20 + i * 40} y1="20" x2={20 + i * 40} y2="300" />
-            ))}
-            {Array.from({ length: 8 }, (_, i) => (
-              <line x1="20" y1={20 + i * 40} x2="460" y2={20 + i * 40} />
-            ))}
-          </g>
-          <!-- conflict cell (the one signal accent) -->
-          <rect x="220" y="140" width="40" height="40" fill="#E8490F" fill-opacity="0.85" />
-          <!-- ROBOT A: horizontal through the conflict cell -->
-          <polyline points="20,160 220,160 240,160 460,160" fill="none" stroke="#E6E8E3" stroke-width="2.5" />
-          <circle cx="20" cy="160" r="6" fill="#E6E8E3" />
-          <!-- ROBOT B: original path crosses the same cell (thin, faded) -->
-          <polyline points="240,300 240,180 240,160 240,20" fill="none" stroke="#E6E8E3" stroke-width="1.2" stroke-opacity="0.35" />
-          <!-- ROBOT B resolved: detour around the conflict (dashed) -->
-          <polyline points="240,300 240,200 200,200 200,120 240,120 240,20" fill="none" stroke="#E6E8E3" stroke-width="2.5" stroke-dasharray="6 5" />
-          <circle cx="240" cy="300" r="6" fill="#E6E8E3" />
-          <!-- ROBOT C: lower path, no conflict -->
-          <polyline points="20,260 340,260 340,220 460,220" fill="none" stroke="#E6E8E3" stroke-width="2.5" stroke-opacity="0.55" />
-          <circle cx="20" cy="260" r="6" fill="#E6E8E3" fill-opacity="0.55" />
-          <!-- labels -->
-          <g fill="#E6E8E3" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="0.08em">
-            <text x="26" y="150">ROBOT A</text>
-            <text x="248" y="292">ROBOT B</text>
-            <text x="26" y="250">ROBOT C</text>
-            <text x="268" y="150" fill="#E8490F">CONFLICT t=7</text>
-            <text x="120" y="110">RESOLVED −</text>
-          </g>
-        </svg>
-        <figcaption class="mono mono-sm fn-caption">
-          Conceptual visualisation. No proprietary systems or data shown.
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- ═══ §5.5 THINGS THAT DIDN'T WORK ════════════════════════════════ -->
-  <section id="ttdw" class="section" aria-labelledby="ttdw-heading">
+  <!-- ═══ 02 EXPERIENCE STRIP ═════════════════════════════════════════ -->
+  <section id="experience" class="section" aria-labelledby="exp-heading">
     <div class="container">
-      <p class="mono eyebrow enter"><span class="index-num">03</span> — THINGS THAT DIDN'T WORK</p>
-      <h2 id="ttdw-heading" class="sr-only">Things That Didn't Work</h2>
-      <p class="section-lede enter">Every one of these taught me more than the demos did.</p>
-
-      <ol class="ttdw-list" role="list">
-        {ttdw.map((t) => (
-          <li class="ttdw-item enter">
-            <h3 class="mono mono-500 ttdw-head">{t.head}</h3>
-            <p class="ttdw-body">{t.body}</p>
-            <p class="mono ttdw-link"><a href={t.href}>→ {t.label}</a></p>
+      <p class="mono eyebrow enter"><span class="index-num">02</span> — EXPERIENCE</p>
+      <h2 id="exp-heading" class="sr-only">Experience</h2>
+      <ol class="exp-strip" role="list">
+        {experience.map((e) => (
+          <li class="enter">
+            <a class="exp-row" href={`/experience/#${e.id}`}>
+              <span class="exp-org">{e.data.org}</span>
+              <span class="exp-role">{e.data.role}</span>
+              <span class="mono exp-dates">{e.data.dates}</span>
+              <span class="exp-focus">{e.data.oneLiner}</span>
+            </a>
           </li>
         ))}
       </ol>
+      <p class="mono feat-all enter"><a href="/experience/">[ FULL EXPERIENCE → ]</a></p>
     </div>
   </section>
 
-  <!-- ═══ §5.6 PUBLICATION ════════════════════════════════════════════ -->
+  <!-- ═══ 03 PUBLICATION ══════════════════════════════════════════════ -->
   <section id="publication" class="section" aria-labelledby="pub-heading">
     <div class="container">
       <div class="pub enter">
         <div class="pub-top mono">
-          <span><span class="index-num">04</span> — PUBLICATION</span>
+          <span><span class="index-num">03</span> — PUBLICATION</span>
           <span>IEEE ICRM 2025 · XPLORE · SCOPUS</span>
         </div>
         <h2 id="pub-heading" class="t-title pub-title">
@@ -289,124 +170,59 @@ const specSheet = [
     </div>
   </section>
 
-  <!-- ═══ §5.7 SYSTEMS I WORK WITH ════════════════════════════════════ -->
-  <section id="stack" class="section" aria-labelledby="stack-heading">
+  <!-- ═══ 04 THINGS THAT DIDN'T WORK (tightened) ══════════════════════ -->
+  <section id="ttdw" class="section" aria-labelledby="ttdw-heading">
     <div class="container">
-      <p class="mono eyebrow enter"><span class="index-num">05</span> — SYSTEMS I WORK WITH</p>
-      <h2 id="stack-heading" class="sr-only">Systems I Work With</h2>
-      <dl class="spec-sheet">
-        {specSheet.map(([k, v]) => (
-          <div class="spec-row enter">
-            <dt class="mono">{k}</dt>
-            <dd>{v}</dd>
-          </div>
+      <p class="mono eyebrow enter"><span class="index-num">04</span> — THINGS THAT DIDN'T WORK</p>
+      <h2 id="ttdw-heading" class="sr-only">Things That Didn't Work</h2>
+      <p class="section-lede enter">Every one of these taught me more than the demos did.</p>
+      <ol class="ttdw-list" role="list">
+        {ttdw.map((t) => (
+          <li class="ttdw-item enter">
+            <h3 class="mono mono-500 ttdw-head">{t.head}</h3>
+            <p class="ttdw-body">{t.body}</p>
+            <p class="mono ttdw-link"><a href={t.href}>→ {t.label}</a></p>
+          </li>
         ))}
-      </dl>
-    </div>
-  </section>
-
-  <!-- ═══ §5.8 ENGINEERING LOG ════════════════════════════════════════ -->
-  <section id="log" class="section" aria-labelledby="log-heading">
-    <div class="container">
-      <p class="mono eyebrow enter"><span class="index-num">06</span> — ENGINEERING LOG</p>
-      <h2 id="log-heading" class="sr-only">Engineering Log</h2>
-      {logEntries.length > 0 ? (
-        <ol class="log-list" role="list">
-          {logEntries.map((e) => (
-            <li class="enter">
-              <a class="log-row" href={`/log/${e.id}/`}>
-                <span class="mono log-row-date">{e.data.date}</span>
-                <span class="log-row-title">{e.data.title}</span>
-              </a>
-            </li>
-          ))}
-        </ol>
-      ) : (
-        <p class="mono log-pending enter">SIX ENTRIES IN DRAFT — NOTHING PUBLISHED YET.</p>
-      )}
-    </div>
-  </section>
-
-  <!-- ═══ §5.9 ARCHIVE — earlier builds ═══════════════════════════════ -->
-  <section id="archive" class="section" aria-labelledby="archive-heading">
-    <div class="container">
-      <p class="mono eyebrow enter"><span class="index-num">07</span> — ARCHIVE</p>
-      <h2 id="archive-heading" class="sr-only">Archive — earlier builds</h2>
-      <p class="section-lede enter">
-        Earlier builds, 2023–2025. Screenshots are what survive. The trajectory:
-        sensors on an Arduino → Python on a Pi → ROS 2 → a published platform.
-      </p>
-
-      <ol class="arc-list" role="list">
-        {archive.map((e, i) => {
-          const Body = archiveBodies[i].Content
-          return (
-            <li class={`arc-entry enter${e.data.featured ? " arc-featured" : ""}`}>
-              <p class="mono arc-eyebrow">
-                {e.data.eyebrow}
-                {e.data.featured && <span class="arc-flag"> — FEATURED</span>}
-              </p>
-              <h3 class="arc-title">{e.data.title}</h3>
-              <div class="arc-body"><Body /></div>
-              <p class="mono arc-tech">{e.data.tech}</p>
-              {e.data.linkedinPost && (
-                <p class="mono arc-link">
-                  <a href={e.data.linkedinPost} target="_blank" rel="noopener">[ WRITE-UP ON LINKEDIN ↗ ]</a>
-                </p>
-              )}
-              {e.data.marker && <p class="gm-marker">{e.data.marker}</p>}
-              <div class="arc-media">
-                {e.data.image && (
-                  <figure>
-                    <img src={e.data.image.src} alt={e.data.image.alt} width={e.data.image.width} height={e.data.image.height} loading="lazy" decoding="async" />
-                    {e.data.image.caption && <figcaption class="mono mono-sm">{e.data.image.caption}</figcaption>}
-                  </figure>
-                )}
-                {e.data.image2 && (
-                  <figure>
-                    <img src={e.data.image2.src} alt={e.data.image2.alt} width={e.data.image2.width} height={e.data.image2.height} loading="lazy" decoding="async" />
-                    {e.data.image2.caption && <figcaption class="mono mono-sm">{e.data.image2.caption}</figcaption>}
-                  </figure>
-                )}
-              </div>
-            </li>
-          )
-        })}
       </ol>
     </div>
   </section>
 
-  <!-- ═══ §5.10 INFO / ABOUT ══════════════════════════════════════════ -->
+  <!-- ═══ 05 INFO ═════════════════════════════════════════════════════ -->
   <section id="info" class="section" aria-labelledby="info-heading">
-    <div class="container">
-      <p class="mono eyebrow enter"><span class="index-num">08</span> — INFO</p>
-      <h2 id="info-heading" class="sr-only">Info</h2>
-      <div class="info-body">
-        <p class="enter">
-          I got into robotics through things that didn't behave the way I expected.
-          A simulated rover became a published test platform. A final-year project
-          became a snake robot with seven joints and three gaits. An internship at
-          ISRO turned "shortest path" into a negotiation between robots.
+    <div class="container info-grid">
+      <div>
+        <p class="mono eyebrow enter"><span class="index-num">05</span> — INFO</p>
+        <h2 id="info-heading" class="sr-only">Info</h2>
+        <div class="info-body">
+          <p class="enter">
+            I got into robotics through things that didn't behave the way I expected.
+            A simulated rover became a published test platform. A final-year project
+            became a snake robot with seven joints and three gaits. An internship at
+            ISRO turned "shortest path" into a negotiation between robots.
+          </p>
+          <p class="enter">
+            Most of my work sits in the messy middle — where a URDF meets a real
+            motor, where a control loop meets a serial-bus fault. I like getting a
+            system running. I like even more finding out why it wasn't.
+          </p>
+          <p class="enter">B.Tech Automation &amp; Robotics, Amrita Vishwa Vidyapeetham, 2026.</p>
+        </div>
+        <p class="mono info-facts enter">BASE KERALA, IN · RELOCATION OPEN, INCL. INTERNATIONAL</p>
+        <p class="mono info-facts enter">
+          OUTREACH — LED AN ARDUINO WORKSHOP FOR ~50 SCHOOL STUDENTS
         </p>
-        <p class="enter">
-          Most of my work sits in the messy middle — where a URDF meets a real
-          motor, where a control loop meets a serial-bus fault. I like getting a
-          system running. I like even more finding out why it wasn't.
-        </p>
-        <p class="enter">B.Tech Automation &amp; Robotics, Amrita Vishwa Vidyapeetham, 2026.</p>
       </div>
-      <p class="mono info-facts enter">BASE KERALA, IN · RELOCATION OPEN, INCL. INTERNATIONAL</p>
-      <p class="mono info-facts enter">
-        TRAJECTORY LINE FOLLOWER ('23) → PI + PYTHON ('24) → ROS 2 ('25) → IEEE ('25)
-        · OUTREACH LED ARDUINO WORKSHOP FOR ~50 SCHOOL STUDENTS
-      </p>
+      <figure class="info-photo enter">
+        <img src="/media/info/gautham.jpg" alt="Gautham Anil" width="365" height="480" loading="lazy" decoding="async" />
+      </figure>
     </div>
   </section>
 
-  <!-- ═══ §5.11 CONTACT ═══════════════════════════════════════════════ -->
+  <!-- ═══ 06 CONTACT ══════════════════════════════════════════════════ -->
   <section id="contact" class="section" aria-labelledby="contact-heading">
     <div class="container">
-      <p class="mono eyebrow enter"><span class="index-num">09</span> — CONTACT</p>
+      <p class="mono eyebrow enter"><span class="index-num">06</span> — CONTACT</p>
       <h2 id="contact-heading" class="t-section contact-ask enter">
         Have a robot problem worth thinking about?
       </h2>
@@ -428,46 +244,8 @@ const specSheet = [
 </Base>
 
 <script>
-  // Interaction A (§6) — index preview panel. Vanilla, no libraries.
-  // Hover OR keyboard focus on a row crossfades the sticky panel (180ms via
-  // CSS) and swaps the hook line. Videos play only while their row is active,
-  // and never under prefers-reduced-motion. JS-off: rows are plain links.
-  {
-    const rows = Array.from(document.querySelectorAll<HTMLAnchorElement>(".sys-row"))
-    const layers = Array.from(document.querySelectorAll<HTMLElement>(".sys-layer"))
-    const hookEl = document.getElementById("sys-hook")
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches
-    const desktop = () => matchMedia("(min-width: 900px)").matches
-
-    const activate = (i: number, hook: string) => {
-      if (!desktop()) return
-      for (const layer of layers) {
-        const on = layer.dataset.i === String(i)
-        layer.classList.toggle("active", on)
-        const video = layer.querySelector("video")
-        if (video) {
-          if (on && !reduced) video.play().catch(() => {})
-          else video.pause()
-        }
-      }
-      if (hookEl && hook) hookEl.textContent = hook
-    }
-
-    rows.forEach((row) => {
-      row.addEventListener("mouseenter", () =>
-        activate(Number(row.dataset.i), row.dataset.hook ?? "")
-      )
-    })
-    // focusin bubbles (focus doesn't) — covers keyboard tabbing through rows.
-    document.querySelector(".sys-index")?.addEventListener("focusin", (e) => {
-      const row = (e.target as HTMLElement).closest<HTMLAnchorElement>(".sys-row")
-      if (row) activate(Number(row.dataset.i), row.dataset.hook ?? "")
-    })
-    // Panel starts on row 0; kick its video if allowed.
-    activate(0, rows[0]?.dataset.hook ?? "")
-  }
-
-  // §5.11: copy-to-clipboard is the only JS in the contact section.
+  // §5.11: copy-to-clipboard — not an interaction under R13's definition
+  // (utility button), and the only JS on this page beyond Base's plumbing.
   const btn = document.getElementById("copy-email") as HTMLButtonElement | null
   const status = document.getElementById("copy-status")
   btn?.addEventListener("click", async () => {
@@ -480,26 +258,28 @@ const specSheet = [
         if (status) status.textContent = ""
       }, 2000)
     } catch {
-      // Clipboard unavailable (permissions/http): leave the mailto link as the path.
+      /* clipboard unavailable: the mailto link remains the path */
     }
   })
 </script>
 
 <style>
-  /* ── Hero (§5.1): 7/12 left, 5/12 right, stacks on mobile ── */
+  /* HOME is the compressed recruiter interface (≤5,500px desktop): the
+     field-log 140px rhythm belongs to the long pages; home runs tighter. */
+  .section {
+    padding-block: clamp(52px, 6vw, 80px);
+  }
+
+  /* ── Hero ── */
   .hero {
-    padding-block: calc(var(--space-section) * 0.75) var(--space-section);
+    padding-block: 3rem 3.5rem;
   }
   .hero-grid {
     align-items: start;
-    row-gap: 3rem;
+    row-gap: 2.5rem;
   }
-  .hero-left {
-    grid-column: 1 / span 12;
-  }
-  .hero-right {
-    grid-column: 1 / span 12;
-  }
+  .hero-left { grid-column: 1 / span 12; }
+  .hero-right { grid-column: 1 / span 12; }
   @media (min-width: 900px) {
     .hero-left { grid-column: 1 / span 7; }
     .hero-right { grid-column: 8 / span 5; }
@@ -508,465 +288,139 @@ const specSheet = [
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem 1.75rem;
-    margin-bottom: 2.25rem;
+    margin-bottom: 2rem;
   }
-  .hero-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    white-space: nowrap;
-  }
-  .hero-lede {
+  .hero-status { display: inline-flex; align-items: center; gap: 0.5rem; white-space: nowrap; }
+  .hero-lede { margin-top: 1.5rem; max-width: 46ch; }
+  .hero-proof {
     margin-top: 1.75rem;
-    max-width: 46ch;
+    padding-block: 0.8rem;
+    border-block: var(--hairline);
+    color: var(--ink);
   }
-  .hero-stack {
-    margin-top: 1.5rem;
-    color: var(--ink-soft);
-  }
-  .hero-location {
-    margin-top: 0.75rem;
-    color: var(--ink-soft);
-    font-size: 1rem;
-  }
-  .hero-cta {
-    display: inline-block;
-    margin-top: 1.5rem;
-  }
-  .hero-media img,
-  .hero-media video {
-    display: block;
-    width: 100%;
-    height: auto;
+  .hero-trajectory { margin-top: 0.9rem; color: var(--ink-soft); }
+  .hero-location { margin-top: 0.9rem; color: var(--ink-soft); font-size: 1rem; }
+  .hero-cta { display: inline-block; margin-top: 1.25rem; }
+  /* tight crop: 4:3 window over the 16:9 gait clip */
+  .hero-crop {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
     border: var(--hairline);
     border-radius: var(--radius);
   }
-  .hero-media-caption {
-    margin-top: 0.5rem;
-    color: var(--ink-soft);
+  .hero-crop video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
-  .hero-spec {
-    margin: 1.5rem 0 0;
-    border-top: var(--hairline);
-  }
+  .hero-media-caption { margin-top: 0.5rem; color: var(--ink-soft); }
+  .hero-spec { margin: 1.25rem 0 0; border-top: var(--hairline); }
   .hero-spec div {
     display: grid;
     grid-template-columns: 6rem 1fr;
     gap: 1rem;
-    padding-block: 0.55rem;
+    padding-block: 0.5rem;
     border-bottom: var(--hairline);
   }
-  .hero-spec dt {
-    color: var(--ink-soft);
-  }
-  .hero-spec dd {
-    margin: 0;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
+  .hero-spec dt { color: var(--ink-soft); }
+  .hero-spec dd { margin: 0; display: inline-flex; align-items: center; gap: 0.5rem; }
 
-  /* ── Shared section furniture ── */
-  .section-lede {
-    color: var(--ink-soft);
-    margin-bottom: 3rem;
-  }
+  .section-lede { color: var(--ink-soft); margin-bottom: 1.25rem; }
 
-  /* ── Selected Systems (§5.2): editorial index + Interaction A panel ── */
-  .sys-layout {
-    display: block;
-  }
-  @media (min-width: 900px) {
-    .sys-layout {
-      display: grid;
-      grid-template-columns: 7fr 5fr;
-      gap: var(--gutter);
-      align-items: start;
-    }
-  }
-  .sys-index {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    border-top: var(--hairline);
-  }
-  .sys-row {
+  /* ── Featured systems: editorial rows ── */
+  .feat-list { list-style: none; margin: 0; padding: 0; border-top: var(--hairline); }
+  .feat-row {
     display: grid;
-    grid-template-columns: 3rem 1fr auto auto;
-    align-items: baseline;
-    gap: 0.35rem 1.5rem;
+    grid-template-columns: 1fr;
+    gap: 1rem 2.5rem;
     padding-block: 1.4rem;
     border-bottom: var(--hairline);
   }
-  .sys-row:hover .sys-title,
-  .sys-row:focus-visible .sys-title {
-    color: var(--signal-text);
+  @media (min-width: 820px) {
+    .feat-row { grid-template-columns: 280px 1fr; align-items: center; }
   }
-  .sys-meta,
-  .sys-year {
-    color: var(--ink-soft);
-    white-space: nowrap;
-  }
-  /* Mobile (<900px): no panel — each row shows a small inline thumbnail. */
-  .sys-thumb {
-    display: none;
-  }
-  @media (max-width: 899px) {
-    .sys-row {
-      grid-template-columns: 96px 1fr;
-      align-items: start;
-    }
-    .sys-thumb {
-      display: block;
-      grid-row: 1 / span 4;
-      width: 96px;
-      height: 64px;
-      object-fit: cover;
-      border: var(--hairline);
-      border-radius: var(--radius);
-    }
-    .sys-thumb--empty {
-      display: grid;
-      place-items: center;
-      background: var(--paper-raised);
-      color: var(--ink-soft);
-    }
-    .sys-num { grid-column: 2; }
-    .sys-title { grid-column: 2; }
-    .sys-meta,
-    .sys-year {
-      grid-column: 2;
-      white-space: normal;
-    }
-  }
-
-  /* Interaction A panel: desktop + JS only; 16:10; 180ms crossfade. */
-  .sys-panel {
-    display: none;
-  }
-  @media (min-width: 900px) {
-    :global(.js) .sys-panel {
-      display: block;
-      position: sticky;
-      top: calc(var(--nav-height) + 2rem);
-    }
-  }
-  .sys-panel-media {
-    position: relative;
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    border: var(--hairline);
-    border-radius: var(--radius);
-    background: var(--paper-raised);
-  }
-  .sys-layer {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    transition: opacity 180ms ease;
-  }
-  .sys-layer.active {
-    opacity: 1;
-  }
-  .sys-layer img,
-  .sys-layer video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .sys-layer-empty {
-    height: 100%;
-    display: grid;
-    place-items: center;
-    padding: 2rem;
-    text-align: center;
-    color: var(--ink-soft);
-  }
-  .sys-panel-hook {
-    margin-top: 0.9rem;
-    color: var(--ink-soft);
-  }
-
-  /* ── Field note (§5.4): dark panel ── */
-  .fn-grid {
-    row-gap: 3rem;
-  }
-  .fn-left {
-    grid-column: 1 / span 12;
-  }
-  .fn-figure {
-    grid-column: 1 / span 12;
-    margin: 0;
-  }
-  @media (min-width: 900px) {
-    .fn-left { grid-column: 1 / span 6; }
-    .fn-figure { grid-column: 7 / span 6; }
-  }
-  .fn-eyebrow {
-    /* color-mix, NOT opacity — opacity would also dim the .index-num child
-       below AA contrast (R17); the signal number must stay full-strength. */
-    color: color-mix(in srgb, var(--panel-ink) 78%, var(--panel));
-    margin-bottom: 2rem;
-    line-height: 1.9;
-  }
-  .fn-quote {
-    margin: 0 0 2rem;
-    max-width: 34ch;
-  }
-  .fn-svg {
+  .feat-media img {
     display: block;
     width: 100%;
-    height: auto;
-    border: var(--hairline-panel);
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border: var(--hairline);
     border-radius: var(--radius);
   }
-  .fn-caption {
-    margin-top: 0.6rem;
-    color: var(--panel-ink);
-    opacity: 0.65;
-  }
-  .panel-section a:hover {
-    color: var(--panel-ink);
-    box-shadow: inset 0 -2px 0 var(--signal);
-  }
+  .feat-meta { color: var(--ink-soft); }
+  .feat-body h3 { margin-top: 0.4rem; }
+  .feat-subtitle { color: var(--ink-soft); margin-top: 0.35rem; }
+  .feat-scope { margin-top: 0.6rem; color: var(--ink-soft); max-width: 60ch; }
+  .feat-open { margin-top: 0.6rem; }
+  .feat-all { margin-top: 1.25rem; }
 
-  /* ── TTDW (§5.5) ── */
-  .ttdw-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 0;
-    border-top: var(--hairline);
-  }
-  .ttdw-item {
-    padding-block: 2rem;
-    border-bottom: var(--hairline);
-  }
-  .ttdw-head {
-    font-size: var(--size-mono);
-  }
-  .ttdw-body {
-    margin-top: 0.75rem;
-    max-width: 62ch;
-  }
-  .ttdw-link {
-    margin-top: 0.9rem;
-  }
-  @media (min-width: 900px) {
-    .ttdw-list {
-      grid-template-columns: 1fr 1fr;
-      border-top: none;
-    }
-    .ttdw-item {
-      border-top: var(--hairline);
-      padding-right: 2.5rem;
-    }
-  }
-
-  /* ── Publication (§5.6): citation object, not a card ── */
-  .pub {
-    border-top: 2px solid var(--ink);
-    padding-top: 1.25rem;
-  }
-  .pub-top {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.5rem 2rem;
-    color: var(--ink-soft);
-  }
-  .pub-title {
-    margin-top: 2rem;
-    max-width: 28ch;
-  }
-  .pub-authors {
-    margin-top: 1.25rem;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.5rem 2rem;
-  }
-  .pub-doc {
-    color: var(--ink-soft);
-  }
-  .pub-links {
-    margin-top: 1.75rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem 2.5rem;
-  }
-  .pub-finding {
-    margin-top: 1.75rem;
-    color: var(--ink-soft);
-    max-width: 62ch;
-  }
-
-  /* ── Spec sheet (§5.7): hairline rows, mono left, sans right ── */
-  .spec-sheet {
-    margin: 0;
-    border-top: var(--hairline);
-  }
-  .spec-row {
+  /* ── Experience strip ── */
+  .exp-strip { list-style: none; margin: 0; padding: 0; border-top: var(--hairline); }
+  .exp-row {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 0.35rem 2rem;
+    gap: 0.25rem 2rem;
     padding-block: 1rem;
     border-bottom: var(--hairline);
   }
-  .spec-row dt {
-    color: var(--ink-soft);
+  @media (min-width: 900px) {
+    .exp-row { grid-template-columns: 2fr 2fr auto 3fr; align-items: baseline; }
   }
-  .spec-row dd {
-    margin: 0;
-    max-width: var(--measure);
-  }
-  @media (min-width: 720px) {
-    .spec-row {
-      grid-template-columns: 14rem 1fr;
-    }
+  .exp-org { font-weight: 500; }
+  .exp-role, .exp-focus { color: var(--ink-soft); font-size: 0.95rem; }
+  .exp-dates { color: var(--ink-soft); white-space: nowrap; }
+  .exp-row:hover .exp-org { color: var(--signal-text); }
+
+  /* ── Publication (citation object) ── */
+  .pub { border-top: 2px solid var(--ink); padding-top: 1.25rem; }
+  .pub-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; color: var(--ink-soft); }
+  .pub-title { margin-top: 1.5rem; max-width: 28ch; }
+  .pub-authors { margin-top: 1rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 2rem; }
+  .pub-doc { color: var(--ink-soft); }
+  .pub-links { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; }
+  .pub-finding { margin-top: 1.25rem; color: var(--ink-soft); max-width: 62ch; }
+
+  /* ── TTDW (tightened) ── */
+  .ttdw-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: var(--hairline); }
+  .ttdw-item { padding-block: 1.1rem; border-bottom: var(--hairline); }
+  .ttdw-head { font-size: var(--size-mono); }
+  .ttdw-body { margin-top: 0.5rem; max-width: 62ch; font-size: 0.95rem; }
+  .ttdw-link { margin-top: 0.6rem; }
+  @media (min-width: 900px) {
+    .ttdw-list { grid-template-columns: 1fr 1fr; border-top: none; }
+    .ttdw-item { border-top: var(--hairline); padding-right: 2.5rem; }
   }
 
-  /* ── Engineering log (§5.8) ── */
-  .log-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    border-top: var(--hairline);
-  }
-  .log-row {
-    display: grid;
-    grid-template-columns: 6rem 1fr;
-    gap: 1rem 2rem;
-    align-items: baseline;
-    padding-block: 1.1rem;
-    border-bottom: var(--hairline);
-  }
-  .log-row-date {
-    color: var(--ink-soft);
-  }
-  .log-row:hover .log-row-title {
-    color: var(--signal-text);
-  }
-  .log-pending {
-    color: var(--ink-soft);
-  }
-
-  /* ── Archive (§5.9): dense single column, chronological ascending.
-       Unifying treatment lives HERE, not baked into files: slight
-       desaturation + --rule border + mono caption. ── */
-  .arc-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    border-top: var(--hairline);
-  }
-  .arc-entry {
+  /* ── Info ── */
+  .info-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 0.4rem 3rem;
-    padding-block: 2.25rem;
-    border-bottom: var(--hairline);
+    gap: 2.5rem;
   }
   @media (min-width: 820px) {
-    .arc-entry {
-      grid-template-columns: 1fr 300px;
-    }
-    .arc-media {
-      grid-column: 2;
-      grid-row: 1 / span 6;
-    }
+    .info-grid { grid-template-columns: 1fr 240px; align-items: start; }
   }
-  .arc-eyebrow {
-    color: var(--ink-soft);
-  }
-  .arc-flag {
-    color: var(--signal-text);
-  }
-  .arc-title {
-    font-size: 1.35rem;
-    margin-top: 0.4rem;
-    max-width: 30ch;
-  }
-  .arc-body {
-    margin-top: 0.6rem;
-    max-width: 58ch;
-  }
-  .arc-body :global(p) {
-    font-size: 1rem;
-  }
-  .arc-body :global(em) {
+  .info-body p + p { margin-top: 1.1rem; }
+  .info-facts { color: var(--ink-soft); margin-top: 2rem; max-width: none; }
+  .info-facts + .info-facts { margin-top: 0.5rem; }
+  .info-photo { margin: 0; }
+  .info-photo img {
     display: block;
-    font-style: italic;
-    color: var(--ink-soft);
-    margin-bottom: 0.4rem;
-  }
-  .arc-tech {
-    margin-top: 0.9rem;
-    color: var(--ink-soft);
-  }
-  .arc-link {
-    margin-top: 0.6rem;
-  }
-  .arc-entry .gm-marker {
-    margin-top: 0.9rem;
-    justify-self: start;
-  }
-  .arc-media {
-    margin-top: 1.25rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
-  .arc-media figure {
-    margin: 0;
-  }
-  .arc-media img {
-    display: block;
-    max-height: 180px;
-    width: auto;
-    max-width: 100%;
+    width: 100%;
+    max-width: 240px;
+    height: auto;
     border: 1px solid var(--rule);
     border-radius: var(--radius);
-    filter: saturate(0.82); /* §5.9 unifying desaturation — CSS, not baked */
-  }
-  .arc-media figcaption {
-    margin-top: 0.4rem;
-    color: var(--ink-soft);
-  }
-  /* Featured entry (bionic hand): double vertical room, two images */
-  .arc-featured {
-    padding-block: 4rem;
-  }
-  .arc-featured .arc-media img {
-    max-height: 260px;
   }
 
-  /* ── Info (§5.10) ── */
-  .info-body p + p {
-    margin-top: 1.25rem;
-  }
-  .info-facts {
-    color: var(--ink-soft);
-    margin-top: 2.5rem;
-    max-width: none;
-  }
-  .info-facts + .info-facts {
-    margin-top: 0.6rem;
-  }
-
-  /* ── Contact (§5.11) ── */
+  /* ── Contact ── */
   .contact-ask {
     margin-top: 0.5rem;
-    max-width: 18ch;
+    max-width: 26ch;
+    font-size: clamp(1.6rem, 3vw, 2.4rem); /* home-scale, not the full display size */
   }
-  .contact-email-row {
-    margin-top: 2.5rem;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 1rem 1.5rem;
-  }
+  .contact-email-row { margin-top: 1.5rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 1rem 1.5rem; }
   .contact-email {
     font-family: var(--font-display);
     font-weight: 700;
@@ -974,19 +428,6 @@ const specSheet = [
     letter-spacing: -0.01em;
     overflow-wrap: anywhere;
   }
-  .copy-btn {
-    background: none;
-    border: none;
-    padding: 0.25rem 0;
-    cursor: pointer;
-    color: var(--signal-text);
-  }
-  .contact-links {
-    list-style: none;
-    margin: 3rem 0 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem 2rem;
-  }
+  .copy-btn { background: none; border: none; padding: 0.25rem 0; cursor: pointer; color: var(--signal-text); }
+  .contact-links { list-style: none; margin: 2.5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1rem 2rem; }
 </style>

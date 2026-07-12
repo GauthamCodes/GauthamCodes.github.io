@@ -1,0 +1,304 @@
+---
+// /systems — the full editorial index (all 7 systems, Interaction A preview
+// panel), the archive of earlier builds (moved from the old single page,
+// treatment + R3b attribution intact), and the Systems-I-Work-With table.
+import { getCollection, render } from "astro:content"
+import Base from "../../layouts/Base.astro"
+
+const systems = (await getCollection("systems", ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.index.localeCompare(b.data.index)
+)
+const archive = (await getCollection("archive", ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.order - b.data.order
+)
+const archiveBodies = await Promise.all(archive.map((e) => render(e)))
+
+const panel = systems.map((s) => {
+  const m = s.data.media?.[0]
+  return {
+    id: s.id,
+    hook: s.data.hook,
+    kind: m ? m.type : "none",
+    src: m?.src,
+    poster: m?.type === "video" ? m.poster : undefined,
+    thumb: m ? `/media/${s.id}/thumb.jpg` : undefined,
+  }
+})
+
+const specSheet = [
+  ["ROBOT MIDDLEWARE", "ROS 2 (Humble, Jazzy) — nodes, launch, TF2, ros2_control, Nav2, SLAM Toolbox"],
+  ["SIMULATION", "Gazebo (Classic → Harmonic migration), URDF/xacro from CAD meshes, ros_gz_bridge"],
+  ["PERCEPTION", "OpenCV, TFLite / Edge Impulse (FOMO, MobileNetV2), YOLOv8 (training/eval)"],
+  ["EMBEDDED", "ESP32, Arduino, PIC16F877A — I2C, SPI, UART, serial-bus servos, PCA9685"],
+  ["LANGUAGES", "Python (primary), Embedded C/C++, MATLAB"],
+  ["MECHANICAL", "Fusion 360, SolidWorks, FEA, FDM 3D printing"],
+  ["BACKEND & AI", "Flask, FastAPI, LangGraph, local inference (Ollama)"],
+  ["ENVIRONMENT", "Ubuntu 24.04, Git, dual-boot workflow, GitHub Actions"],
+]
+---
+
+<Base
+  title="Systems — Gautham Anil"
+  description="All seven robot systems — snake robot, ROS 2 simulation platform, multi-robot planner, robot arm, UAV deconfliction, visual servoing, multi-agent pipeline — plus the earlier builds, 2023–2025."
+>
+  <div class="container sys-head">
+    <p class="mono eyebrow enter"><span class="index-num">01</span> — ALL SYSTEMS</p>
+    <h1 class="t-section enter">Real hardware, real simulation.</h1>
+    <p class="section-lede enter">Every system links to its source. Newest first; the archive below goes back to the first line follower.</p>
+  </div>
+
+  <section class="container" aria-label="Systems index">
+    <div class="sys-layout">
+      <ol class="sys-index" role="list">
+        {systems.map((s, i) => (
+          <li class="enter">
+            <a class="sys-row" href={`/systems/${s.id}/`} data-i={i} data-hook={s.data.hook}>
+              {panel[i].thumb ? (
+                <img class="sys-thumb" src={panel[i].thumb} alt="" loading="lazy" decoding="async" />
+              ) : (
+                <span class="sys-thumb sys-thumb--empty mono" aria-hidden="true">{s.data.index}</span>
+              )}
+              <span class="mono index-num sys-num">{s.data.index}</span>
+              <span class="sys-title t-title">{s.data.title}</span>
+              <span class="sys-subtitle">{s.data.subtitle}</span>
+              <span class="mono sys-meta">{s.data.metaLine} · {s.data.status}</span>
+              <span class="mono sys-year">{s.data.year}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+
+      <!-- Interaction A (§6) — lives HERE post-restructure. The site's
+           second and final interaction (R13). -->
+      <aside class="sys-panel" aria-hidden="true">
+        <div class="sys-panel-media">
+          {panel.map((p, i) => (
+            <div class={`sys-layer${i === 0 ? " active" : ""}`} data-i={i}>
+              {p.kind === "video" && (
+                <video src={p.src} poster={p.poster} muted loop playsinline preload="none" tabindex="-1" />
+              )}
+              {p.kind === "img" && <img src={p.src} alt="" loading="lazy" decoding="async" />}
+              {p.kind === "none" && (
+                <div class="sys-layer-empty mono">SUPERVISOR / WORKER PIPELINE — SEE THE CASE PAGE</div>
+              )}
+            </div>
+          ))}
+        </div>
+        <p class="mono sys-panel-hook" id="sys-hook">{panel[0].hook}</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ═══ 02 ARCHIVE (moved from the old index; treatment + R3b intact) ═ -->
+  <section id="archive" class="section" aria-labelledby="archive-heading">
+    <div class="container">
+      <p class="mono eyebrow enter"><span class="index-num">02</span> — ARCHIVE</p>
+      <h2 id="archive-heading" class="sr-only">Archive — earlier builds</h2>
+      <p class="section-lede enter">
+        Earlier builds, 2023–2025. Screenshots are what survive. The trajectory:
+        sensors on an Arduino → Python on a Pi → ROS 2 → a published platform.
+      </p>
+
+      <ol class="arc-list" role="list">
+        {archive.map((e, i) => {
+          const Body = archiveBodies[i].Content
+          return (
+            <li class={`arc-entry enter${e.data.featured ? " arc-featured" : ""}`} id={e.id}>
+              <p class="mono arc-eyebrow">
+                {e.data.eyebrow}
+                {e.data.status && <span> · {e.data.status}</span>}
+                {e.data.featured && <span class="arc-flag"> — FEATURED</span>}
+              </p>
+              <h3 class="arc-title">{e.data.title}</h3>
+              <div class="arc-body"><Body /></div>
+              <p class="mono arc-tech">{e.data.tech}</p>
+              {e.data.linkedinPost && (
+                <p class="mono arc-link">
+                  <a href={e.data.linkedinPost} target="_blank" rel="noopener">[ WRITE-UP ON LINKEDIN ↗ ]</a>
+                </p>
+              )}
+              {e.data.marker && <p class="gm-marker">{e.data.marker}</p>}
+              <div class="arc-media">
+                {e.data.image && (
+                  <figure>
+                    <img src={e.data.image.src} alt={e.data.image.alt} width={e.data.image.width} height={e.data.image.height} loading="lazy" decoding="async" />
+                    {e.data.image.caption && <figcaption class="mono mono-sm">{e.data.image.caption}</figcaption>}
+                  </figure>
+                )}
+                {e.data.image2 && (
+                  <figure>
+                    <img src={e.data.image2.src} alt={e.data.image2.alt} width={e.data.image2.width} height={e.data.image2.height} loading="lazy" decoding="async" />
+                    {e.data.image2.caption && <figcaption class="mono mono-sm">{e.data.image2.caption}</figcaption>}
+                  </figure>
+                )}
+              </div>
+            </li>
+          )
+        })}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ═══ 03 SYSTEMS I WORK WITH ══════════════════════════════════════ -->
+  <section id="stack" class="section" aria-labelledby="stack-heading">
+    <div class="container">
+      <p class="mono eyebrow enter"><span class="index-num">03</span> — SYSTEMS I WORK WITH</p>
+      <h2 id="stack-heading" class="sr-only">Systems I Work With</h2>
+      <dl class="spec-sheet">
+        {specSheet.map(([k, v]) => (
+          <div class="spec-row enter">
+            <dt class="mono">{k}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Interaction A (§6) — hover OR keyboard focus crossfades the panel.
+  {
+    const rows = Array.from(document.querySelectorAll<HTMLAnchorElement>(".sys-row"))
+    const layers = Array.from(document.querySelectorAll<HTMLElement>(".sys-layer"))
+    const hookEl = document.getElementById("sys-hook")
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches
+    const desktop = () => matchMedia("(min-width: 900px)").matches
+
+    const activate = (i: number, hook: string) => {
+      if (!desktop()) return
+      for (const layer of layers) {
+        const on = layer.dataset.i === String(i)
+        layer.classList.toggle("active", on)
+        const video = layer.querySelector("video")
+        if (video) {
+          if (on && !reduced) video.play().catch(() => {})
+          else video.pause()
+        }
+      }
+      if (hookEl && hook) hookEl.textContent = hook
+    }
+
+    rows.forEach((row) => {
+      row.addEventListener("mouseenter", () => activate(Number(row.dataset.i), row.dataset.hook ?? ""))
+    })
+    document.querySelector(".sys-index")?.addEventListener("focusin", (e) => {
+      const row = (e.target as HTMLElement).closest<HTMLAnchorElement>(".sys-row")
+      if (row) activate(Number(row.dataset.i), row.dataset.hook ?? "")
+    })
+    activate(0, rows[0]?.dataset.hook ?? "")
+  }
+</script>
+
+<style>
+  .sys-head {
+    padding-block: 3.5rem 2.5rem;
+  }
+  .sys-head h1 { max-width: 20ch; margin-top: 1rem; }
+  .section-lede { color: var(--ink-soft); margin-top: 1rem; margin-bottom: 0; max-width: 60ch; }
+  section[aria-label="Systems index"] { padding-bottom: var(--space-section); }
+
+  .sys-layout { display: block; }
+  @media (min-width: 900px) {
+    .sys-layout { display: grid; grid-template-columns: 7fr 5fr; gap: var(--gutter); align-items: start; }
+  }
+  .sys-index { list-style: none; margin: 0; padding: 0; border-top: var(--hairline); }
+  .sys-row {
+    display: grid;
+    grid-template-columns: 3rem 1fr auto auto;
+    align-items: baseline;
+    gap: 0.3rem 1.5rem;
+    padding-block: 1.3rem;
+    border-bottom: var(--hairline);
+  }
+  .sys-row:hover .sys-title,
+  .sys-row:focus-visible .sys-title { color: var(--signal-text); }
+  .sys-subtitle { grid-column: 2; color: var(--ink-soft); font-size: 0.95rem; }
+  .sys-meta, .sys-year { color: var(--ink-soft); white-space: nowrap; }
+  .sys-meta { grid-column: 2; white-space: normal; }
+  .sys-thumb { display: none; }
+  @media (max-width: 899px) {
+    .sys-row { grid-template-columns: 96px 1fr; align-items: start; }
+    .sys-thumb {
+      display: block;
+      grid-row: 1 / span 5;
+      width: 96px;
+      height: 64px;
+      object-fit: cover;
+      border: var(--hairline);
+      border-radius: var(--radius);
+    }
+    .sys-thumb--empty { display: grid; place-items: center; background: var(--paper-raised); color: var(--ink-soft); }
+    .sys-num, .sys-title, .sys-subtitle, .sys-meta, .sys-year { grid-column: 2; }
+    .sys-year { white-space: normal; }
+  }
+
+  .sys-panel { display: none; }
+  @media (min-width: 900px) {
+    :global(.js) .sys-panel { display: block; position: sticky; top: calc(var(--nav-height) + 2rem); }
+  }
+  .sys-panel-media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: var(--hairline);
+    border-radius: var(--radius);
+    background: var(--paper-raised);
+  }
+  .sys-layer { position: absolute; inset: 0; opacity: 0; transition: opacity 180ms ease; }
+  .sys-layer.active { opacity: 1; }
+  .sys-layer img, .sys-layer video { width: 100%; height: 100%; object-fit: cover; }
+  .sys-layer-empty { height: 100%; display: grid; place-items: center; padding: 2rem; text-align: center; color: var(--ink-soft); }
+  .sys-panel-hook { margin-top: 0.9rem; color: var(--ink-soft); }
+
+  /* Archive (treatment unchanged: CSS desaturation + rule border) */
+  .arc-list { list-style: none; margin: 0; padding: 0; border-top: var(--hairline); }
+  .arc-entry {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.4rem 3rem;
+    padding-block: 2.25rem;
+    border-bottom: var(--hairline);
+  }
+  @media (min-width: 820px) {
+    .arc-entry { grid-template-columns: 1fr 300px; }
+    .arc-media { grid-column: 2; grid-row: 1 / span 6; }
+  }
+  .arc-eyebrow { color: var(--ink-soft); }
+  .arc-flag { color: var(--signal-text); }
+  .arc-title { font-size: 1.35rem; margin-top: 0.4rem; max-width: 30ch; }
+  .arc-body { margin-top: 0.6rem; max-width: 58ch; }
+  .arc-body :global(p) { font-size: 1rem; }
+  .arc-body :global(em) { display: block; font-style: italic; color: var(--ink-soft); margin-bottom: 0.4rem; }
+  .arc-tech { margin-top: 0.9rem; color: var(--ink-soft); }
+  .arc-link { margin-top: 0.6rem; }
+  .arc-entry .gm-marker { margin-top: 0.9rem; justify-self: start; }
+  .arc-media { margin-top: 1.25rem; display: flex; flex-direction: column; gap: 1rem; }
+  .arc-media figure { margin: 0; }
+  .arc-media img {
+    display: block;
+    max-height: 180px;
+    width: auto;
+    max-width: 100%;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    filter: saturate(0.82);
+  }
+  .arc-media figcaption { margin-top: 0.4rem; color: var(--ink-soft); }
+  .arc-featured { padding-block: 4rem; }
+  .arc-featured .arc-media img { max-height: 260px; }
+
+  .spec-sheet { margin: 0; border-top: var(--hairline); }
+  .spec-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.35rem 2rem;
+    padding-block: 1rem;
+    border-bottom: var(--hairline);
+  }
+  .spec-row dt { color: var(--ink-soft); }
+  .spec-row dd { margin: 0; max-width: var(--measure); }
+  @media (min-width: 720px) {
+    .spec-row { grid-template-columns: 14rem 1fr; }
+  }
+</style>

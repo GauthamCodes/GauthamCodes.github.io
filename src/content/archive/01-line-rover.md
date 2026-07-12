@@ -3,6 +3,7 @@ order: 1
 eyebrow: "SEM 3 · 2023"
 title: "Sound-Sensing Line-Following Rover"
 tech: "ARDUINO · ULTRASONIC · PIR · SOUND"
+status: "PHYSICAL"
 image:
   src: "/media/archive/line-rover.jpg"
   width: 800

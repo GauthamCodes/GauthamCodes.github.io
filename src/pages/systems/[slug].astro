@@ -36,8 +36,12 @@ const preload = hero?.type === "video" ? hero.poster : hero?.src
         <span class="cs-year">{d.year}</span>
       </p>
       <h1 class="t-section cs-title">{d.title}</h1>
+      {d.subtitle && <p class="cs-subtitle">{d.subtitle}</p>}
       <p class="cs-hook">{d.hook}</p>
-      <p class="mono cs-meta">{d.metaLine}</p>
+      <p class="mono cs-meta">
+        {d.metaLine}
+        {d.status && <> · STATUS: <span class="mono-500">{d.status}</span></>}
+      </p>
     </header>
 
     <!-- full-width hero media -->
@@ -96,6 +100,15 @@ const preload = hero?.type === "video" ? hero.poster : hero?.src
             {d.built?.map((item) => <li>{item}</li>)}
           </ul>
         </section>
+
+        {d.myScope && (
+          <section class="cs-section enter" aria-labelledby={`scope-${entry.id}`}>
+            <h2 id={`scope-${entry.id}`} class="mono mono-500 cs-label">MY SCOPE</h2>
+            <ul class="cs-list">
+              {d.myScope.map((item) => <li>{item}</li>)}
+            </ul>
+          </section>
+        )}
 
         <section class="cs-section enter" aria-labelledby={`broke-${entry.id}`}>
           <h2 id={`broke-${entry.id}`} class="mono mono-500 cs-label">WHAT BROKE</h2>
@@ -220,7 +233,31 @@ const preload = hero?.type === "video" ? hero.poster : hero?.src
             ))}
           </dl>
         </section>
+
+        {d.myScope && (
+          <section class="cs-section enter" aria-label="My scope">
+            <h2 class="mono mono-500 cs-label">MY SCOPE</h2>
+            <ul class="cs-list">
+              {d.myScope.map((item) => <li>{item}</li>)}
+            </ul>
+          </section>
+        )}
       </div>
+    )}
+
+    {d.connected && (
+      <section class="cs-section enter" aria-label="Connected work">
+        <h2 class="mono mono-500 cs-label">CONNECTED WORK</h2>
+        <ul class="cs-connected mono" role="list">
+          {d.connected.map((c) =>
+            c.href.startsWith("http") ? (
+              <li><a href={c.href} target="_blank" rel="noopener">[ {c.label} ↗ ]</a></li>
+            ) : (
+              <li><a href={c.href}>[ {c.label} → ]</a></li>
+            )
+          )}
+        </ul>
+      </section>
     )}
 
     <!-- links row -->
@@ -246,6 +283,19 @@ const preload = hero?.type === "video" ? hero.poster : hero?.src
   .cs-title {
     margin-top: 1.5rem;
     max-width: 22ch;
+  }
+  .cs-subtitle {
+    margin-top: 0.75rem;
+    color: var(--ink-soft);
+    font-size: 1.1rem;
+  }
+  .cs-connected {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
   }
   .cs-hook {
     margin-top: 1.25rem;

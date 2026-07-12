@@ -4,6 +4,17 @@ title: "UAV Strategic Deconfliction"
 metaLine: "Continuous-time CPA / FastAPI"
 year: "2025"
 hook: "'Is this mission safe to fly?' — answered in continuous time, no sampling, no missed near-miss."
+subtitle: "Continuous-time UAV conflict detection"
+status: "SIMULATED"
+myScope:
+  - "Closed-form CPA math engine — exact 4-D conflict detection, no sampling"
+  - "Conflict resolver: minimal departure-delay search"
+  - "Streamlit 3D dashboard, FastAPI REST API, and CLI"
+connected:
+  - label: "ALL SYSTEMS + EARLIER BUILDS"
+    href: "/systems/"
+  - label: "SOURCE REPOSITORY"
+    href: "https://github.com/GauthamCodes/UAV-Strategic-Deconfliction-in-Shared-Airspace-"
 treatment: "compact"
 repo: "https://github.com/GauthamCodes/UAV-Strategic-Deconfliction-in-Shared-Airspace-"
 draft: false

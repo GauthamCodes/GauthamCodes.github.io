@@ -4,6 +4,21 @@ title: "Multi-Robot Pathfinding Simulator"
 metaLine: "Planning / ISRO-URSC"
 year: "2025"
 hook: "One robot takes the shortest path. Three robots have to negotiate it."
+subtitle: "Multi-robot grid path-planning simulator"
+status: "SIMULATED"
+myScope:
+  - "Three planners — A*, Dijkstra, BFS — with swappable Euclidean/Octile heuristics"
+  - "8-directional cost model with turn penalties"
+  - "Reservation-table multi-robot coordination layer"
+  - "Dynamic obstacle handling"
+  - "Heatmap visualization + CSV performance instrumentation"
+connected:
+  - label: "ISRO–URSC INTERNSHIP"
+    href: "/experience/#isro"
+  - label: "NOTE — THE INTERNSHIP ON LINKEDIN"
+    href: "/notes/#note-isro"
+  - label: "ALL SYSTEMS + EARLIER BUILDS"
+    href: "/systems/"
 treatment: "full"
 draft: false
 media:

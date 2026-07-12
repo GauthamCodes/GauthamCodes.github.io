@@ -43,12 +43,15 @@ const jsonLd = JSON.stringify({
 })
 
 const NAV = [
-  { href: "/#systems", label: "SYSTEMS" },
-  { href: "/#field-note", label: "FIELD NOTE" },
-  { href: "/#log", label: "LOG" },
-  { href: "/#archive", label: "ARCHIVE" },
+  { href: "/systems/", label: "SYSTEMS" },
+  { href: "/experience/", label: "EXPERIENCE" },
+  { href: "/education/", label: "EDUCATION" },
+  { href: "/notes/", label: "NOTES" },
+  { href: "/code/", label: "CODE" },
+  { href: "/log/", label: "LOG" },
   { href: "/#info", label: "INFO" },
 ]
+const path = Astro.url.pathname
 ---
 
 <!doctype html>
@@ -103,7 +106,14 @@ const NAV = [
         <a class="mono mono-500 nav-brand" href="/">GA — 2026</a>
         <ul class="mono nav-links" role="list">
           {NAV.map((item) => (
-            <li><a href={item.href}>{item.label}</a></li>
+            <li>
+              <a
+                href={item.href}
+                aria-current={item.href !== "/#info" && path.startsWith(item.href) ? "true" : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
           ))}
         </ul>
         <a class="mono mono-500 nav-resume" href={site.resumeUrl}>RESUME ↗</a>

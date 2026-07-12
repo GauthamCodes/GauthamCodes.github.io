@@ -3,6 +3,7 @@ order: 2
 eyebrow: "SEM 4 · 2024"
 title: "joyRobot (group build — electronics subsystem)"
 tech: "ARDUINO · ESP8266 · L298N · 16-CH SERVO CTRL · MAX7219"
+status: "PHYSICAL"
 image:
   src: "/media/archive/joyrobot.jpg"
   width: 800

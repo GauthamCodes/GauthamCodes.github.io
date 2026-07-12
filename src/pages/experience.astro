@@ -1,0 +1,201 @@
+---
+// /experience — three rich entries on one page (5.5A §3). The ISRO field
+// note (dark panel, moved from the old index) opens the page. Locations are
+// text + OPEN IN MAPS links — never embeds. Logos are supplied files,
+// rendered monochrome via CSS.
+import { getCollection, render } from "astro:content"
+import Base from "../layouts/Base.astro"
+
+const entries = (await getCollection("experience")).sort((a, b) => a.data.order - b.data.order)
+const bodies = await Promise.all(entries.map((e) => render(e)))
+---
+
+<Base
+  title="Experience — Gautham Anil"
+  description="ISRO–URSC (mission planning & operations), Hut Labs (ROS 2 simulation, IEEE-published), Evolve Robotics (embedded firmware) — three internships across the robotics stack."
+>
+  <!-- ═══ FIELD NOTE — ISRO (dark panel, moved here from the index) ════ -->
+  <section class="section panel-section fn" aria-labelledby="fieldnote-heading">
+    <div class="container grid-12 fn-grid">
+      <div class="fn-left">
+        <p class="mono fn-eyebrow enter">
+          FIELD NOTE / 2025<br />
+          U R RAO SATELLITE CENTRE — ISRO<br />
+          MULTI-ROBOT SYSTEMS
+        </p>
+        <blockquote class="fn-quote enter">
+          <p id="fieldnote-heading" class="t-title">
+            "Planning movement for one robot is a navigation problem. Add more
+            robots and every path becomes a constraint on every other."
+          </p>
+        </blockquote>
+        <p class="mono enter"><a href="/systems/isro/">READ THE CASE STUDY →</a></p>
+      </div>
+
+      <figure class="fn-figure enter">
+        <svg viewBox="0 0 520 320" role="img" aria-labelledby="fn-svg-title" class="fn-svg">
+          <title id="fn-svg-title">Three robot paths on a planning grid; one shared cell marked as a conflict, with a resolved detour around it</title>
+          <g stroke="#2A2F2C" stroke-width="1">
+            {Array.from({ length: 12 }, (_, i) => (
+              <line x1={20 + i * 40} y1="20" x2={20 + i * 40} y2="300" />
+            ))}
+            {Array.from({ length: 8 }, (_, i) => (
+              <line x1="20" y1={20 + i * 40} x2="460" y2={20 + i * 40} />
+            ))}
+          </g>
+          <rect x="220" y="140" width="40" height="40" fill="#E8490F" fill-opacity="0.85" />
+          <polyline points="20,160 220,160 240,160 460,160" fill="none" stroke="#E6E8E3" stroke-width="2.5" />
+          <circle cx="20" cy="160" r="6" fill="#E6E8E3" />
+          <polyline points="240,300 240,180 240,160 240,20" fill="none" stroke="#E6E8E3" stroke-width="1.2" stroke-opacity="0.35" />
+          <polyline points="240,300 240,200 200,200 200,120 240,120 240,20" fill="none" stroke="#E6E8E3" stroke-width="2.5" stroke-dasharray="6 5" />
+          <circle cx="240" cy="300" r="6" fill="#E6E8E3" />
+          <polyline points="20,260 340,260 340,220 460,220" fill="none" stroke="#E6E8E3" stroke-width="2.5" stroke-opacity="0.55" />
+          <circle cx="20" cy="260" r="6" fill="#E6E8E3" fill-opacity="0.55" />
+          <g fill="#E6E8E3" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="0.08em">
+            <text x="26" y="150">ROBOT A</text>
+            <text x="248" y="292">ROBOT B</text>
+            <text x="26" y="250">ROBOT C</text>
+            <text x="268" y="150" fill="#E8490F">CONFLICT t=7</text>
+            <text x="120" y="110">RESOLVED −</text>
+          </g>
+        </svg>
+        <figcaption class="mono mono-sm fn-caption">
+          Conceptual visualisation. No proprietary systems or data shown.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ═══ ENTRIES ══════════════════════════════════════════════════════ -->
+  <section class="section" aria-label="Experience entries">
+    <div class="container">
+      <p class="mono eyebrow enter"><span class="index-num">01</span> — EXPERIENCE</p>
+      <ol class="xp-list" role="list">
+        {entries.map((e, i) => {
+          const Body = bodies[i].Content
+          return (
+            <li class="xp-entry enter" id={e.id}>
+              <div class="xp-head">
+                <div class="xp-marks" aria-hidden="true">
+                  {e.data.logo && <img class="xp-logo" src={e.data.logo} alt="" loading="lazy" decoding="async" />}
+                  {e.data.logo2 && <img class="xp-logo" src={e.data.logo2} alt="" loading="lazy" decoding="async" />}
+                </div>
+                <div>
+                  <h2 class="t-title">{e.data.org}</h2>
+                  <p class="xp-role">{e.data.role}</p>
+                  <p class="mono xp-meta">
+                    {e.data.dates} · {e.data.location}
+                    {e.data.mapsUrl && (
+                      <>
+                        {" "}· <a href={e.data.mapsUrl} target="_blank" rel="noopener">OPEN IN MAPS ↗</a>
+                      </>
+                    )}
+                  </p>
+                  {e.data.marker && <p class="gm-marker">{e.data.marker}</p>}
+                  <p class="mono xp-focus">{e.data.focus.join(" · ")}</p>
+                </div>
+              </div>
+
+              <div class="xp-grid">
+                <div class="xp-body"><Body /></div>
+                {e.data.image && (
+                  <figure class="xp-figure">
+                    <img
+                      src={e.data.image.src}
+                      alt={e.data.image.alt}
+                      width={e.data.image.width}
+                      height={e.data.image.height}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    {e.data.image.caption && <figcaption class="mono mono-sm">{e.data.image.caption}</figcaption>}
+                  </figure>
+                )}
+              </div>
+
+              <footer class="mono xp-links">
+                {e.data.connected?.map((c) => <a href={c.href}>[ {c.label} → ]</a>)}
+                {e.data.linkedinPost && (
+                  <a href={e.data.linkedinPost} target="_blank" rel="noopener">[ WRITE-UP ON LINKEDIN ↗ ]</a>
+                )}
+              </footer>
+            </li>
+          )
+        })}
+      </ol>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .fn { padding-block: calc(var(--space-section) * 0.6); border-top: none; }
+  .fn-grid { row-gap: 3rem; }
+  .fn-left { grid-column: 1 / span 12; }
+  .fn-figure { grid-column: 1 / span 12; margin: 0; }
+  @media (min-width: 900px) {
+    .fn-left { grid-column: 1 / span 6; }
+    .fn-figure { grid-column: 7 / span 6; }
+  }
+  .fn-eyebrow {
+    color: color-mix(in srgb, var(--panel-ink) 78%, var(--panel));
+    margin-bottom: 2rem;
+    line-height: 1.9;
+  }
+  .fn-quote { margin: 0 0 2rem; max-width: 34ch; }
+  .fn-svg { display: block; width: 100%; height: auto; border: var(--hairline-panel); border-radius: var(--radius); }
+  .fn-caption { margin-top: 0.6rem; color: var(--panel-ink); opacity: 0.65; }
+  .panel-section a:hover { color: var(--panel-ink); box-shadow: inset 0 -2px 0 var(--signal); }
+
+  .xp-list { list-style: none; margin: 2rem 0 0; padding: 0; }
+  .xp-entry {
+    padding-block: 3rem;
+    border-top: var(--hairline);
+    scroll-margin-top: calc(var(--nav-height) + 1rem);
+  }
+  .xp-head {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem 2.5rem;
+  }
+  @media (min-width: 720px) {
+    .xp-head { grid-template-columns: 120px 1fr; align-items: start; }
+  }
+  .xp-marks { display: flex; flex-direction: column; gap: 0.75rem; }
+  /* Logo treatment: monochrome by default, color on hover (a style, not an
+     interaction). Supplied files only — nothing scraped. */
+  .xp-logo {
+    display: block;
+    width: 96px;
+    height: auto;
+    filter: grayscale(1) contrast(1.05);
+    opacity: 0.85;
+    transition: filter 0.25s ease, opacity 0.25s ease;
+  }
+  .xp-entry:hover .xp-logo { filter: none; opacity: 1; }
+  .xp-role { color: var(--ink-soft); margin-top: 0.4rem; }
+  .xp-meta { margin-top: 0.6rem; color: var(--ink-soft); }
+  .xp-focus { margin-top: 0.6rem; color: var(--ink-soft); }
+  .xp-entry .gm-marker { margin-top: 0.75rem; }
+
+  .xp-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem 3rem;
+    margin-top: 1.75rem;
+  }
+  @media (min-width: 900px) {
+    .xp-grid { grid-template-columns: 1fr 360px; align-items: start; }
+  }
+  .xp-body :global(p) { max-width: 62ch; }
+  .xp-body :global(p + p) { margin-top: 1.1rem; }
+  .xp-figure { margin: 0; }
+  .xp-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+  }
+  .xp-figure figcaption { margin-top: 0.5rem; color: var(--ink-soft); }
+  .xp-links { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: 0.6rem 2.25rem; }
+</style>

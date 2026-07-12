@@ -3,6 +3,7 @@ order: 5
 eyebrow: "SEM 5–6 · 2024–25"
 title: "Gesture-Controlled Bionic Hand"
 tech: "ARDUINO ×2 · FLEX SENSORS · SERVOS · 3D PRINT (PLA)"
+status: "PHYSICAL PROTOTYPE"
 featured: true
 image:
   src: "/media/archive/bionic-hand.jpg"

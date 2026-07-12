@@ -3,6 +3,7 @@ order: 4
 eyebrow: "SEM 5 · 2024"
 title: "Solar Panel Cleaning Robot (Design Thinking)"
 tech: "DESIGN THINKING · BENCH PROTOTYPE · MARKET STUDY"
+status: "BENCH PROTOTYPE"
 image:
   src: "/media/archive/solar-robot.jpg"
   width: 800

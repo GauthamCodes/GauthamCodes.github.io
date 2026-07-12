@@ -4,6 +4,17 @@ title: "AI Accounts Payable Agent"
 metaLine: "LangGraph / Multi-agent"
 year: "2026"
 hook: "Six agents, three safety gates, seven passing tests."
+subtitle: "Multi-agent invoice-processing pipeline"
+status: "SOFTWARE"
+myScope:
+  - "Supervisor/worker LangGraph graph — six specialized agents"
+  - "Three-gate safety design between invoice and payment"
+  - "FastAPI endpoint + end-to-end pytest suite (integrated GPT-4o)"
+connected:
+  - label: "REPOSITORY, EXPLAINED"
+    href: "/code/#ai-ap-employee"
+  - label: "ALL SYSTEMS + EARLIER BUILDS"
+    href: "/systems/"
 treatment: "compact"
 repo: "https://github.com/GauthamCodes/ai-ap-employee"
 draft: false
