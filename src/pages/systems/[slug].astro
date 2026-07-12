@@ -22,9 +22,11 @@ const figures = d.media?.slice(1) ?? []
 
 const ogTitle = `${d.title} — Gautham Anil`
 const ogDescription = d.hook.replace(/"/g, "'")
+// LCP element is the poster for video heroes, the image itself otherwise.
+const preload = hero?.type === "video" ? hero.poster : hero?.src
 ---
 
-<Base title={ogTitle} description={ogDescription} preloadImage={hero?.src}>
+<Base title={ogTitle} description={ogDescription} preloadImage={preload}>
   <article class="cs container">
     <!-- NN / SYSTEM header — the system's own counter (independent of the
          index-page section numbers) -->
@@ -41,15 +43,32 @@ const ogDescription = d.hook.replace(/"/g, "'")
     <!-- full-width hero media -->
     {hero && (
       <figure class="cs-hero enter">
-        <img
-          src={hero.src}
-          alt={hero.alt}
-          width={hero.width}
-          height={hero.height}
-          loading="eager"
-          fetchpriority="high"
-          decoding="async"
-        />
+        {hero.type === "video" ? (
+          // Poster paints first (preloaded, LCP); the loop starts via JS
+          // after window load so the webm never races the LCP on 4G.
+          <video
+            src={hero.src}
+            poster={hero.poster}
+            width={hero.width}
+            height={hero.height}
+            data-autoplay
+            loop
+            muted
+            playsinline
+            preload="none"
+            aria-label={hero.alt}
+          />
+        ) : (
+          <img
+            src={hero.src}
+            alt={hero.alt}
+            width={hero.width}
+            height={hero.height}
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+        )}
         {hero.caption && <figcaption class="mono mono-sm">{hero.caption}</figcaption>}
       </figure>
     )}
@@ -96,7 +115,24 @@ const ogDescription = d.hook.replace(/"/g, "'")
             <div class="cs-figures">
               {figures.map((f) => (
                 <figure>
-                  <img src={f.src} alt={f.alt} width={f.width} height={f.height} loading="lazy" decoding="async" />
+                  {f.type === "video" ? (
+                    // Below-the-fold video: poster only until the user plays it
+                    // (preload="none" = lazy by construction, R15).
+                    <video
+                      src={f.src}
+                      poster={f.poster}
+                      width={f.width}
+                      height={f.height}
+                      controls
+                      loop
+                      muted
+                      playsinline
+                      preload="none"
+                      aria-label={f.alt}
+                    />
+                  ) : (
+                    <img src={f.src} alt={f.alt} width={f.width} height={f.height} loading="lazy" decoding="async" />
+                  )}
                   {f.caption && <figcaption class="mono mono-sm">{f.caption}</figcaption>}
                 </figure>
               ))}
@@ -225,7 +261,9 @@ const ogDescription = d.hook.replace(/"/g, "'")
     margin: 3rem 0 0;
   }
   .cs-hero img,
-  .cs-figures img {
+  .cs-hero video,
+  .cs-figures img,
+  .cs-figures video {
     display: block;
     width: 100%;
     height: auto;

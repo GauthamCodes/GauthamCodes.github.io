@@ -10,6 +10,22 @@ const systems = (await getCollection("systems", ({ data }) => !data.draft)).sort
   (a, b) => a.data.index.localeCompare(b.data.index)
 )
 
+// Interaction A data: each row's preview medium + thumb (mobile inline).
+// Thumbs are pipeline outputs at /media/<id>/thumb.jpg; ap-agent has no
+// camera media and gets a typographic placeholder instead.
+const panel = systems.map((s) => {
+  const m = s.data.media?.[0]
+  return {
+    id: s.id,
+    hook: s.data.hook,
+    kind: m ? m.type : "none",
+    src: m?.src,
+    poster: m?.type === "video" ? m.poster : undefined,
+    thumb: m ? `/media/${s.id}/thumb.jpg` : undefined,
+    alt: m?.alt ?? "",
+  }
+})
+
 // §5.5 Things That Didn't Work — final copy (approved).
 const ttdw = [
   {
@@ -80,24 +96,27 @@ const specSheet = [
 
       <div class="hero-right enter">
         <figure class="hero-media">
-          <img
-            src="/media/coco/gazebo-ramp.png"
-            alt="Coco robot — a four-wheel differential-drive robot with a manipulator arm — in a Gazebo simulation world with a ramp"
-            width="1280"
-            height="800"
-            loading="eager"
-            fetchpriority="high"
+          <video
+            src="/media/paamb/gait-serpentine.webm"
+            poster="/media/paamb/gait-serpentine-poster.jpg"
+            width="848"
+            height="478"
+            data-autoplay
+            loop
+            muted
+            playsinline
+            preload="none"
+            aria-label="The seven-joint PAAMB snake robot performing its serpentine gait — real hardware"
           />
           <figcaption class="mono mono-sm hero-media-caption">
-            POSTER STAND-IN — COCO / GAZEBO CLASSIC ERA
+            PAAMB SERPENTINE GAIT — HERO STAND-IN UNTIL THE COCO/HARMONIC LOOP IS RECORDED
           </figcaption>
         </figure>
-        <p class="gm-marker">[GAUTHAM: provide media/hero.webm ≤3MB + poster]</p>
         <dl class="mono hero-spec">
-          <div><dt>SYSTEM</dt><dd>4WD DIFF DRIVE + 3-DOF ARM</dd></div>
-          <div><dt>SIM</dt><dd>GAZEBO HARMONIC</dd></div>
-          <div><dt>ROS</dt><dd>ROS 2 JAZZY</dd></div>
-          <div><dt>STATUS</dt><dd><span class="status-dot" aria-hidden="true"></span> SIM RECORDING, REAL PROJECT</dd></div>
+          <div><dt>SYSTEM</dt><dd>7-JOINT SERPENTINE SNAKE</dd></div>
+          <div><dt>GAITS</dt><dd>UNDULATION · SIDEWINDING · CONCERTINA</dd></div>
+          <div><dt>FIRMWARE</dt><dd>ESP32 + PCA9685 · 7× MG996R</dd></div>
+          <div><dt>STATUS</dt><dd><span class="status-dot" aria-hidden="true"></span> HARDWARE RECORDING, REAL ROBOT</dd></div>
         </dl>
       </div>
     </div>
@@ -110,18 +129,45 @@ const specSheet = [
       <h2 id="systems-heading" class="sr-only">Selected Systems</h2>
       <p class="section-lede enter">Real hardware, real simulation. Every system links to its source.</p>
 
-      <ol class="sys-index" role="list">
-        {systems.map((s) => (
-          <li class="enter">
-            <a class="sys-row" href={`/systems/${s.id}/`}>
-              <span class="mono index-num sys-num">{s.data.index}</span>
-              <span class="sys-title t-title">{s.data.title}</span>
-              <span class="mono sys-meta">{s.data.metaLine}</span>
-              <span class="mono sys-year">{s.data.year}</span>
-            </a>
-          </li>
-        ))}
-      </ol>
+      <div class="sys-layout">
+        <ol class="sys-index" role="list">
+          {systems.map((s, i) => (
+            <li class="enter">
+              <a class="sys-row" href={`/systems/${s.id}/`} data-i={i} data-hook={s.data.hook}>
+                {panel[i].thumb ? (
+                  <img class="sys-thumb" src={panel[i].thumb} alt="" loading="lazy" decoding="async" />
+                ) : (
+                  <span class="sys-thumb sys-thumb--empty mono" aria-hidden="true">{s.data.index}</span>
+                )}
+                <span class="mono index-num sys-num">{s.data.index}</span>
+                <span class="sys-title t-title">{s.data.title}</span>
+                <span class="mono sys-meta">{s.data.metaLine}</span>
+                <span class="mono sys-year">{s.data.year}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+
+        <!-- Interaction A (§6): sticky preview panel, desktop only, JS only.
+             Decorative duplicate of row content — hidden from the a11y tree.
+             The site's second and FINAL interaction (R13). -->
+        <aside class="sys-panel" aria-hidden="true">
+          <div class="sys-panel-media">
+            {panel.map((p, i) => (
+              <div class={`sys-layer${i === 0 ? " active" : ""}`} data-i={i}>
+                {p.kind === "video" && (
+                  <video src={p.src} poster={p.poster} muted loop playsinline preload="none" tabindex="-1" />
+                )}
+                {p.kind === "img" && <img src={p.src} alt="" loading="lazy" decoding="async" />}
+                {p.kind === "none" && (
+                  <div class="sys-layer-empty mono">SUPERVISOR / WORKER PIPELINE — SEE THE CASE PAGE</div>
+                )}
+              </div>
+            ))}
+          </div>
+          <p class="mono sys-panel-hook" id="sys-hook">{panel[0].hook}</p>
+        </aside>
+      </div>
     </div>
   </section>
 
@@ -302,6 +348,45 @@ const specSheet = [
 </Base>
 
 <script>
+  // Interaction A (§6) — index preview panel. Vanilla, no libraries.
+  // Hover OR keyboard focus on a row crossfades the sticky panel (180ms via
+  // CSS) and swaps the hook line. Videos play only while their row is active,
+  // and never under prefers-reduced-motion. JS-off: rows are plain links.
+  {
+    const rows = Array.from(document.querySelectorAll<HTMLAnchorElement>(".sys-row"))
+    const layers = Array.from(document.querySelectorAll<HTMLElement>(".sys-layer"))
+    const hookEl = document.getElementById("sys-hook")
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches
+    const desktop = () => matchMedia("(min-width: 900px)").matches
+
+    const activate = (i: number, hook: string) => {
+      if (!desktop()) return
+      for (const layer of layers) {
+        const on = layer.dataset.i === String(i)
+        layer.classList.toggle("active", on)
+        const video = layer.querySelector("video")
+        if (video) {
+          if (on && !reduced) video.play().catch(() => {})
+          else video.pause()
+        }
+      }
+      if (hookEl && hook) hookEl.textContent = hook
+    }
+
+    rows.forEach((row) => {
+      row.addEventListener("mouseenter", () =>
+        activate(Number(row.dataset.i), row.dataset.hook ?? "")
+      )
+    })
+    // focusin bubbles (focus doesn't) — covers keyboard tabbing through rows.
+    document.querySelector(".sys-index")?.addEventListener("focusin", (e) => {
+      const row = (e.target as HTMLElement).closest<HTMLAnchorElement>(".sys-row")
+      if (row) activate(Number(row.dataset.i), row.dataset.hook ?? "")
+    })
+    // Panel starts on row 0; kick its video if allowed.
+    activate(0, rows[0]?.dataset.hook ?? "")
+  }
+
   // §5.11: copy-to-clipboard is the only JS in the contact section.
   const btn = document.getElementById("copy-email") as HTMLButtonElement | null
   const status = document.getElementById("copy-status")
@@ -368,7 +453,8 @@ const specSheet = [
     display: inline-block;
     margin-top: 1.5rem;
   }
-  .hero-media img {
+  .hero-media img,
+  .hero-media video {
     display: block;
     width: 100%;
     height: auto;
@@ -378,9 +464,6 @@ const specSheet = [
   .hero-media-caption {
     margin-top: 0.5rem;
     color: var(--ink-soft);
-  }
-  .hero-media + .gm-marker {
-    margin-top: 0.75rem;
   }
   .hero-spec {
     margin: 1.5rem 0 0;
@@ -409,7 +492,18 @@ const specSheet = [
     margin-bottom: 3rem;
   }
 
-  /* ── Selected Systems (§5.2): editorial index, hairline rows ── */
+  /* ── Selected Systems (§5.2): editorial index + Interaction A panel ── */
+  .sys-layout {
+    display: block;
+  }
+  @media (min-width: 900px) {
+    .sys-layout {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: var(--gutter);
+      align-items: start;
+    }
+  }
   .sys-index {
     list-style: none;
     margin: 0;
@@ -420,11 +514,12 @@ const specSheet = [
     display: grid;
     grid-template-columns: 3rem 1fr auto auto;
     align-items: baseline;
-    gap: 1rem 1.5rem;
+    gap: 0.35rem 1.5rem;
     padding-block: 1.4rem;
     border-bottom: var(--hairline);
   }
-  .sys-row:hover .sys-title {
+  .sys-row:hover .sys-title,
+  .sys-row:focus-visible .sys-title {
     color: var(--signal-text);
   }
   .sys-meta,
@@ -432,17 +527,84 @@ const specSheet = [
     color: var(--ink-soft);
     white-space: nowrap;
   }
-  @media (max-width: 720px) {
+  /* Mobile (<900px): no panel — each row shows a small inline thumbnail. */
+  .sys-thumb {
+    display: none;
+  }
+  @media (max-width: 899px) {
     .sys-row {
-      grid-template-columns: 3rem 1fr;
+      grid-template-columns: 96px 1fr;
+      align-items: start;
     }
-    .sys-meta {
+    .sys-thumb {
+      display: block;
+      grid-row: 1 / span 4;
+      width: 96px;
+      height: 64px;
+      object-fit: cover;
+      border: var(--hairline);
+      border-radius: var(--radius);
+    }
+    .sys-thumb--empty {
+      display: grid;
+      place-items: center;
+      background: var(--paper-raised);
+      color: var(--ink-soft);
+    }
+    .sys-num { grid-column: 2; }
+    .sys-title { grid-column: 2; }
+    .sys-meta,
+    .sys-year {
       grid-column: 2;
       white-space: normal;
     }
-    .sys-year {
-      grid-column: 2;
+  }
+
+  /* Interaction A panel: desktop + JS only; 16:10; 180ms crossfade. */
+  .sys-panel {
+    display: none;
+  }
+  @media (min-width: 900px) {
+    :global(.js) .sys-panel {
+      display: block;
+      position: sticky;
+      top: calc(var(--nav-height) + 2rem);
     }
+  }
+  .sys-panel-media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: var(--hairline);
+    border-radius: var(--radius);
+    background: var(--paper-raised);
+  }
+  .sys-layer {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 180ms ease;
+  }
+  .sys-layer.active {
+    opacity: 1;
+  }
+  .sys-layer img,
+  .sys-layer video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .sys-layer-empty {
+    height: 100%;
+    display: grid;
+    place-items: center;
+    padding: 2rem;
+    text-align: center;
+    color: var(--ink-soft);
+  }
+  .sys-panel-hook {
+    margin-top: 0.9rem;
+    color: var(--ink-soft);
   }
 
   /* ── Field note (§5.4): dark panel ── */
@@ -461,8 +623,9 @@ const specSheet = [
     .fn-figure { grid-column: 7 / span 6; }
   }
   .fn-eyebrow {
-    color: var(--panel-ink);
-    opacity: 0.75;
+    /* color-mix, NOT opacity — opacity would also dim the .index-num child
+       below AA contrast (R17); the signal number must stay full-strength. */
+    color: color-mix(in srgb, var(--panel-ink) 78%, var(--panel));
     margin-bottom: 2rem;
     line-height: 1.9;
   }

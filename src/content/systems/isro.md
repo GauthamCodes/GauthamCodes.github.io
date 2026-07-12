@@ -7,11 +7,18 @@ hook: "One robot takes the shortest path. Three robots have to negotiate it."
 treatment: "full"
 draft: false
 media:
+  - type: "video"
+    src: "/media/isro/sim-loop.webm"
+    poster: "/media/isro/sim-loop-poster.jpg"
+    width: 660
+    height: 720
+    alt: "Screen recording of the Pygame simulator: three robots crossing a 30 by 30 grid, negotiating a wall gap and dynamic obstacles under A-star, ending on the explored-cells view"
+    caption: "SIMULATOR RUN — 3 ROBOTS NEGOTIATING 17 STATIC + 3 DYNAMIC OBSTACLES (A*). SIMULATOR OUTPUT ONLY; NO PROPRIETARY SYSTEMS OR DATA SHOWN."
   - src: "/media/isro/planner-view.jpeg"
     width: 720
     height: 770
     alt: "The Pygame planning simulator: a 30 by 30 grid with three robot sprites, goal cells, crate obstacles, and a status bar reading Mode ROBOT, Robots 3, Goals 3, Algorithm A-star"
-    caption: "SIMULATOR — 3 ROBOTS, A*, STATIC + DYNAMIC OBSTACLES. SIMULATOR OUTPUT ONLY; NO PROPRIETARY SYSTEMS OR DATA SHOWN."
+    caption: "PLANNER VIEW — 3 ROBOTS, A*, STATIC + DYNAMIC OBSTACLES. SIMULATOR OUTPUT ONLY; NO PROPRIETARY SYSTEMS OR DATA SHOWN."
 mediaMarker: "[GAUTHAM: re-capture with heatmap mode ON — current screenshot shows the planner view (HUD reads 'Heatmap: None')]"
 problem:
   - "A* hands one robot its shortest path. Put three robots on the same grid and every path becomes a constraint on every other — a plan is now a promise about where you will be, and when."

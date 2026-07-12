@@ -119,6 +119,16 @@ const NAV = [
       // Not one of the two §6 interactions — this is the ambient motion §4
       // explicitly allows. Reduced-motion users never see hidden content
       // (CSS override) and the observer is skipped entirely.
+      // Ambient hero loops (video[data-autoplay], preload="none") start only
+      // after window load, so the poster wins LCP on slow connections — and
+      // never start at all under reduced motion (R17). JS-off = still poster.
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        addEventListener("load", () => {
+          document.querySelectorAll<HTMLVideoElement>("video[data-autoplay]").forEach((v) => {
+            v.play().catch(() => {})
+          })
+        })
+      }
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
         const io = new IntersectionObserver(
           (entries) => {

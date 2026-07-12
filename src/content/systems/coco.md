@@ -10,13 +10,13 @@ paper: "https://ieeexplore.ieee.org/document/11349105"
 draft: false
 media:
   - src: "/media/coco/gazebo-ramp.png"
-    width: 1920
-    height: 1080
+    width: 1600
+    height: 900
     alt: "The Coco robot — four-wheel differential drive base with a manipulator arm — inside a walled Gazebo world with a ramp"
     caption: "GAZEBO CLASSIC ERA — THE 'BEFORE' HALF OF THE MIGRATION STORY"
   - src: "/media/coco/teleop-terminal.png"
-    width: 1846
-    height: 1056
+    width: 1600
+    height: 915
     alt: "Gazebo Classic running the Coco robot beside two terminals: a teleop keyboard node streaming speed and turn values, and a colcon build finishing clean"
     caption: "TELEOP + COLCON, CLASSIC ERA — MANIPULATOR TELEOP NODE LIVE"
 mediaMarker: "[GAUTHAM: record the Harmonic-era capture — the 'after' half of the migration story]"

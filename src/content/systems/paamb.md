@@ -8,11 +8,18 @@ treatment: "full"
 repo: "https://github.com/GauthamCodes/PAAMB-Bioinspired-Robotic-Snake-for-Pipeline-Surveillance"
 draft: false
 media:
+  - type: "video"
+    src: "/media/paamb/gait-serpentine.webm"
+    poster: "/media/paamb/gait-serpentine-poster.jpg"
+    width: 848
+    height: 478
+    alt: "The seven-joint PAAMB snake robot performing its serpentine gait on the floor — real hardware, real time"
+    caption: "SERPENTINE GAIT — REAL HARDWARE, REAL TIME"
   - src: "/media/paamb/final-assembly.jpeg"
     width: 1600
     height: 1200
     alt: "The assembled seven-joint PAAMB snake robot on a table — red 3D-printed links, servos at each joint, wiring to a driver board"
-    caption: "ASSEMBLED 7-JOINT CHAIN — HERO STAND-IN; GAIT WEBM LANDS IN PHASE 3"
+    caption: "ASSEMBLED 7-JOINT CHAIN"
   - src: "/media/paamb/dashboard-defect.jpeg"
     width: 1600
     height: 748
@@ -23,6 +30,20 @@ media:
     height: 702
     alt: "Fusion 360 static stress study of a snake joint bracket with the safety-factor scale visible"
     caption: "FUSION 360 STATIC STRESS — MIN FoS 4.061"
+  - type: "video"
+    src: "/media/paamb/gait-demo.webm"
+    poster: "/media/paamb/gait-demo-poster.jpg"
+    width: 848
+    height: 478
+    alt: "Gait demonstration of the PAAMB snake robot switching movement patterns"
+    caption: "GAIT DEMONSTRATION — PRESS PLAY"
+  - type: "video"
+    src: "/media/paamb/gait-rectilinear.webm"
+    poster: "/media/paamb/gait-rectilinear-poster.jpg"
+    width: 848
+    height: 478
+    alt: "The PAAMB snake robot moving in a straight line using its rectilinear gait"
+    caption: "RECTILINEAR GAIT — PRESS PLAY"
 problem:
   - "Pipelines get inspected from the inside, where people and wheeled rigs don't fit well. A snake robot's cross-section is its entire footprint — if seven joints can be made to move like one body, hold a camera steady, and carry its own sensing."
   - "The question this project had to answer: can one student build cover the whole loop — mechanism, firmware, gaits, telemetry, video, and on-device defect detection — and have it work outside a simulator?"

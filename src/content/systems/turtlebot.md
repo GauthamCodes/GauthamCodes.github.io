@@ -9,8 +9,8 @@ repo: "https://github.com/GauthamCodes/red_ball_nav"
 draft: false
 media:
   - src: "/media/turtlebot/red-ball-nav.png"
-    width: 1920
-    height: 1080
+    width: 1600
+    height: 900
     alt: "Gazebo world with a TurtleBot3 casting a lidar fan toward a red ball, beside a terminal logging Red ball DETECTED, bearing and distance, then Navigation SUCCEEDED"
     caption: "DETECTION → NAV2 GOAL → 'NAVIGATION SUCCEEDED' — ONE FRAME, WHOLE PIPELINE"
 sheet:

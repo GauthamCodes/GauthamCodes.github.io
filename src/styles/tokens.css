@@ -143,9 +143,14 @@ p {
 }
 
 /* Section index numbers get the signal color (§4: allowed use).
-   --signal-text rendition at mono sizes for AA contrast (R17). */
+   --signal-text rendition at mono sizes for AA contrast (R17) on paper;
+   on dark panels the PURE signal is the accessible variant (4.8:1 on
+   --panel vs 3.5:1 for the darkened text rendition). */
 .index-num {
   color: var(--signal-text);
+}
+.panel-section .index-num {
+  color: var(--signal);
 }
 
 /* Section eyebrow: mono index + title, the field-log heading language. */

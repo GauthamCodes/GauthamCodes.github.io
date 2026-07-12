@@ -7,7 +7,9 @@ import { glob } from "astro/loaders"
    optional `linkedinPost` (URLs live in site.json; wired in later phases). */
 
 const media = z.object({
+  type: z.enum(["img", "video"]).default("img"),
   src: z.string(),
+  poster: z.string().optional(), // required for video (R15) — asserted at build
   alt: z.string(),
   caption: z.string().optional(), // honest captions — stand-ins say so
   width: z.number().optional(), // intrinsic px — reserves layout, speeds LCP

@@ -1,0 +1,54 @@
+# Media pipeline manifest — scripts/compress-media.sh reads this.
+# Sources under media/ are READ-ONLY; outputs land in public/media/ only.
+# Only DISCOVERY_REPORT §2a/§2d slots appear here. Orphaned files (§2c) are
+# never processed. New drops in media/ = one line here.
+#
+# Formats (pipe-separated; empty field = default):
+#   video|<src>|<out.webm>|<ss seconds>|<t seconds>   VP9, muted, ≤3MB target
+#   image|<src>|<out>|<max width>|<jpeg quality|png>  auto-orient, strip
+#   poster|<src image>|<out.jpg>|<max width>          poster from a still
+#   frameposter|<src video>|<out.jpg>|<ss seconds>    poster from a video frame
+
+# ── PAAMB ────────────────────────────────────────────────────────────────
+# Hero fallback loop (also the site hero until the Harmonic recording lands)
+video|media/snake robot/04-serpentine-motion.mp4|public/media/paamb/gait-serpentine.webm||
+postercrop|media/snake robot/28-final-assembly.jpeg|public/media/paamb/gait-serpentine-poster.jpg|1280x722
+# Alt gaits for the case study
+video|media/snake robot/02-gait-demonstration.mp4|public/media/paamb/gait-demo.webm||
+frameposter|media/snake robot/02-gait-demonstration.mp4|public/media/paamb/gait-demo-poster.jpg|0.5
+video|media/snake robot/05-rectilinear-gait.mp4|public/media/paamb/gait-rectilinear.webm||
+frameposter|media/snake robot/05-rectilinear-gait.mp4|public/media/paamb/gait-rectilinear-poster.jpg|0.5
+# Stills (photo q82; dashboard/FEA are screenshots → q88 for text legibility)
+image|media/snake robot/28-final-assembly.jpeg|public/media/paamb/final-assembly.jpeg|1600|82
+image|media/snake robot/03-dashboard-defect-detected.jpeg|public/media/paamb/dashboard-defect.jpeg|1600|88
+image|media/snake robot/05-structural-fea-analysis.jpeg|public/media/paamb/fea-analysis.jpeg|1600|88
+poster|media/snake robot/28-final-assembly.jpeg|public/media/paamb/thumb.jpg|480
+
+# ── ISRO sim ─────────────────────────────────────────────────────────────
+# Best negotiation window: robots traverse + resolve around the wall gap,
+# ending on the explored-cells view (picked from frame samples at 20.5s).
+video|media/ISRO project/output vid.mp4|public/media/isro/sim-loop.webm|20.5|9.5
+poster|media/ISRO project/heatmap pic output.jpeg|public/media/isro/sim-loop-poster.jpg|1280
+image|media/ISRO project/heatmap pic output.jpeg|public/media/isro/planner-view.jpeg|1600|88
+poster|media/ISRO project/heatmap pic output.jpeg|public/media/isro/thumb.jpg|480
+
+# ── Coco (Classic-era screenshots — the 'before' half; PNG for text) ─────
+image|media/coco robot/ramp_with_robot.png|public/media/coco/gazebo-ramp.png|1600|png
+image|media/coco robot/robot_arm_control.png|public/media/coco/teleop-terminal.png|1600|png
+poster|media/coco robot/ramp_with_robot.png|public/media/coco/thumb.jpg|480
+
+# ── LeRobot ──────────────────────────────────────────────────────────────
+image|media/LErobot/Leroy_robot_arm.jpeg|public/media/lerobot/teach-replay.jpeg|1600|82
+poster|media/LErobot/Leroy_robot_arm.jpeg|public/media/lerobot/thumb.jpg|480
+
+# ── TurtleBot ────────────────────────────────────────────────────────────
+image|media/turtlebot open cv/gazebo_world.png|public/media/turtlebot/red-ball-nav.png|1600|png
+poster|media/turtlebot open cv/gazebo_world.png|public/media/turtlebot/thumb.jpg|480
+
+# ── UAV (source is the repo docs PNG already in public/ — thumb only) ────
+poster|public/media/uav/dashboard-3d.png|public/media/uav/thumb.jpg|480
+
+# NOTE — deliberately absent:
+#   media/Raspberry Pi Four-Wheel Rover/video.mp4 (13.2MB): §5.9 archive uses
+#   screenshots; the video is SKIPPED, pic 1.jpeg will serve in Phase 4.
+#   All §2c ORPHANED folders (evolve, college fest, misc, facility photos).

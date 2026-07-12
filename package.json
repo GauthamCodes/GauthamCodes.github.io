@@ -6,8 +6,9 @@
   "description": "Portfolio of Gautham Anil, robotics software engineer. Engineering-notebook redesign (PORTFOLIO_SPEC.md).",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview"
+    "build": "node scripts/assert-media.mjs && astro build",
+    "preview": "astro preview",
+    "media": "bash scripts/compress-media.sh"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.2.7",
