@@ -6,10 +6,18 @@ import { glob } from "astro/loaders"
    Every collection has `draft` (excluded from builds until flipped) and an
    optional `linkedinPost` (URLs live in site.json; wired in later phases). */
 
+const media = z.object({
+  src: z.string(),
+  alt: z.string(),
+  caption: z.string().optional(), // honest captions — stand-ins say so
+  width: z.number().optional(), // intrinsic px — reserves layout, speeds LCP
+  height: z.number().optional(),
+})
+
 const systems = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/systems" }),
   schema: z.object({
-    index: z.string(), // "01"…"07" — printed in the §5.2 editorial index
+    index: z.string(), // "01"…"07" — the system's own counter (≠ index-page section numbers)
     title: z.string(),
     metaLine: z.string(), // e.g. "Hardware / Firmware / Vision"
     year: z.string(), // e.g. "2025–26"
@@ -19,6 +27,25 @@ const systems = defineCollection({
     paper: z.string().url().optional(),
     linkedinPost: z.string().url().optional(),
     draft: z.boolean().default(false),
+
+    /* §5.3 case-study skeleton — full pages use all of these; compact pages
+       use media + sheet only. Copy lives here (content file), never in
+       components (§3). */
+    media: z.array(media).optional(), // first entry = full-width hero
+    mediaMarker: z.string().optional(), // visible [GAUTHAM] marker in the media block
+    problem: z.array(z.string()).optional(), // THE PROBLEM — 2–4 sentences
+    system: z.array(z.string()).optional(), // THE SYSTEM — prose paragraphs
+    built: z.array(z.string()).optional(), // WHAT I BUILT — plain list, concrete nouns
+    broke: z
+      .array(
+        z.object({
+          text: z.string().optional(), // honest failure paragraph
+          marker: z.string().optional(), // unresolved [GAUTHAM] rendering
+        })
+      )
+      .optional(), // WHAT BROKE — mandatory on full pages
+    result: z.array(z.string()).optional(), // RESULT — interview-defensible metrics
+    sheet: z.array(z.tuple([z.string(), z.string()])).optional(), // compact system sheet
   }),
 })
 

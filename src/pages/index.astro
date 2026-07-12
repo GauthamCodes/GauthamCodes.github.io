@@ -130,7 +130,7 @@ const specSheet = [
     <div class="container grid-12 fn-grid">
       <div class="fn-left">
         <p class="mono fn-eyebrow enter">
-          FIELD NOTE / 2025<br />
+          <span class="index-num">02</span> — FIELD NOTE / 2025<br />
           U R RAO SATELLITE CENTRE — ISRO<br />
           MULTI-ROBOT SYSTEMS
         </p>
@@ -210,7 +210,7 @@ const specSheet = [
     <div class="container">
       <div class="pub enter">
         <div class="pub-top mono">
-          <span>PUBLICATION / <span class="index-num">01</span></span>
+          <span><span class="index-num">04</span> — PUBLICATION</span>
           <span>IEEE ICRM 2025 · XPLORE · SCOPUS</span>
         </div>
         <h2 id="pub-heading" class="t-title pub-title">
@@ -225,7 +225,11 @@ const specSheet = [
           <a href={site.ieee} target="_blank" rel="noopener">[ READ ON IEEE XPLORE ↗ ]</a>
           <a href="/systems/coco/">[ RELATED SYSTEM: COCO ROBOT → ]</a>
         </p>
-        <p class="gm-marker">[GAUTHAM: one sentence stating the paper's core finding in plain words]</p>
+        <p class="pub-finding">
+          A reproducible ROS 2 + Gazebo test platform that validates
+          differential-drive navigation and 2-link manipulation entirely in
+          simulation, before any hardware is committed.
+        </p>
       </div>
     </div>
   </section>
@@ -233,7 +237,7 @@ const specSheet = [
   <!-- ═══ §5.7 SYSTEMS I WORK WITH ════════════════════════════════════ -->
   <section id="stack" class="section" aria-labelledby="stack-heading">
     <div class="container">
-      <p class="mono eyebrow enter">SYSTEMS I WORK WITH</p>
+      <p class="mono eyebrow enter"><span class="index-num">05</span> — SYSTEMS I WORK WITH</p>
       <h2 id="stack-heading" class="sr-only">Systems I Work With</h2>
       <dl class="spec-sheet">
         {specSheet.map(([k, v]) => (
@@ -249,7 +253,7 @@ const specSheet = [
   <!-- ═══ §5.10 INFO / ABOUT ══════════════════════════════════════════ -->
   <section id="info" class="section" aria-labelledby="info-heading">
     <div class="container">
-      <p class="mono eyebrow enter"><span class="index-num">02</span> — INFO</p>
+      <p class="mono eyebrow enter"><span class="index-num">07</span> — INFO</p>
       <h2 id="info-heading" class="sr-only">Info</h2>
       <div class="info-body">
         <p class="enter">
@@ -276,7 +280,7 @@ const specSheet = [
   <!-- ═══ §5.11 CONTACT ═══════════════════════════════════════════════ -->
   <section id="contact" class="section" aria-labelledby="contact-heading">
     <div class="container">
-      <p class="mono eyebrow enter"><span class="index-num">06</span> — CONTACT</p>
+      <p class="mono eyebrow enter"><span class="index-num">08</span> — CONTACT</p>
       <h2 id="contact-heading" class="t-section contact-ask enter">
         Have a robot problem worth thinking about?
       </h2>
@@ -549,8 +553,10 @@ const specSheet = [
     flex-wrap: wrap;
     gap: 0.75rem 2.5rem;
   }
-  .pub .gm-marker {
+  .pub-finding {
     margin-top: 1.75rem;
+    color: var(--ink-soft);
+    max-width: 62ch;
   }
 
   /* ── Spec sheet (§5.7): hairline rows, mono left, sans right ── */

@@ -1,0 +1,133 @@
+---
+// Interaction B (§6) — Coco case study ONLY.
+// Inline SVG of the actual node graph:
+//   /teleop_twist_keyboard → /cmd_vel → diff_drive_controller → wheel joints → Gazebo physics
+// with the arm chain branching off. One --signal dot travels the /cmd_vel
+// edge on a 4s CSS offset-path loop; paused under prefers-reduced-motion.
+// Labels in mono. No libraries. This is one of the site's two interactions.
+---
+
+<figure class="coco-graph">
+  <div class="graph-scroll">
+    <svg viewBox="0 0 760 300" role="img" aria-labelledby="coco-graph-title" class="graph-svg">
+      <title id="coco-graph-title">
+        Coco robot ROS 2 node graph: teleop_twist_keyboard publishes cmd_vel to
+        diff_drive_controller, which drives the wheel joints inside Gazebo
+        physics; an arm controller chain branches off to the arm joints.
+      </title>
+
+      <!-- edges: drive chain -->
+      <g stroke="#5C625E" stroke-width="1.5" fill="none">
+        <line x1="128" y1="80" x2="196" y2="80" />
+        <line x1="300" y1="80" x2="368" y2="80" />
+        <line x1="520" y1="80" x2="576" y2="80" />
+        <!-- controller → wheel joints (inside gazebo box) handled by nesting -->
+        <!-- arm branch -->
+        <path d="M 88 104 V 200 H 196" />
+        <line x1="332" y1="200" x2="576" y2="200" />
+      </g>
+      <!-- arrowheads -->
+      <g fill="#5C625E">
+        <path d="M 196 80 l -9 -4.5 v 9 z" />
+        <path d="M 368 80 l -9 -4.5 v 9 z" />
+        <path d="M 576 80 l -9 -4.5 v 9 z" />
+        <path d="M 196 200 l -9 -4.5 v 9 z" />
+        <path d="M 576 200 l -9 -4.5 v 9 z" />
+      </g>
+
+      <!-- nodes: drive chain -->
+      <g>
+        <rect x="24" y="56" width="104" height="48" rx="2" fill="none" stroke="#16181A" stroke-width="1.5" />
+        <text x="76" y="76" text-anchor="middle" class="g-label">/teleop_twist</text>
+        <text x="76" y="92" text-anchor="middle" class="g-label">_keyboard</text>
+
+        <!-- /cmd_vel: topic node (pill-less, hairline) -->
+        <rect x="200" y="60" width="96" height="40" rx="2" fill="none" stroke="#5C625E" stroke-width="1" stroke-dasharray="4 3" />
+        <text x="248" y="84" text-anchor="middle" class="g-label">/cmd_vel</text>
+
+        <rect x="372" y="56" width="144" height="48" rx="2" fill="none" stroke="#16181A" stroke-width="1.5" />
+        <text x="444" y="76" text-anchor="middle" class="g-label">diff_drive</text>
+        <text x="444" y="92" text-anchor="middle" class="g-label">_controller</text>
+      </g>
+
+      <!-- arm branch nodes -->
+      <g>
+        <rect x="200" y="176" width="132" height="48" rx="2" fill="none" stroke="#16181A" stroke-width="1.5" />
+        <text x="266" y="196" text-anchor="middle" class="g-label">arm_controller</text>
+        <text x="266" y="212" text-anchor="middle" class="g-label">(3-DOF + gripper)</text>
+      </g>
+
+      <!-- Gazebo physics box containing the joints -->
+      <g>
+        <rect x="580" y="36" width="156" height="228" rx="2" fill="none" stroke="#16181A" stroke-width="1.5" />
+        <text x="658" y="60" text-anchor="middle" class="g-label g-strong">GAZEBO PHYSICS</text>
+        <rect x="600" y="76" width="116" height="36" rx="2" fill="none" stroke="#5C625E" stroke-width="1" />
+        <text x="658" y="98" text-anchor="middle" class="g-label">wheel joints ×4</text>
+        <rect x="600" y="184" width="116" height="36" rx="2" fill="none" stroke="#5C625E" stroke-width="1" />
+        <text x="658" y="206" text-anchor="middle" class="g-label">arm joints ×3</text>
+      </g>
+
+      <!-- the traveling message dot: rides the /cmd_vel edge (teleop → cmd_vel → controller) -->
+      <circle class="cmd-dot" r="5" fill="#E8490F" />
+    </svg>
+  </div>
+  <figcaption class="mono mono-sm graph-caption">
+    THE ACTUAL MESSAGE PATH — ONE /cmd_vel MESSAGE SHOWN IN TRANSIT
+  </figcaption>
+</figure>
+
+<style>
+  .coco-graph {
+    margin: 0;
+  }
+  /* Diagram stays legible at 380px by scrolling inside its own container
+     rather than shrinking labels below readability. */
+  .graph-scroll {
+    overflow-x: auto;
+    border: var(--hairline);
+    border-radius: var(--radius);
+    background: var(--paper-raised);
+  }
+  .graph-svg {
+    display: block;
+    min-width: 680px;
+    width: 100%;
+    height: auto;
+  }
+  .g-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    fill: var(--ink);
+  }
+  .g-strong {
+    font-weight: 500;
+    letter-spacing: 0.08em;
+  }
+  .graph-caption {
+    margin-top: 0.6rem;
+    color: var(--ink-soft);
+  }
+
+  /* Interaction B motion: 4s loop along the /cmd_vel edge. */
+  .cmd-dot {
+    offset-path: path("M 128 80 L 368 80");
+    offset-rotate: 0deg;
+    animation: cmd-travel 4s linear infinite;
+  }
+  @keyframes cmd-travel {
+    0%   { offset-distance: 0%;   opacity: 0; }
+    6%   { opacity: 1; }
+    86%  { offset-distance: 100%; opacity: 1; }
+    92%, 100% { offset-distance: 100%; opacity: 0; }
+  }
+  /* R17 + §6: paused under prefers-reduced-motion (tokens.css also kills all
+     animation globally; this keeps the dot parked at the start, visible). */
+  @media (prefers-reduced-motion: reduce) {
+    .cmd-dot {
+      animation: none;
+      offset-distance: 0%;
+      opacity: 1;
+    }
+  }
+</style>

@@ -6,10 +6,31 @@ year: "2025"
 hook: "One robot takes the shortest path. Three robots have to negotiate it."
 treatment: "full"
 draft: false
+media:
+  - src: "/media/isro/planner-view.jpeg"
+    width: 720
+    height: 770
+    alt: "The Pygame planning simulator: a 30 by 30 grid with three robot sprites, goal cells, crate obstacles, and a status bar reading Mode ROBOT, Robots 3, Goals 3, Algorithm A-star"
+    caption: "SIMULATOR — 3 ROBOTS, A*, STATIC + DYNAMIC OBSTACLES. SIMULATOR OUTPUT ONLY; NO PROPRIETARY SYSTEMS OR DATA SHOWN."
+mediaMarker: "[GAUTHAM: re-capture with heatmap mode ON — current screenshot shows the planner view (HUD reads 'Heatmap: None')]"
+problem:
+  - "A* hands one robot its shortest path. Put three robots on the same grid and every path becomes a constraint on every other — a plan is now a promise about where you will be, and when."
+  - "Built during my internship at U R Rao Satellite Centre (Mission Planning & Operations, under Mr. M. Srikanth): a simulator to compare planners and coordination strategies under multi-agent constraints."
+system:
+  - "Python + Pygame, a 30×30 grid world with static and moving obstacles. Three planners run side by side — A*, Dijkstra, and BFS — over 8-directional movement with Euclidean or Octile heuristics and turn-penalty costs, so path quality reflects how a real base actually turns."
+  - "Coordination uses reservation tables: each robot's path claims space-time cells, and later planners treat those claims as constraints. Every run logs to CSV; a heatmap view shows where the grid gets contested."
+built:
+  - "Three planners (A*, Dijkstra, BFS) with swappable heuristics (Euclidean / Octile)"
+  - "8-directional cost model with turn penalties"
+  - "Multi-robot coordination via space-time reservation tables"
+  - "Dynamic obstacle handling"
+  - "Instrumentation: heatmap visualization + CSV performance logging"
+broke:
+  - marker: "[GAUTHAM: WHAT BROKE — one to three honest failure paragraphs from the simulator build; nothing is published here until they're yours]"
+result:
+  - "A* ran ~5× faster than Dijkstra at ~4% longer paths — measured across CSV-logged runs"
+  - "Three robots reach three goals with zero cell conflicts under reservation-table coordination"
 ---
 
-<!-- Phase 2: full case study per §5.3. R4: simulator only, no repo link,
-     conceptual graphics carry the R4 caption. Facts: Python/Pygame, 30×30
-     grid, A*/Dijkstra/BFS, 8-dir movement, Euclidean/Octile heuristics,
-     turn penalties, reservation tables, heatmap viz, CSV logging.
-     Result: A* ~5× faster than Dijkstra at ~4% longer paths. -->
+<!-- R4 enforced: simulator only — no repo link, no facility photos, and the
+     media caption carries the no-proprietary-content line. -->

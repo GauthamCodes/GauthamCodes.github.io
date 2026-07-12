@@ -13,12 +13,14 @@ interface Props {
   title?: string
   description?: string
   ogImage?: string
+  preloadImage?: string // LCP hero for case-study pages
 }
 
 const {
   title = "Gautham Anil — Robotics Software Engineer",
   description = "Robotics software engineer — ROS 2, Gazebo, embedded firmware, computer vision. ISRO-URSC intern, IEEE ICRM 2025 author. Real hardware, honest engineering.",
   ogImage = "/og.png",
+  preloadImage,
 } = Astro.props
 
 const canonical = new URL(Astro.url.pathname, Astro.site)
@@ -61,6 +63,7 @@ const NAV = [
     <meta name="theme-color" content="#EDEFEA" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href={favicon} />
+    {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
