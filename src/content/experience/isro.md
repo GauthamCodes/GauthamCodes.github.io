@@ -14,6 +14,10 @@ image:
   caption: "U R RAO SATELLITE CENTRE — MAIN GATE. NO PROPRIETARY SYSTEMS OR DATA SHOWN."
   width: 808
   height: 247
+map:
+  src: "/media/maps/ursc.png"
+  alt: "Map of the U R Rao Satellite Centre area on Old Airport Road, Bengaluru, with the location marked"
+  place: "OLD AIRPORT ROAD · BENGALURU"
 oneLiner: "Multi-robot path-planning simulator for mission planning & operations"
 linkedinPost: "https://www.linkedin.com/posts/gautham-anil-452ab6334_isro-ursc-internshipexperience-ugcPost-7368323474819399680-xlzI/"
 connected:

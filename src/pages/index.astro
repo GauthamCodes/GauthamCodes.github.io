@@ -27,62 +27,101 @@ const featuredThumb = (id: string) => `/media/${id}/thumb.jpg`
 ---
 
 <Base>
-  <!-- ═══ HERO ════════════════════════════════════════════════════════ -->
-  <section class="hero graph-paper" aria-labelledby="hero-heading">
+  <!-- ═══ HERO ════════════════════════════════════════════════════════
+       Entrance choreography is pure CSS over already-rendered content
+       (R14): the copy is in the HTML; animation only staggers its reveal
+       on first paint, ≤900ms, and is fully disabled under reduced motion.
+       The right-column media is a time-driven cycling showcase (no input;
+       not a §6 interaction) — frozen on frame 1 under reduced motion. -->
+  <section class="hero graph-paper hero-choreo" aria-labelledby="hero-heading">
+    <div class="hero-hairline" aria-hidden="true"></div>
     <div class="container grid-12 hero-grid">
       <div class="hero-left">
-        <p class="mono hero-eyebrow enter">
+        <p class="mono hero-eyebrow cho cho-eyebrow">
           <span class="mono-500">GAUTHAM ANIL</span>
-          <span class="hero-status"><span class="status-dot" aria-hidden="true"></span> OPEN TO WORK</span>
+          <span class="hero-status"><span class="status-dot hero-dot" aria-hidden="true"></span> OPEN TO WORK</span>
           <span>ROBOTICS SOFTWARE ENGINEER</span>
         </p>
 
-        <h1 id="hero-heading" class="t-hero enter">
-          I take robots from CAD file<br />to moving machine.
-        </h1>
+        <h1 id="hero-heading" class="t-hero cho cho-headline">Robots, end to end.</h1>
 
-        <p class="hero-lede enter">
-          Mechanism → firmware → ROS 2 → perception. I'm most at home where
-          a URDF meets a real motor and simulation survives contact with hardware.
+        <p class="hero-lede cho cho-subline">
+          I design the mechanism, write the firmware, wire the ROS 2 stack, and
+          debug what breaks in between.
         </p>
 
-        <p class="mono hero-proof enter" aria-label="Proof points">
-          ISRO — URSC&ensp;·&ensp;IEEE ICRM 2025&ensp;·&ensp;3 INTERNSHIPS&ensp;·&ensp;7 SYSTEMS
+        <p class="mono hero-proof cho cho-proof" aria-label="Proof points">
+          <span class="proof-cell" style="--n:0">ISRO — URSC&ensp;·&ensp;</span>
+          <span class="proof-cell" style="--n:1">IEEE ICRM 2025&ensp;·&ensp;</span>
+          <span class="proof-cell" style="--n:2">3 INTERNSHIPS&ensp;·&ensp;</span>
+          <span class="proof-cell" style="--n:3">7 SYSTEMS</span>
         </p>
 
-        <p class="mono hero-trajectory enter">
+        <p class="mono hero-trajectory cho cho-traj">
           TRAJECTORY&ensp;LINE FOLLOWER ('23) → PI + PYTHON ('24) → ROS 2 ('25) → IEEE ('25)
         </p>
 
-        <p class="hero-location enter">Kerala, India — open to relocation, including internationally.</p>
+        <p class="hero-location cho cho-loc">Kerala, India — open to relocation, including internationally.</p>
 
-        <p class="mono enter"><a class="hero-cta" href="#systems">[ SELECTED SYSTEMS ↓ ]</a></p>
+        <p class="mono cho cho-cta"><a class="hero-cta" href="#systems">[ SELECTED SYSTEMS ↓ ]</a></p>
       </div>
 
-      <div class="hero-right enter">
+      <div class="hero-right cho cho-media">
         <figure class="hero-media">
           <div class="hero-crop">
-            <video
-              src="/media/paamb/gait-serpentine.webm"
-              poster="/media/paamb/gait-serpentine-poster.jpg"
-              width="848"
-              height="478"
-              data-autoplay
-              loop
-              muted
-              playsinline
-              preload="none"
-              aria-label="The seven-joint PAAMB snake robot performing its serpentine gait — real hardware"
-            />
+            <div class="showcase" aria-label="Cycling showcase of three systems">
+              <div class="show-layer active" data-i="0">
+                <video
+                  src="/media/paamb/gait-serpentine.webm"
+                  poster="/media/paamb/gait-serpentine-poster.jpg"
+                  width="636" height="478"
+                  loop muted playsinline preload="none"
+                  aria-label="The seven-joint PAAMB snake robot performing its serpentine gait — real hardware"
+                ></video>
+              </div>
+              <div class="show-layer" data-i="1">
+                <video
+                  src="/media/isro/sim-loop.webm"
+                  poster="/media/isro/sim-loop-poster.jpg"
+                  width="660" height="720"
+                  loop muted playsinline preload="none"
+                  aria-label="The ISRO multi-robot path-planning simulator: three robots negotiating a grid"
+                ></video>
+              </div>
+              <div class="show-layer" data-i="2">
+                <img
+                  src="/media/coco/gazebo-ramp.png"
+                  width="1600" height="900"
+                  loading="lazy" decoding="async"
+                  alt="The Coco robot — four-wheel differential drive with a manipulator arm — in a Gazebo Classic world"
+                />
+              </div>
+            </div>
           </div>
-          <figcaption class="mono mono-sm hero-media-caption">
-            PAAMB SERPENTINE GAIT — HERO STAND-IN UNTIL THE COCO/HARMONIC LOOP IS RECORDED
-          </figcaption>
+
+          <!-- per-slot caption + spec, swapped in sync with the media -->
+          <div class="show-meta active" data-i="0">
+            <figcaption class="mono mono-sm hero-media-caption">PAAMB · SEVEN-JOINT SERPENTINE GAIT — REAL HARDWARE</figcaption>
+            <dl class="mono hero-spec">
+              <div><dt>SYSTEM</dt><dd>7-JOINT SERPENTINE SNAKE</dd></div>
+              <div><dt>STATUS</dt><dd><span class="status-dot" aria-hidden="true"></span> PHYSICAL · REAL ROBOT</dd></div>
+            </dl>
+          </div>
+          <div class="show-meta" data-i="1">
+            <figcaption class="mono mono-sm hero-media-caption">ISRO SIM · THREE ROBOTS, ONE GRID — SIMULATOR OUTPUT</figcaption>
+            <dl class="mono hero-spec">
+              <div><dt>SYSTEM</dt><dd>3-ROBOT GRID PLANNER</dd></div>
+              <div><dt>STATUS</dt><dd><span class="status-dot" aria-hidden="true"></span> SIMULATED · PYTHON / PYGAME</dd></div>
+            </dl>
+          </div>
+          <div class="show-meta" data-i="2">
+            <figcaption class="mono mono-sm hero-media-caption">COCO · GAZEBO CLASSIC ERA — HARMONIC LOOP PENDING</figcaption>
+            <dl class="mono hero-spec">
+              <div><dt>SYSTEM</dt><dd>4WD DIFF-DRIVE + 3-DOF ARM</dd></div>
+              <div><dt>STATUS</dt><dd><span class="status-dot" aria-hidden="true"></span> SIMULATED · HARMONIC LOOP PENDING</dd></div>
+            </dl>
+          </div>
         </figure>
-        <dl class="mono hero-spec">
-          <div><dt>SYSTEM</dt><dd>7-JOINT SERPENTINE SNAKE</dd></div>
-          <div><dt>STATUS</dt><dd><span class="status-dot" aria-hidden="true"></span> HARDWARE RECORDING, REAL ROBOT</dd></div>
-        </dl>
       </div>
     </div>
   </section>
@@ -244,6 +283,30 @@ const featuredThumb = (id: string) => `/media/${id}/thumb.jpg`
 </Base>
 
 <script>
+  // Hero cycling showcase — time-driven only (no user input; not a §6
+  // interaction). Crossfades three systems every 6s and swaps the caption +
+  // spec in sync. Under reduced motion it never runs: slot 0 stays active
+  // (its poster shows, its meta is the default), nothing cycles.
+  {
+    const layers = Array.from(document.querySelectorAll<HTMLElement>(".show-layer"))
+    const metas = Array.from(document.querySelectorAll<HTMLElement>(".show-meta"))
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches
+    if (layers.length > 1 && !reduced) {
+      const show = (n: number) => {
+        layers.forEach((l, k) => {
+          const on = k === n
+          l.classList.toggle("active", on)
+          const v = l.querySelector("video")
+          if (v) on ? v.play().catch(() => {}) : v.pause()
+        })
+        metas.forEach((m, k) => m.classList.toggle("active", k === n))
+      }
+      let i = 0
+      show(0)
+      setInterval(() => { i = (i + 1) % layers.length; show(i) }, 6000)
+    }
+  }
+
   // §5.11: copy-to-clipboard — not an interaction under R13's definition
   // (utility button), and the only JS on this page beyond Base's plumbing.
   const btn = document.getElementById("copy-email") as HTMLButtonElement | null
@@ -272,7 +335,16 @@ const featuredThumb = (id: string) => `/media/${id}/thumb.jpg`
 
   /* ── Hero ── */
   .hero {
+    position: relative;
     padding-block: 3rem 3.5rem;
+  }
+  .hero-hairline {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 1px;
+    background: var(--rule);
+    transform-origin: left center;
   }
   .hero-grid {
     align-items: start;
@@ -291,29 +363,47 @@ const featuredThumb = (id: string) => `/media/${id}/thumb.jpg`
     margin-bottom: 2rem;
   }
   .hero-status { display: inline-flex; align-items: center; gap: 0.5rem; white-space: nowrap; }
-  .hero-lede { margin-top: 1.5rem; max-width: 46ch; }
+  /* Headline scaled down this phase (was --size-hero) */
+  .hero .t-hero { font-size: clamp(2.4rem, 5vw, 4.5rem); }
+  .hero-lede { margin-top: 1.5rem; max-width: 52ch; }
   .hero-proof {
     margin-top: 1.75rem;
     padding-block: 0.8rem;
     border-block: var(--hairline);
     color: var(--ink);
   }
+  .proof-cell { display: inline-block; }
   .hero-trajectory { margin-top: 0.9rem; color: var(--ink-soft); }
   .hero-location { margin-top: 0.9rem; color: var(--ink-soft); font-size: 1rem; }
   .hero-cta { display: inline-block; margin-top: 1.25rem; }
-  /* tight crop: 4:3 window over the 16:9 gait clip */
+  /* tight crop window over the media */
   .hero-crop {
     aspect-ratio: 4 / 3;
     overflow: hidden;
     border: var(--hairline);
     border-radius: var(--radius);
   }
-  .hero-crop video {
+  /* Cycling showcase: 3 layers crossfade (800ms), time-driven only. */
+  .showcase { position: relative; width: 100%; height: 100%; }
+  .show-layer {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 800ms ease;
+  }
+  .show-layer.active { opacity: 1; }
+  .show-layer video,
+  .show-layer img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
   }
+  /* PAAMB gait: keep the robot (left) in frame, crop the bystander edge */
+  .show-layer[data-i="0"] video { object-position: left center; }
+  /* per-slot caption + spec swap in sync with the media */
+  .show-meta { display: none; }
+  .show-meta.active { display: block; }
   .hero-media-caption { margin-top: 0.5rem; color: var(--ink-soft); }
   .hero-spec { margin: 1.25rem 0 0; border-top: var(--hairline); }
   .hero-spec div {
@@ -325,6 +415,46 @@ const featuredThumb = (id: string) => `/media/${id}/thumb.jpg`
   }
   .hero-spec dt { color: var(--ink-soft); }
   .hero-spec dd { margin: 0; display: inline-flex; align-items: center; gap: 0.5rem; }
+
+  /* ── Entrance choreography (home hero only, ≤900ms, once on first paint) ──
+     Pure CSS over already-rendered content. `backwards` fill holds the start
+     state during each element's delay; the end state is the natural style,
+     so with animations off (reduced motion) everything is simply visible. */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-hairline { animation: cho-line 250ms ease-out backwards; }
+    .cho { animation: cho-in 460ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+    .cho-eyebrow  { animation-delay: 190ms; }
+    .cho-headline { animation-delay: 300ms; }
+    .cho-subline  { animation-delay: 420ms; }
+    .cho-traj     { animation-delay: 500ms; }
+    .cho-loc      { animation-delay: 540ms; }
+    .cho-cta      { animation-delay: 620ms; }
+    .cho-media    { animation-delay: 340ms; }
+    /* proof strip: whole line reveals with the group, cells stagger 60ms */
+    .cho-proof { animation-delay: 470ms; }
+    .cho-proof .proof-cell {
+      animation: cho-in 200ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+      animation-delay: calc(540ms + var(--n) * 60ms);
+    }
+    /* status dot appears last, then begins its slow pulse */
+    .hero-dot {
+      animation:
+        cho-dot 260ms ease backwards 760ms,
+        dot-pulse var(--dur-pulse) ease-in-out infinite 1020ms;
+    }
+  }
+  @keyframes cho-in {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: none; }
+  }
+  @keyframes cho-line {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+  }
+  @keyframes cho-dot {
+    from { opacity: 0; transform: scale(0.4); }
+    to   { opacity: 1; transform: none; }
+  }
 
   .section-lede { color: var(--ink-soft); margin-bottom: 1.25rem; }
 

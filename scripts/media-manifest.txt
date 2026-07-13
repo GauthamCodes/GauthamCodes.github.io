@@ -12,7 +12,9 @@
 # ── PAAMB ────────────────────────────────────────────────────────────────
 # Hero fallback loop (also the site hero until the Harmonic recording lands)
 video|media/snake robot/04-serpentine-motion.mp4|public/media/paamb/gait-serpentine.webm||
-postercrop|media/snake robot/28-final-assembly.jpeg|public/media/paamb/gait-serpentine-poster.jpg|848x478
+# Hero poster: tight left-crop of the gait footage — robot only, the
+# bystander at the right edge is cropped out (matches the video's object-position).
+framecrop|media/snake robot/04-serpentine-motion.mp4|public/media/paamb/gait-serpentine-poster.jpg|2|637:478:0:0
 # Alt gaits for the case study
 video|media/snake robot/02-gait-demonstration.mp4|public/media/paamb/gait-demo.webm||
 frameposter|media/snake robot/02-gait-demonstration.mp4|public/media/paamb/gait-demo-poster.jpg|0.5
@@ -63,6 +65,8 @@ image|media/Gesture-Controlled Bionic Hand  Bionic Arm/design pic 1.jpeg|public/
 # Workshop: the 6-person TEAM SELFIE — the only workshop frame with no
 # schoolchildren (minors) in it. Student photos are never published.
 image|media/Arduino Hands-On Workshop/vlcsnap-2024-12-04-15h21m52s649.png|public/media/archive/workshop-team.jpg|800|80
+# Workshop poster (Arduino illustration + org logos — NO student faces, verified)
+image|media/Arduino Hands-On Workshop/poster.jpg|public/media/archive/workshop-poster.jpg|800|85
 
 # ── Phase 5.5A: logos + education/experience/info media ──────────────────
 # Supplied logo files (DISCOVERY_ADDENDUM). Monochrome treatment is CSS.

@@ -78,6 +78,12 @@ while IFS='|' read -r kind src out a b; do
       "$FFMPEG" -y -loglevel error -ss "${a:-0}" -i "$src" -frames:v 1 \
         -vf "scale='min(1280,iw)':-2" -q:v 3 "$out"
       ;;
+    framecrop)
+      # a=ss  b=W:H:x:y — poster from a video frame, tightly cropped
+      # (used for the hero: robot-focused, bystander/room framing removed)
+      "$FFMPEG" -y -loglevel error -ss "${a:-0}" -i "$src" -frames:v 1 \
+        -vf "crop=${b}" -q:v 3 "$out"
+      ;;
     *)
       echo "FATAL: unknown manifest kind: $kind"; exit 1 ;;
   esac

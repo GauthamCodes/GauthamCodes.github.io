@@ -122,6 +122,11 @@ const experience = defineCollection({
       .object({ src: z.string(), alt: z.string(), caption: z.string().optional(),
                 width: z.number().optional(), height: z.number().optional() })
       .optional(),
+    // Static OSM map (scripts/generate-maps.py). No embeds. Attribution +
+    // OPEN IN MAPS link are rendered by the page; mapsUrl carries the link.
+    map: z
+      .object({ src: z.string(), alt: z.string(), place: z.string() })
+      .optional(),
     oneLiner: z.string(), // home experience-strip focus line
     linkedinPost: z.string().url().optional(),
     connected: connected.optional(),
