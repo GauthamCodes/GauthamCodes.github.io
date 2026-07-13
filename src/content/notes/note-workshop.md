@@ -4,7 +4,12 @@ date: "2024-12"
 title: "Fifty students, first microcontrollers"
 tags: ["OUTREACH", "TEACHING", "ARDUINO"]
 linkedinPost: "https://www.linkedin.com/posts/gautham-anil-452ab6334_arduinoworkshop-tinkercad-handsonlearning-ugcPost-7270519204263428097-I9Ao/"
-marker: "[GAUTHAM: polish summary against the actual post text]"
+image:
+  src: "/media/archive/workshop-poster.jpg"
+  width: 565
+  height: 800
+  alt: "The Arduino hands-on workshop poster"
+marker: "[GAUTHAM: paste the post's real opening 1–2 lines]"
 connected:
   - label: "ARCHIVE — THE WORKSHOP ENTRY"
     href: "/systems/#archive"

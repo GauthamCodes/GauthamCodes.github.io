@@ -142,8 +142,16 @@ const notes = defineCollection({
     title: z.string(),
     tags: z.array(z.string()),
     linkedinPost: z.string().url(),
+    // Real post image (existing compressed media, mapped per note). Editorial
+    // card — NOT a LinkedIn UI clone (no avatars/reactions/"posted X ago").
+    image: z.object({
+      src: z.string(),
+      alt: z.string(),
+      width: z.number().optional(),
+      height: z.number().optional(),
+    }),
     connected: connected.optional(),
-    marker: z.string().optional(), // [GAUTHAM: polish] on summaries
+    marker: z.string().optional(), // [GAUTHAM: paste real opening text]
   }),
 })
 
@@ -156,7 +164,18 @@ const code = defineCollection({
     repo: z.string(), // owner/name
     url: z.string().url(),
     langLine: z.string(), // language/architecture line
-    tree: z.string(), // preformatted directory snippet (verified)
+    meta: z.string(), // repo-meta: language · packages · file count (real numbers)
+    // Structured tree — rendered as a styled file explorer. Every path is
+    // real (verified from the GitHub API); `hl` marks the load-bearing files.
+    tree: z.array(
+      z.object({
+        d: z.number(), // depth
+        name: z.string(),
+        kind: z.enum(["dir", "file"]),
+        note: z.string().optional(), // inline description
+        hl: z.boolean().default(false),
+      })
+    ),
     connected: connected.optional(),
   }),
 })

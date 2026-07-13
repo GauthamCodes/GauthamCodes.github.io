@@ -21,12 +21,26 @@ const ttdw = [
   { head: "ONE ARDUINO WASN'T ENOUGH FOR ONE HAND.", body: "The bionic hand's first power architecture browned out under the full actuator load. The fix wasn't code: the servo class changed (MG998-class → SG-series) and the system split across two Arduino boards.", href: "/systems/#archive", label: "Bionic Hand (Archive)" },
 ]
 
-// Featured rows render the pipeline's 480w thumbs (12–44KB) — right-sized
-// for the 280px column, cheap enough to load eagerly.
+// Featured rows render the pipeline's 480w thumbs (12–44KB). Below the trace
+// now, so lazy — keeps 4G bandwidth for the hero LCP.
 const featuredThumb = (id: string) => `/media/${id}/thumb.jpg`
+
+// The Trace — vertical engineering timeline, true chronological order.
+// Thumbnails reuse existing compressed media (no new assets). Years follow
+// the site's own verified dates (Evolve = Jan 2025, not 2024).
+const trace = [
+  { year: "2023", title: "Sound-Sensing Line-Follower", line: "My first robot that reacted to more than a line.", thumb: "/media/archive/line-rover.jpg", href: "/systems/#01-line-rover" },
+  { year: "2024", title: "Gesture-Controlled Bionic Hand", line: "A 3D-printed hand that followed a flex-sensor glove.", thumb: "/media/archive/bionic-hand.jpg", href: "/systems/#05-bionic-hand" },
+  { year: "2025", title: "Evolve Robotics — Embedded Internship", line: "First firmware internship: Arduino, PIC, sensors, Proteus.", thumb: "/media/experience/evolve-bench.jpg", href: "/experience/#evolve" },
+  { year: "2025", title: "Hut Labs → Coco Robot", line: "A ROS 2 + Gazebo platform that became my IEEE paper.", thumb: "/media/coco/thumb.jpg", href: "/experience/#hutlabs" },
+  { year: "2025", title: "IEEE ICRM 2025 — Published", line: "A reproducible differential-drive test platform, peer-reviewed.", thumb: null, href: site.ieee, external: true },
+  { year: "2025", title: "ISRO · URSC — Multi-Robot Planning", line: "Comparing path planners for factory navigation at a satellite centre.", thumb: "/media/isro/thumb.jpg", href: "/systems/isro/" },
+  { year: "2025–26", title: "PAAMB — Bioinspired Snake Robot", line: "Seven joints, three gaits, a pipeline to inspect from the inside.", thumb: "/media/paamb/thumb.jpg", href: "/systems/paamb/" },
+  { year: "2026", title: "You are here — robotics software", line: "Open to work, and to the next system that doesn't behave as expected.", thumb: null, href: "#contact", terminal: true },
+]
 ---
 
-<Base>
+<Base preloadImage="/media/paamb/gait-serpentine-poster.jpg">
   <!-- ═══ HERO ════════════════════════════════════════════════════════
        Entrance choreography is pure CSS over already-rendered content
        (R14): the copy is in the HTML; animation only staggers its reveal
@@ -50,6 +64,11 @@ const featuredThumb = (id: string) => `/media/${id}/thumb.jpg`
           debug what breaks in between.
         </p>
 
+        <p class="hero-intro cho cho-intro">
+          Automation &amp; Robotics engineering at Amrita, class of 2026 — heading
+          into robotics software.
+        </p>
+
         <p class="mono hero-proof cho cho-proof" aria-label="Proof points">
           <span class="proof-cell" style="--n:0">ISRO — URSC&ensp;·&ensp;</span>
           <span class="proof-cell" style="--n:1">IEEE ICRM 2025&ensp;·&ensp;</span>
@@ -57,13 +76,9 @@ const featuredThumb = (id: string) => `/media/${id}/thumb.jpg`
           <span class="proof-cell" style="--n:3">7 SYSTEMS</span>
         </p>
 
-        <p class="mono hero-trajectory cho cho-traj">
-          TRAJECTORY&ensp;LINE FOLLOWER ('23) → PI + PYTHON ('24) → ROS 2 ('25) → IEEE ('25)
-        </p>
-
         <p class="hero-location cho cho-loc">Kerala, India — open to relocation, including internationally.</p>
 
-        <p class="mono cho cho-cta"><a class="hero-cta" href="#systems">[ SELECTED SYSTEMS ↓ ]</a></p>
+        <p class="mono cho cho-cta"><a class="hero-cta" href="#trace">[ THE TRACE, 2023 → 2026 ↓ ]</a></p>
       </div>
 
       <div class="hero-right cho cho-media">
@@ -71,12 +86,21 @@ const featuredThumb = (id: string) => `/media/${id}/thumb.jpg`
           <div class="hero-crop">
             <div class="showcase" aria-label="Cycling showcase of three systems">
               <div class="show-layer active" data-i="0">
+                <!-- Eager poster paints the LCP fast; the video plays over it
+                     once started (the video itself stays preload=none). -->
+                <img
+                  class="show-poster"
+                  src="/media/paamb/gait-serpentine-poster.jpg"
+                  alt="The seven-joint PAAMB snake robot performing its serpentine gait — real hardware"
+                  width="636" height="478"
+                  fetchpriority="high" decoding="async"
+                />
                 <video
                   src="/media/paamb/gait-serpentine.webm"
                   poster="/media/paamb/gait-serpentine-poster.jpg"
                   width="636" height="478"
                   loop muted playsinline preload="none"
-                  aria-label="The seven-joint PAAMB snake robot performing its serpentine gait — real hardware"
+                  aria-hidden="true"
                 ></video>
               </div>
               <div class="show-layer" data-i="1">
@@ -126,6 +150,40 @@ const featuredThumb = (id: string) => `/media/${id}/thumb.jpg`
     </div>
   </section>
 
+  <!-- ═══ THE TRACE — scroll timeline ═════════════════════════════════
+       Reveal-on-scroll via IntersectionObserver (same mechanism as the
+       site's entrance transitions) — NOT scroll-jacking, NOT a scrub/pinned
+       animation, and NOT a new §6 interaction: nothing hovers, clicks, or
+       drags to drive it. The page scrolls normally; segments/dots/cards
+       reveal as they enter view. Fully drawn + visible under reduced motion. -->
+  <section id="trace" class="trace" aria-label="Engineering timeline, 2023 to 2026">
+    <div class="container">
+      <p class="mono eyebrow trace-eyebrow">
+        <span class="text-faint">{"//"}</span> THE TRACE&ensp;·&ensp;2023 → 2026
+      </p>
+      <ol class="trace-list" role="list">
+        {trace.map((t, i) => (
+          <li class={`trace-node ${i % 2 === 0 ? "node-left" : "node-right"}${t.terminal ? " node-terminal" : ""}`}>
+            <span class="trace-seg" aria-hidden="true"></span>
+            <span class="trace-dot" aria-hidden="true"></span>
+            <a
+              class="trace-card"
+              href={t.href}
+              {...(t.external ? { target: "_blank", rel: "noopener" } : {})}
+            >
+              {t.thumb && (
+                <img class="trace-thumb" src={t.thumb} alt="" width="480" height="300" loading="lazy" decoding="async" />
+              )}
+              <span class="mono trace-year">{t.year}</span>
+              <span class="trace-title">{t.title}{t.external ? " ↗" : ""}</span>
+              <span class="trace-line">{t.line}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
   <!-- ═══ 01 FEATURED SYSTEMS ═════════════════════════════════════════ -->
   <section id="systems" class="section" aria-labelledby="feat-heading">
     <div class="container">
@@ -137,7 +195,7 @@ const featuredThumb = (id: string) => `/media/${id}/thumb.jpg`
           return (
             <li class="feat-row enter">
               <a class="feat-media" href={`/systems/${s.id}/`} tabindex="-1" aria-hidden="true">
-                <img src={featuredThumb(s.id)} alt="" width="480" height="300" loading="eager" decoding="async" />
+                <img src={featuredThumb(s.id)} alt="" width="480" height="300" loading="lazy" decoding="async" />
               </a>
               <div class="feat-body">
                 <p class="mono feat-meta">
@@ -283,6 +341,31 @@ const featuredThumb = (id: string) => `/media/${id}/thumb.jpg`
 </Base>
 
 <script>
+  // The Trace — reveal-on-scroll via IntersectionObserver (same mechanism as
+  // Base's entrance transitions). NOT scroll-scrub/pinned, no library, no
+  // hover/click/drag driving it — so it is NOT a new §6 interaction. Each
+  // node's spine segment, dot, and card reveal once as the node enters view.
+  {
+    const nodes = Array.from(document.querySelectorAll<HTMLElement>(".trace-node"))
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches
+    if (nodes.length && !reduced) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) {
+              e.target.classList.add("trace-in")
+              io.unobserve(e.target)
+            }
+          }
+        },
+        { threshold: 0.25, rootMargin: "0px 0px -10% 0px" }
+      )
+      nodes.forEach((n) => io.observe(n))
+    } else {
+      nodes.forEach((n) => n.classList.add("trace-in"))
+    }
+  }
+
   // Hero cycling showcase — time-driven only (no user input; not a §6
   // interaction). Crossfades three systems every 6s and swaps the caption +
   // spec in sync. Under reduced motion it never runs: slot 0 stays active
@@ -399,8 +482,12 @@ const featuredThumb = (id: string) => `/media/${id}/thumb.jpg`
     object-fit: cover;
     display: block;
   }
+  /* slot 0: eager poster behind, video plays on top when started */
+  .show-poster { position: absolute; inset: 0; z-index: 0; }
+  .show-layer[data-i="0"] video { position: absolute; inset: 0; z-index: 1; }
   /* PAAMB gait: keep the robot (left) in frame, crop the bystander edge */
-  .show-layer[data-i="0"] video { object-position: left center; }
+  .show-layer[data-i="0"] video,
+  .show-layer[data-i="0"] .show-poster { object-position: left center; }
   /* per-slot caption + spec swap in sync with the media */
   .show-meta { display: none; }
   .show-meta.active { display: block; }
@@ -456,6 +543,117 @@ const featuredThumb = (id: string) => `/media/${id}/thumb.jpg`
     to   { opacity: 1; transform: none; }
   }
 
+  /* ── Hero supporting lines ── */
+  .hero-intro { margin-top: 1rem; max-width: 52ch; color: var(--ink); }
+
+  /* ── THE TRACE — scroll timeline ──────────────────────────────────── */
+  .trace {
+    padding-block: clamp(44px, 5vw, 68px) clamp(52px, 6vw, 80px);
+    border-top: var(--hairline);
+  }
+  .trace-eyebrow { margin-bottom: 2.5rem; }
+  .trace-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: relative;
+    --spine: 14px; /* mobile: left rail */
+  }
+  .trace-node {
+    position: relative;
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    align-items: center;
+    min-height: 108px;
+  }
+  /* spine segment: full node height at the spine x, draws top→bottom */
+  .trace-seg {
+    position: absolute;
+    left: var(--spine);
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--rule);
+    transform: translateX(-0.5px);
+    transform-origin: top center;
+  }
+  .trace-dot {
+    position: absolute;
+    left: var(--spine);
+    top: 50%;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 2px solid var(--signal);
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 4px var(--paper);
+    z-index: 1;
+  }
+  .node-terminal .trace-dot { background: var(--signal); }
+  .trace-card {
+    grid-column: 2;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 1rem;
+    margin-left: 0.5rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: color-mix(in oklab, var(--paper-raised) 70%, transparent);
+    transition: border-color 0.25s ease, transform 0.25s ease;
+  }
+  .trace-card:hover {
+    border-color: color-mix(in oklab, var(--signal) 45%, var(--rule));
+    transform: translateY(-2px);
+    color: inherit;
+  }
+  .trace-thumb {
+    flex-shrink: 0;
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    filter: saturate(0.9);
+  }
+  .trace-year { display: block; color: var(--signal-text); }
+  .trace-title { display: block; margin-top: 0.15rem; font-weight: 500; letter-spacing: -0.01em; }
+  .trace-line { display: block; margin-top: 0.15rem; font-size: 0.9rem; color: var(--ink-soft); }
+
+  @media (min-width: 820px) {
+    .trace-list { --spine: 50%; }
+    .trace-node { grid-template-columns: 1fr 56px 1fr; }
+    .node-left .trace-card { grid-column: 1; margin-left: 0; margin-right: 0.5rem; flex-direction: row-reverse; text-align: right; }
+    .node-right .trace-card { grid-column: 3; margin-left: 0.5rem; }
+    .trace-card { max-width: 420px; }
+    .node-right .trace-card { justify-self: start; }
+    .node-left .trace-card { justify-self: end; }
+  }
+
+  /* reveal-on-scroll (observer-toggled .trace-in); off with no JS / reduced */
+  .js .trace-seg { transform: translateX(-0.5px) scaleY(0); }
+  .js .trace-dot { transform: translate(-50%, -50%) scale(0); }
+  .js .trace-card { opacity: 0; transform: translateY(16px); }
+  .js .trace-node.trace-in .trace-seg {
+    transform: translateX(-0.5px) scaleY(1);
+    transition: transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .js .trace-node.trace-in .trace-dot {
+    transform: translate(-50%, -50%) scale(1);
+    transition: transform 300ms ease 220ms;
+  }
+  .js .trace-node.trace-in .trace-card {
+    opacity: 1;
+    transform: none;
+    transition: opacity 500ms ease 160ms, transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1) 160ms;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js .trace-seg { transform: translateX(-0.5px) scaleY(1); }
+    .js .trace-dot { transform: translate(-50%, -50%) scale(1); }
+    .js .trace-card { opacity: 1; transform: none; }
+  }
+
   .section-lede { color: var(--ink-soft); margin-bottom: 1.25rem; }
 
   /* ── Featured systems: editorial rows ── */
@@ -482,8 +680,13 @@ const featuredThumb = (id: string) => `/media/${id}/thumb.jpg`
   .feat-body h3 { margin-top: 0.4rem; }
   .feat-subtitle { color: var(--ink-soft); margin-top: 0.35rem; }
   .feat-scope { margin-top: 0.6rem; color: var(--ink-soft); max-width: 60ch; }
-  .feat-open { margin-top: 0.6rem; }
-  .feat-all { margin-top: 1.25rem; }
+  .feat-open { margin-top: 0.4rem; }
+  /* ≥24px tap targets for the small mono action links (a11y target-size) */
+  .feat-open a, .feat-all a, .ttdw-link a {
+    display: inline-block;
+    padding-block: 0.35rem;
+  }
+  .feat-all { margin-top: 1rem; }
 
   /* ── Experience strip ── */
   .exp-strip { list-style: none; margin: 0; padding: 0; border-top: var(--hairline); }

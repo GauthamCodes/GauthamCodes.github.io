@@ -38,37 +38,36 @@ const progression = [
       <div class="ed-marks" aria-hidden="true">
         <img class="ed-logo" src="/media/logos/amrita.png" alt="" loading="lazy" decoding="async" />
       </div>
-      <div class="ed-main">
-        <h2 id="amrita-heading" class="t-title">Amrita Vishwa Vidyapeetham</h2>
-        <p class="ed-degree">B.Tech, Automation &amp; Robotics Engineering — 2022–2026</p>
-        <p class="mono ed-meta">
-          AMRITAPURI CAMPUS · KERALA, INDIA ·
-          <a href="https://www.google.com/maps/search/?api=1&query=Amrita+Vishwa+Vidyapeetham+Amritapuri" target="_blank" rel="noopener">OPEN IN MAPS ↗</a>
-        </p>
-        {/* Institutional context — 2 lines, primary sources only.
-            NAAC A++: https://www.amrita.edu/rankings/ (accredited A++ by NAAC)
-            NIRF 2024 #7 university: https://www.amrita.edu/nirf/ +
-            https://indiaeducationdiary.in/amrita-vishwa-vidyapeetham-achieves-7th-position-among-indias-top-universities-nirf-2024-rankings/ */}
-        <p class="ed-context">
-          A deemed-to-be university accredited <span class="mono-500">NAAC A++</span>, and ranked
-          <span class="mono-500"> 7th among Indian universities</span> in the NIRF 2024 rankings.
-        </p>
+      <div class="ed-main ed-main--split">
+        <div class="ed-text">
+          <h2 id="amrita-heading" class="t-title">Amrita Vishwa Vidyapeetham</h2>
+          <p class="ed-degree">B.Tech, Automation &amp; Robotics Engineering — 2022–2026</p>
+          <p class="mono ed-meta">
+            AMRITAPURI CAMPUS · KERALA, INDIA ·
+            <a href="https://www.google.com/maps/search/?api=1&query=Amrita+Vishwa+Vidyapeetham+Amritapuri" target="_blank" rel="noopener">OPEN IN MAPS ↗</a>
+          </p>
+          {/* Institutional context — 2 lines, primary sources only.
+              NAAC A++: https://www.amrita.edu/rankings/ (accredited A++ by NAAC)
+              NIRF 2024 #7 university: https://www.amrita.edu/nirf/ +
+              https://indiaeducationdiary.in/amrita-vishwa-vidyapeetham-achieves-7th-position-among-indias-top-universities-nirf-2024-rankings/ */}
+          <p class="ed-context">
+            A deemed-to-be university accredited <span class="mono-500">NAAC A++</span>, and ranked
+            <span class="mono-500"> 7th among Indian universities</span> in the NIRF 2024 rankings.
+          </p>
 
-        <div class="ed-grid">
-          <div>
-            <h3 class="mono mono-500 ed-label">CORE STUDY AREAS</h3>
-            <ul class="ed-areas" role="list">
-              {amritaAreas.map((a) => <li>{a}</li>)}
-            </ul>
+          <h3 class="mono mono-500 ed-label">CORE STUDY AREAS</h3>
+          <ul class="ed-areas" role="list">
+            {amritaAreas.map((a) => <li>{a}</li>)}
+          </ul>
 
-            <h3 class="mono mono-500 ed-label">ENGINEERING DIRECTION</h3>
-            <p class="mono ed-progression">{progression.join(" → ")}</p>
-            <p class="ed-note">
-              The degree reads left to right: it started with physical robots and
-              control, and each year moved one layer up the stack — into ROS 2,
-              simulation, navigation, and finally multi-robot systems at ISRO.
-            </p>
-          </div>
+          <h3 class="mono mono-500 ed-label">ENGINEERING DIRECTION</h3>
+          <p class="mono ed-progression">{progression.join(" → ")}</p>
+          <p class="ed-note">
+            The degree reads left to right: it started with physical robots and
+            control, and each year moved one layer up the stack — into ROS 2,
+            simulation, navigation, and finally multi-robot systems at ISRO.
+          </p>
+        </div>
           <div class="ed-media">
             <figure class="ed-figure">
               <img
@@ -89,7 +88,6 @@ const progression = [
               </figcaption>
             </figure>
           </div>
-        </div>
       </div>
     </div>
   </section>
@@ -182,6 +180,13 @@ const progression = [
     .ed-grid { grid-template-columns: 1fr 380px; align-items: start; }
     .ed-grid--compact { grid-template-columns: 1fr 380px; }
   }
+  /* Split entry: text column + media column, media top-aligned with the
+     heading so logo + heading + campus photo + map compose near the top. */
+  .ed-main--split { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+  @media (min-width: 960px) {
+    .ed-main--split { grid-template-columns: 1fr 360px; gap: 0 3rem; align-items: start; }
+  }
+  .ed-main--split .ed-media { margin-top: 0.5rem; }
   .ed-media { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem; }
   .ed-figure { margin: 2rem 0 0; }
   .ed-media .ed-figure { margin: 0; }

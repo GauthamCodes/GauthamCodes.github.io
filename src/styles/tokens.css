@@ -192,6 +192,11 @@ p {
   color: var(--signal);
 }
 
+/* Faint inline mark (e.g. the `//` before section eyebrows) */
+.text-faint {
+  color: color-mix(in oklab, var(--ink-soft) 62%, var(--paper));
+}
+
 /* Section eyebrow: mono index + title, the field-log heading language. */
 .eyebrow {
   display: block;

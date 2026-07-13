@@ -75,65 +75,66 @@ const bodies = await Promise.all(entries.map((e) => render(e)))
           const Body = bodies[i].Content
           return (
             <li class="xp-entry enter" id={e.id}>
-              <div class="xp-head">
-                <div class="xp-marks" aria-hidden="true">
-                  {e.data.logo && <img class="xp-logo" src={e.data.logo} alt="" loading="lazy" decoding="async" />}
-                  {e.data.logo2 && <img class="xp-logo" src={e.data.logo2} alt="" loading="lazy" decoding="async" />}
+              <div class="xp-main">
+                <div class="xp-head">
+                  <div class="xp-marks" aria-hidden="true">
+                    {e.data.logo && <img class="xp-logo" src={e.data.logo} alt="" loading="lazy" decoding="async" />}
+                    {e.data.logo2 && <img class="xp-logo" src={e.data.logo2} alt="" loading="lazy" decoding="async" />}
+                  </div>
+                  <div>
+                    <h2 class="t-title">{e.data.org}</h2>
+                    <p class="xp-role">{e.data.role}</p>
+                    <p class="mono xp-meta">
+                      {e.data.dates} · {e.data.location}
+                      {e.data.mapsUrl && (
+                        <>
+                          {" "}· <a href={e.data.mapsUrl} target="_blank" rel="noopener">OPEN IN MAPS ↗</a>
+                        </>
+                      )}
+                    </p>
+                    {e.data.marker && <p class="gm-marker">{e.data.marker}</p>}
+                    <p class="mono xp-focus">{e.data.focus.join(" · ")}</p>
+                  </div>
                 </div>
-                <div>
-                  <h2 class="t-title">{e.data.org}</h2>
-                  <p class="xp-role">{e.data.role}</p>
-                  <p class="mono xp-meta">
-                    {e.data.dates} · {e.data.location}
-                    {e.data.mapsUrl && (
-                      <>
-                        {" "}· <a href={e.data.mapsUrl} target="_blank" rel="noopener">OPEN IN MAPS ↗</a>
-                      </>
-                    )}
-                  </p>
-                  {e.data.marker && <p class="gm-marker">{e.data.marker}</p>}
-                  <p class="mono xp-focus">{e.data.focus.join(" · ")}</p>
-                </div>
-              </div>
 
-              <div class="xp-grid">
                 <div class="xp-body"><Body /></div>
-                <div class="xp-media">
-                  {e.data.image && (
-                    <figure class="xp-figure">
-                      <img
-                        src={e.data.image.src}
-                        alt={e.data.image.alt}
-                        width={e.data.image.width}
-                        height={e.data.image.height}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      {e.data.image.caption && <figcaption class="mono mono-sm">{e.data.image.caption}</figcaption>}
-                    </figure>
+
+                <footer class="mono xp-links">
+                  {e.data.connected?.map((c) => <a href={c.href}>[ {c.label} → ]</a>)}
+                  {e.data.linkedinPost && (
+                    <a href={e.data.linkedinPost} target="_blank" rel="noopener">[ WRITE-UP ON LINKEDIN ↗ ]</a>
                   )}
-                  {e.data.map && (
-                    <figure class="xp-figure xp-map">
-                      <img src={e.data.map.src} alt={e.data.map.alt} width="800" height="500" loading="lazy" decoding="async" />
-                      <figcaption class="mono mono-sm">
-                        {e.data.map.place} · © OpenStreetMap contributors
-                        {e.data.mapsUrl && (
-                          <>
-                            {" "}· <a href={e.data.mapsUrl} target="_blank" rel="noopener">OPEN IN MAPS ↗</a>
-                          </>
-                        )}
-                      </figcaption>
-                    </figure>
-                  )}
-                </div>
+                </footer>
               </div>
 
-              <footer class="mono xp-links">
-                {e.data.connected?.map((c) => <a href={c.href}>[ {c.label} → ]</a>)}
-                {e.data.linkedinPost && (
-                  <a href={e.data.linkedinPost} target="_blank" rel="noopener">[ WRITE-UP ON LINKEDIN ↗ ]</a>
+              <div class="xp-media">
+                {e.data.image && (
+                  <figure class="xp-figure">
+                    <img
+                      src={e.data.image.src}
+                      alt={e.data.image.alt}
+                      width={e.data.image.width}
+                      height={e.data.image.height}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    {e.data.image.caption && <figcaption class="mono mono-sm">{e.data.image.caption}</figcaption>}
+                  </figure>
                 )}
-              </footer>
+                {e.data.map && (
+                  <figure class="xp-figure xp-map">
+                    <img src={e.data.map.src} alt={e.data.map.alt} width="800" height="500" loading="lazy" decoding="async" />
+                    <figcaption class="mono mono-sm">
+                      {e.data.map.place} · © OpenStreetMap contributors
+                      {e.data.mapsUrl && (
+                        <>
+                          {" "}· <a href={e.data.mapsUrl} target="_blank" rel="noopener">OPEN IN MAPS ↗</a>
+                        </>
+                      )}
+                    </figcaption>
+                  </figure>
+                )}
+              </div>
             </li>
           )
         })}
@@ -162,15 +163,23 @@ const bodies = await Promise.all(entries.map((e) => render(e)))
   .panel-section a:hover { color: var(--panel-ink); box-shadow: inset 0 -2px 0 var(--signal); }
 
   .xp-list { list-style: none; margin: 2rem 0 0; padding: 0; }
+  /* Entry = text column + media column, both top-aligned so logo + heading +
+     primary image + map compose near the top of the block (Phase 5.7). */
   .xp-entry {
-    padding-block: 3rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding-block: 2.5rem;
     border-top: var(--hairline);
     scroll-margin-top: calc(var(--nav-height) + 1rem);
+  }
+  @media (min-width: 960px) {
+    .xp-entry { grid-template-columns: 1fr 400px; gap: 0 3rem; align-items: start; }
   }
   .xp-head {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 1.25rem 2.5rem;
+    gap: 1rem 2.5rem;
   }
   @media (min-width: 720px) {
     .xp-head { grid-template-columns: 120px 1fr; align-items: start; }
@@ -191,22 +200,14 @@ const bodies = await Promise.all(entries.map((e) => render(e)))
   }
   .xp-entry:hover .xp-logo { filter: none; opacity: 1; }
   .xp-role { color: var(--ink-soft); margin-top: 0.4rem; }
-  .xp-meta { margin-top: 0.6rem; color: var(--ink-soft); }
-  .xp-focus { margin-top: 0.6rem; color: var(--ink-soft); }
+  .xp-meta { margin-top: 0.5rem; color: var(--ink-soft); }
+  .xp-focus { margin-top: 0.5rem; color: var(--ink-soft); }
   .xp-entry .gm-marker { margin-top: 0.75rem; }
 
-  .xp-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 2rem 3rem;
-    margin-top: 1.75rem;
-  }
-  @media (min-width: 900px) {
-    .xp-grid { grid-template-columns: 1fr 400px; align-items: start; }
-  }
+  .xp-body { margin-top: 1.5rem; }
   .xp-body :global(p) { max-width: 62ch; }
-  .xp-body :global(p + p) { margin-top: 1.1rem; }
-  .xp-media { display: flex; flex-direction: column; gap: 1.5rem; }
+  .xp-body :global(p + p) { margin-top: 1rem; }
+  .xp-media { display: flex; flex-direction: column; gap: 1.25rem; }
   .xp-figure { margin: 0; }
   .xp-figure img {
     display: block;
