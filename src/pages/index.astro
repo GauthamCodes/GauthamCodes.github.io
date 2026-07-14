@@ -511,7 +511,9 @@ const trace = [
     .hero-hairline { animation: cho-line 250ms ease-out backwards; }
     .cho { animation: cho-in 460ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
     .cho-eyebrow  { animation-delay: 190ms; }
-    .cho-headline { animation-delay: 300ms; }
+    /* LCP headline: rise WITHOUT fading (stays opacity 1) so it paints
+       immediately — an opacity animation would gate its LCP behind the frame. */
+    .cho-headline { animation-name: cho-rise-solid; animation-delay: 120ms; }
     .cho-subline  { animation-delay: 420ms; }
     .cho-traj     { animation-delay: 500ms; }
     .cho-loc      { animation-delay: 540ms; }
@@ -533,6 +535,10 @@ const trace = [
   @keyframes cho-in {
     from { opacity: 0; transform: translateY(16px); }
     to   { opacity: 1; transform: none; }
+  }
+  @keyframes cho-rise-solid {
+    from { transform: translateY(14px); }
+    to   { transform: none; }
   }
   @keyframes cho-line {
     from { transform: scaleX(0); }

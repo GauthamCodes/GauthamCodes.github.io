@@ -28,13 +28,15 @@ connected:
 ---
 
 At Mission Planning & Operations, under Mr. M. Srikanth, I built a Python/Pygame
-simulator for comparing path planners under multi-agent constraints: a 30×30
-grid, three robots, static and moving obstacles.
+simulator comparing path planners for factory-floor navigation — the report's
+target was Industry 4.0 "dark factory" logistics. A 30×30 grid, three robots,
+static and moving obstacles.
 
-The planner suite ran A*, Dijkstra, and BFS over 8-directional movement with
-Euclidean/Octile heuristics and turn-penalty costs; coordination used
-space-time reservation tables. Every run logged to CSV — across those runs,
-A* came in ~5× faster than Dijkstra at ~4% longer paths.
+The planner suite ran A*, Dijkstra, and BFS over 8-directional movement with an
+octile heuristic and turn-penalty costs; coordination used space-time
+reservation tables. Across CSV-logged runs, A* reached goals ~5× faster than
+Dijkstra (1.2 ms vs 6.0 ms) by exploring far fewer nodes — all three found
+near-identical short paths, so the win was search efficiency, not path length.
 
 Everything shown from this internship is the simulator I wrote. No proprietary
 systems or data appear anywhere on this site.

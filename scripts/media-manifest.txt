@@ -54,6 +54,9 @@ poster|public/media/uav/dashboard-3d.png|public/media/uav/thumb.jpg|480
 # True heatmap-mode frame from the raw recording's ~40s region (BFS run,
 # path-frequency corridors). Retires the re-capture marker. Source untouched.
 frameposter|media/ISRO project/output vid.mp4|public/media/isro/heatmap-view.jpg|40
+# A* exploration overlay (t=28: HUD "Algorithm: A*", purple explored cells) —
+# accurate A* figure for the case study (Phase 5.8). Source untouched.
+frameposter|media/ISRO project/output vid.mp4|public/media/isro/astar-explore.jpg|28
 
 # ── Archive (§5.9, Phase 4) — 800w thumbs; featured bionic at 1600w ──────
 image|media/Sound-Sensing Line-Following Rover/3.jpeg|public/media/archive/line-rover.jpg|800|80
