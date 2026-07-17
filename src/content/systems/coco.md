@@ -7,11 +7,13 @@ hook: "Built on Humble and Gazebo Classic. Then Classic died, and the port becam
 subtitle: "ROS 2 differential-drive + manipulator simulation platform"
 status: "SIMULATED"
 myScope:
-  - "Complete URDF authored from CAD-derived meshes — not a downloaded model"
-  - "ros2_control integration end to end: diff drive + arm joint control"
-  - "Keyboard teleop for base and manipulator"
-  - "Gazebo test worlds for navigation validation"
-  - "The Humble/Classic → Jazzy/Harmonic port (adapted the ros_gz_bridge stack)"
+  - "The manipulator — 3-DOF arm and gripper, its URDF from CAD-derived meshes, and joint control"
+  - "ros2_control and keyboard teleop for the arm"
+  - "The Humble/Classic → Jazzy/Harmonic port after Gazebo Classic's EOL (adapted the ros_gz_bridge stack)"
+  - "The simulation work behind the IEEE ICRM 2025 paper"
+collab:
+  - "Grew out of a Hut Labs internship — a pick-and-place ramp robot built by seven interns across two teams. My part was the manipulator; teammates built the ramp and base and led the ROS 2 / Gazebo integration."
+  - "Mentor: Dr. Rajesh Kannan Megalingam."
 connected:
   - label: "HUT LABS INTERNSHIP — WHERE THIS BEGAN"
     href: "/experience/#hutlabs"
@@ -42,16 +44,13 @@ system:
   - "The robot is described in a URDF authored from CAD-derived meshes — not a downloaded model. ros2_control runs end to end: teleop publishes /cmd_vel, diff_drive_controller turns it into wheel velocities, Gazebo integrates the physics; the arm chain branches off through its own controller. The graph below is the actual message path."
   - "Origin stack: ROS 2 Humble + Gazebo Classic — the version the IEEE paper validated. After Classic's EOL (January 2025), the whole platform was ported to ROS 2 Jazzy + Gazebo Harmonic on the ros_gz_bridge / ros_gz_sim integration pattern. The port is a feature, not a footnote: same robot, new middleware contract."
 built:
-  - "Complete URDF from CAD-derived meshes: 4WD base, 3-DOF arm, gripper"
-  - "ros2_control integration: diff_drive_controller + arm joint control, end to end"
-  - "Keyboard teleop for base and manipulator"
-  - "Gazebo test worlds (ramp, walled arena) for navigation validation"
-  - "The Humble/Classic → Jazzy/Harmonic port on ros_gz_bridge"
-  - "The platform the IEEE ICRM 2025 paper is built on"
+  - "The 3-DOF arm and gripper: URDF from CAD-derived meshes + joint control"
+  - "ros2_control and keyboard teleop for the manipulator"
+  - "The Humble/Classic → Jazzy/Harmonic port on ros_gz_bridge, after Gazebo Classic's EOL"
+  - "The simulation platform the IEEE ICRM 2025 paper is built on"
 broke:
   - text: "After the OS and ROS upgrade, DDS discovery went quiet — `ros2 topic list` returned nothing at all. The robot was fine; my mental model of the sim–ROS bridge wasn't. The fix was structural, not a flag: adopting the ros_gz_bridge / ros2 launch ros_gz_sim integration pattern that Harmonic actually expects."
-  - text: "Three smaller faults surfaced on the way: passive rear wheels behaving badly, the arm oscillating at spawn, and mixed wheel joint axes from the CAD import."
-    marker: "[GAUTHAM: confirm current fix status of each before publishing]"
+  - text: "Three smaller faults surfaced on the way: passive rear wheels behaving badly, the arm oscillating at spawn, and mixed wheel joint axes from the CAD import. All three were tracked down and fixed — the platform runs clean in simulation."
 result:
   - "Peer-reviewed: the platform is the subject of an IEEE ICRM 2025 paper (Xplore & Scopus)"
   - "Differential-drive navigation and 2-link manipulation validated fully in simulation"
@@ -60,4 +59,7 @@ result:
 
 <!-- R2 enforced: built on Humble + Classic, ported to Jazzy + Harmonic after
      Classic EOL (Jan 2025). Never retroactively rename the original stack.
-     Interaction B (the animated node graph) renders on this page only. -->
+     R3b: Coco descends from a Hut Labs team project (7 interns / 2 teams, mentor
+     Dr. Rajesh Kannan Megalingam) — Gautham's part was the manipulator; the base
+     and ROS 2/Gazebo integration were teammates'. Faults are fixed (marker
+     retired). Interaction B (the animated node graph) renders on this page only. -->

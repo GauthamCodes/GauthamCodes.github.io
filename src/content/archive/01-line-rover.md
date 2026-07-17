@@ -1,6 +1,6 @@
 ---
 order: 1
-eyebrow: "SEM 3 · 2023"
+eyebrow: "SEM 3 · 2024"
 title: "Sound-Sensing Line-Following Rover"
 tech: "ARDUINO · ULTRASONIC · PIR · SOUND"
 status: "PHYSICAL"

@@ -26,16 +26,22 @@ const ttdw = [
 const featuredThumb = (id: string) => `/media/${id}/thumb.jpg`
 
 // The Trace — vertical engineering timeline, true chronological order.
-// Thumbnails reuse existing compressed media (no new assets). Years follow
-// the site's own verified dates (Evolve = Jan 2025, not 2024).
+// Thumbnails reuse existing compressed media (no new assets). Dates follow
+// Gautham's own primary-source account (his LinkedIn posts) — SEM 3 line
+// follower = Apr 2024, Evolve = Jan–Feb 2025, Hut Labs = Mar–Apr 2025.
 const trace = [
-  { year: "2023", title: "Sound-Sensing Line-Follower", line: "My first robot that reacted to more than a line.", thumb: "/media/archive/line-rover.jpg", href: "/systems/#01-line-rover" },
-  { year: "2024", title: "Gesture-Controlled Bionic Hand", line: "A 3D-printed hand that followed a flex-sensor glove.", thumb: "/media/archive/bionic-hand.jpg", href: "/systems/#05-bionic-hand" },
-  { year: "2025", title: "Evolve Robotics — Embedded Internship", line: "First firmware internship: Arduino, PIC, sensors, Proteus.", thumb: "/media/experience/evolve-bench.jpg", href: "/experience/#evolve" },
-  { year: "2025", title: "Hut Labs → Coco Robot", line: "A ROS 2 + Gazebo platform that became my IEEE paper.", thumb: "/media/coco/thumb.jpg", href: "/experience/#hutlabs" },
-  { year: "2025", title: "IEEE ICRM 2025 — Published", line: "A reproducible differential-drive test platform, peer-reviewed.", thumb: null, href: site.ieee, external: true },
-  { year: "2025", title: "ISRO · URSC — Multi-Robot Planning", line: "Comparing path planners for factory navigation at a satellite centre.", thumb: "/media/isro/thumb.jpg", href: "/systems/isro/" },
-  { year: "2025–26", title: "PAAMB — Bioinspired Snake Robot", line: "Seven joints, three gaits, a pipeline to inspect from the inside.", thumb: "/media/paamb/thumb.jpg", href: "/systems/paamb/" },
+  { year: "2010–2022", title: "Loyola School, Thiruvananthapuram", line: "Where the schooling — and the tinkering — started.", thumb: "/media/logos/loyola.jpg", href: "/education/#loyola-heading" },
+  { year: "2022–2026", title: "Amrita — B.Tech Automation & Robotics", line: "Four years of building robots toward a degree.", thumb: "/media/logos/amrita.png", href: "/education/#amrita-heading" },
+  { year: "APR 2024", title: "Sound-Sensing Line-Follower", line: "SEM 3 — my first robot that reacted to more than a line.", thumb: "/media/archive/line-rover.jpg", href: "/systems/#01-line-rover" },
+  { year: "OCT 2024", title: "Raspberry Pi Four-Wheel Rover", line: "SEM 4 — moving off the microcontroller and onto Linux.", thumb: "/media/archive/rpi-rover.jpg", href: "/systems/#03-rpi-rover" },
+  { year: "JAN 2025", title: "Solar Panel Cleaning Robot", line: "A design-thinking build for a real maintenance problem.", thumb: "/media/archive/solar-robot.jpg", href: "/systems/#04-solar-robot" },
+  { year: "JAN–FEB 2025", title: "Evolve Robotics — Embedded Internship", line: "First firmware internship: Arduino UNO, PIC, Embedded C in MPLAB.", thumb: "/media/experience/evolve-bench.jpg", href: "/experience/#evolve" },
+  { year: "MAR–APR 2025", title: "Hut Labs → Coco Robot", line: "A team ROS 2 + Gazebo build that grew into my IEEE paper.", thumb: "/media/coco/thumb.jpg", href: "/experience/#hutlabs" },
+  { year: "JUN 2025", title: "Gesture-Controlled Bionic Hand", line: "A 3D-printed hand that followed a flex-sensor glove.", thumb: "/media/archive/bionic-hand.jpg", href: "/systems/#05-bionic-hand" },
+  { year: "JUL–AUG 2025", title: "ISRO · URSC — Multi-Robot Planning", line: "Comparing path planners for dark-factory navigation at a satellite centre.", thumb: "/media/isro/thumb.jpg", href: "/systems/isro/" },
+  { year: "SEP 2025 – MAR 2026", title: "PAAMB — Bioinspired Snake Robot", line: "Seven joints, three gaits, a pipeline to inspect from the inside.", thumb: "/media/paamb/thumb.jpg", href: "/systems/paamb/" },
+  { year: "JAN 2026", title: "IEEE ICRM 2025 — Published", line: "A reproducible differential-drive test platform, peer-reviewed.", thumb: null, href: site.ieee, external: true },
+  { year: "FEB 2026", title: "LeRobot 6-DOF Arm — Teach & Replay", line: "Six serial-bus servos, no microcontroller, kinesthetic teach-and-replay.", thumb: "/media/lerobot/thumb.jpg", href: "/systems/lerobot/" },
   { year: "2026", title: "You are here — robotics software", line: "Open to work, and to the next system that doesn't behave as expected.", thumb: null, href: "#contact", terminal: true },
 ]
 ---
@@ -78,7 +84,7 @@ const trace = [
 
         <p class="hero-location cho cho-loc">Kerala, India — open to relocation, including internationally.</p>
 
-        <p class="mono cho cho-cta"><a class="hero-cta" href="#trace">[ THE TRACE, 2023 → 2026 ↓ ]</a></p>
+        <p class="mono cho cho-cta"><a class="hero-cta" href="#trace">[ THE TRACE, 2010 → 2026 ↓ ]</a></p>
       </div>
 
       <div class="hero-right cho cho-media">
@@ -156,10 +162,10 @@ const trace = [
        animation, and NOT a new §6 interaction: nothing hovers, clicks, or
        drags to drive it. The page scrolls normally; segments/dots/cards
        reveal as they enter view. Fully drawn + visible under reduced motion. -->
-  <section id="trace" class="trace" aria-label="Engineering timeline, 2023 to 2026">
+  <section id="trace" class="trace" aria-label="Engineering timeline, 2010 to 2026">
     <div class="container">
       <p class="mono eyebrow trace-eyebrow">
-        <span class="text-faint">{"//"}</span> THE TRACE&ensp;·&ensp;2023 → 2026
+        <span class="text-faint">{"//"}</span> THE TRACE&ensp;·&ensp;2010 → 2026
       </p>
       <ol class="trace-list" role="list">
         {trace.map((t, i) => (

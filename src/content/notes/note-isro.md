@@ -9,7 +9,7 @@ image:
   width: 880
   height: 960
   alt: "The ISRO simulator's A-star exploration overlay — purple explored cells, three robots negotiating a grid"
-marker: "[GAUTHAM: paste the post's real opening 1–2 lines]"
+marker: "[GAUTHAM: full text on LinkedIn]"
 connected:
   - label: "CASE STUDY — MULTI-ROBOT SIMULATOR"
     href: "/systems/isro/"
@@ -17,6 +17,6 @@ connected:
     href: "/experience/#isro"
 ---
 
-On the summer at U R Rao Satellite Centre: joining Mission Planning &
-Operations and building a multi-robot planner for factory-floor navigation —
-comparing A*, Dijkstra, and BFS on a 30×30 grid.
+Completed my URSC/ISRO internship: "Autonomous Navigation of Robots in Dark
+Factories using A*" — a Python/Pygame simulator comparing A*, BFS and Dijkstra
+with dynamic obstacles and multi-robot navigation.

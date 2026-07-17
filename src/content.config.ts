@@ -30,6 +30,7 @@ const systems = defineCollection({
     year: z.string(), // e.g. "2025–26"
     hook: z.string(), // one-line hook (§5.2) — preview panel + case-study opener
     myScope: z.array(z.string()).optional(), // personally-built nouns; adapted/integrated framing
+    collab: z.array(z.string()).optional(), // R3b — team attribution lines
     connected: connected.optional(),
     treatment: z.enum(["full", "compact"]), // §5.3: top 3 full, rest compact
     repo: z.string().url().optional(), // ISRO sim has none (R4)

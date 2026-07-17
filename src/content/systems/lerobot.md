@@ -2,7 +2,7 @@
 index: "04"
 title: "LeRobot 6-DOF Arm — Teach & Replay"
 metaLine: "Hardware / Serial bus / Python"
-year: "2025"
+year: "2026"
 hook: "No microcontroller. Six servos on one serial bus, and a bus that sometimes lied."
 subtitle: "6-DOF teach-and-replay arm on serial-bus servos"
 status: "PHYSICAL"
@@ -12,8 +12,6 @@ myScope:
   - "Kinesthetic teach-and-replay recorder"
   - "Protocol-level debugging of intermittent bus faults"
 connected:
-  - label: "NOTE — TEACH & REPLAY ON LINKEDIN"
-    href: "/notes/#note-lerobot"
   - label: "REPOSITORY, EXPLAINED"
     href: "/code/#lerobot-st3215-controller"
 treatment: "compact"

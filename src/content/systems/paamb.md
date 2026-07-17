@@ -7,11 +7,16 @@ hook: "Seven joints. Three gaits. A pipeline it has to inspect from the inside."
 subtitle: "Bioinspired pipeline-inspection snake robot"
 status: "PHYSICAL"
 myScope:
-  - "Joint mechanism designed in Fusion 360, FEA-validated, 3D-printed"
-  - "ESP32 + PCA9685 gait firmware — three serpenoid gaits, written from scratch"
-  - "Sensor-node firmware: MQ135 + BMP280 telemetry on a second ESP32"
-  - "Flask control dashboard: MJPEG stream, ML overlay, gait + e-stop controls"
-  - "FOMO / MobileNetV2 TFLite defect model deployed on-device (YOLOv8 evaluated)"
+  - "Mechanical design of the 7-joint serpenoid mechanism"
+  - "Electronics — the two-ESP32 architecture + PCA9685 servo driver"
+  - "Gait firmware — three serpenoid gaits (lateral undulation, sidewinding, concertina), written from scratch"
+  - "Sensor system — MQ135 gas + BMP280 telemetry on a second ESP32"
+  - "FEA structural validation — re-run until every component cleared FoS > 2.6 in ABS"
+collab:
+  - "Three-person team. My scope: mechanical design, electronics, firmware, sensor system, and FEA validation."
+  - "Akshay Rajagopalan Nambiar — motor assembly, CoppeliaSim, physical build."
+  - "Gopikrishna K P — Fusion 360 modelling, ML / FOMO, simulation."
+  - "Guide: Arjun R Nair."
 connected:
   - label: "NOTE — PAAMB BUILD STORY ON LINKEDIN"
     href: "/notes/#note-paamb"
@@ -44,7 +49,7 @@ media:
     width: 1600
     height: 702
     alt: "Fusion 360 static stress study of a snake joint bracket with the safety-factor scale visible"
-    caption: "FUSION 360 STATIC STRESS — MIN FoS 4.061"
+    caption: "STATIC-STRESS FEA — RE-RUN WITH HONEST BOUNDARY CONDITIONS UNTIL EVERY COMPONENT CLEARED FoS > 2.6 (ABS)"
   - type: "video"
     src: "/media/paamb/gait-demo.webm"
     poster: "/media/paamb/gait-demo-poster.jpg"
@@ -61,30 +66,32 @@ media:
     caption: "RECTILINEAR GAIT — PRESS PLAY"
 problem:
   - "Pipelines get inspected from the inside, where people and wheeled rigs don't fit well. A snake robot's cross-section is its entire footprint — if seven joints can be made to move like one body, hold a camera steady, and carry its own sensing."
-  - "The question this project had to answer: can one student build cover the whole loop — mechanism, firmware, gaits, telemetry, video, and on-device defect detection — and have it work outside a simulator?"
+  - "The question this project had to answer: could a three-person team build the whole loop — mechanism, firmware, gaits, telemetry, video, and on-device defect detection — and have it work outside a simulator?"
 system:
-  - "Seven 3D-printed joint modules designed in Fusion 360 and validated with static-stress FEA before printing. An ESP32 drives seven MG996R servos through a PCA9685; the gait engine plays serpenoid curves — lateral undulation, sidewinding, and concertina — as phase-shifted joint angles."
+  - "Seven 3D-printed joint modules, modelled in Fusion 360 and validated with static-stress FEA before printing. An ESP32 drives seven MG996R servos through a PCA9685; the gait engine plays serpenoid curves — lateral undulation, sidewinding, and concertina — as phase-shifted joint angles."
   - "A second ESP32 carries the sensing: MQ135 gas readings and BMP280 pressure/temperature streamed as telemetry. An ESP32-CAM at the head streams MJPEG to a Flask dashboard, which overlays live defect inference and exposes gait and e-stop controls."
 built:
-  - "Joint mechanism in Fusion 360 — printed, assembled, FEA-checked (min FoS 4.06)"
+  - "Mechanical design of the 7-joint mechanism — validated with static-stress FEA (every component cleared FoS > 2.6 in ABS)"
   - "ESP32 + PCA9685 firmware: serpenoid gait engine with three switchable gaits"
   - "Sensor node: second ESP32 with MQ135 + BMP280 telemetry"
   - "ESP32-CAM MJPEG video pipeline"
   - "Flask control dashboard: live stream, ML overlay, telemetry, gait + e-stop controls"
-  - "On-device defect inference: FOMO / MobileNetV2 TFLite, grayscale 96×96 INT8"
+  - "Wired the team's FOMO / TFLite defect model into the dashboard — matched its grayscale 96×96 INT8 input contract"
 broke:
-  - text: "The model ran. It detected nothing. The dashboard's TFLite inference was silently wrong until I matched the model's real input contract — grayscale, [1,96,96,1], INT8, softmax head. No error, no crash; just confident silence until the tensor shape and quantization matched what the model was actually trained on."
-    marker: "[GAUTHAM: expand — what finally exposed the contract mismatch, and how long did it cost?]"
+  - text: "Early in CoppeliaSim the robot did exactly one thing: it rolled onto its side and stopped. Seven iterations chased it. The fix was less control, not more — instead of forcing every joint to stay upright, we corrected orientation only at the root link and let the rest of the body follow the serpenoid curve. Once the head stayed the right way up, the tail sorted itself out."
+  - text: "The model ran. It detected nothing. The dashboard's TFLite inference was silently wrong until the model's real input contract was matched — grayscale, [1,96,96,1], INT8, softmax head. No error, no crash; just confident silence until the tensor shape and quantization matched what the model was actually trained on."
+  - text: "The first FEA was wrong and we knew it: wrong material assigned, force pointing the wrong way. Rather than trust a number that looked fine, the whole study was thrown out and re-run with honest boundary conditions — component by component — until every structural part cleared a factor of safety above 2.6 in ABS."
   - text: "A repo audit found WiFi credentials hardcoded in the firmware source. They moved to a gitignored secrets.h, and the lesson stuck: hardware projects leak secrets through convenience."
-  - marker: "[GAUTHAM: optional — add the servo calibration story]"
 result:
   - "Three working gaits, switchable live from the dashboard"
-  - "Structure validated before printing: minimum factor of safety 4.06 in static-stress FEA"
-  - "Evaluated YOLOv8 during development, but deployed a FOMO / MobileNetV2 TFLite model — grayscale 96×96 INT8 — for real-time defect inference on-device"
+  - "Structure validated before printing: every component cleared a factor of safety above 2.6 in static-stress FEA (ABS)"
+  - "Defect detection ran on-device in real time on a FOMO / MobileNetV2 TFLite model — grayscale 96×96 INT8; YOLOv8 was evaluated during development and dropped"
   - "End-to-end system: gait firmware, telemetry, live video, and detection running together off two ESP32s and a camera module"
 ---
 
-<!-- Full case study renders from frontmatter above. R1 enforced: FOMO is the
-     deployed model; YOLOv8 appears only in the evaluated-then-deployed
-     sentence (verbatim, approved). FoS figure is 4.06 (screenshot-verified);
-     2.66 is deleted everywhere. -->
+<!-- Full case study renders from frontmatter above. R3b: 3-person team —
+     Gautham owns mechanical design, electronics, firmware, sensor system, FEA
+     validation; Fusion 360 modelling (Gopikrishna) and ML/FOMO training (team)
+     are NOT claimed as his. R1: FOMO is the deployed model; YOLOv8 only
+     evaluated-then-dropped. FoS is worst-case > 2.6 in ABS (the old single-part
+     figure is removed). Roll story is CoppeliaSim, not Gazebo. -->

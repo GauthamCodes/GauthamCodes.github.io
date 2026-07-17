@@ -9,11 +9,12 @@ image:
   width: 565
   height: 800
   alt: "The Arduino hands-on workshop poster"
-marker: "[GAUTHAM: paste the post's real opening 1–2 lines]"
+marker: "[GAUTHAM: full text on LinkedIn]"
 connected:
   - label: "ARCHIVE — THE WORKSHOP ENTRY"
     href: "/systems/#archive"
 ---
 
-Leading a 6-person team through an Arduino hands-on workshop for ~50 school
-students at Sree Narayana Public School — planning, Tinkercad prep, live demos.
+Empowering Young Innovators: hands-on Arduino & Tinkercad workshop for Sree
+Narayana Public School — LED circuits, an ultrasonic radar, alarm systems,
+moisture sensors, and a robotic-car demo for 8th & 9th graders.

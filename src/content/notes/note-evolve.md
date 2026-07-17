@@ -9,11 +9,11 @@ image:
   width: 800
   height: 600
   alt: "A firmware exercise on the bench — Arduino board, breadboard, a lit LED"
-marker: "[GAUTHAM: paste the post's real opening 1–2 lines]"
+marker: "[GAUTHAM: full text on LinkedIn]"
 connected:
   - label: "EXPERIENCE — EVOLVE ROBOTICS"
     href: "/experience/#evolve"
 ---
 
-Posted during the Kozhikode internship: firmware for Arduino and PIC
-microcontrollers, sensor interfacing, and Proteus debugging.
+Two weeks at Evolve Robotics in Embedded C — Arduino UNO and the PIC16F877A,
+simulated and debugged in MPLAB before touching hardware.
