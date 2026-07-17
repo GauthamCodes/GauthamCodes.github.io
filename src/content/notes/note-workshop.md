@@ -9,7 +9,6 @@ image:
   width: 565
   height: 800
   alt: "The Arduino hands-on workshop poster"
-marker: "[GAUTHAM: full text on LinkedIn]"
 connected:
   - label: "ARCHIVE — THE WORKSHOP ENTRY"
     href: "/systems/#archive"

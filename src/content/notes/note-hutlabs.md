@@ -9,7 +9,6 @@ image:
   width: 1600
   height: 900
   alt: "The differential-drive robot with its manipulator arm in a walled Gazebo world with a ramp"
-marker: "[GAUTHAM: full text on LinkedIn]"
 connected:
   - label: "EXPERIENCE — HUT LABS"
     href: "/experience/#hutlabs"

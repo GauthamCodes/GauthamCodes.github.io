@@ -9,7 +9,6 @@ image:
   width: 800
   height: 600
   alt: "A firmware exercise on the bench — Arduino board, breadboard, a lit LED"
-marker: "[GAUTHAM: full text on LinkedIn]"
 connected:
   - label: "EXPERIENCE — EVOLVE ROBOTICS"
     href: "/experience/#evolve"

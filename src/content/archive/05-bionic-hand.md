@@ -1,6 +1,6 @@
 ---
 order: 5
-eyebrow: "SEM 5–6 · 2024–25"
+eyebrow: "SEM 6 · JUN 2025"
 title: "Gesture-Controlled Bionic Hand"
 tech: "ARDUINO ×2 · FLEX SENSORS · SERVOS · 3D PRINT (PLA)"
 status: "PHYSICAL PROTOTYPE"
@@ -17,7 +17,6 @@ image2:
   height: 795
   alt: "Fusion 360 model of the right-hand palm shell, mesh view, named Right_Hand v1"
   caption: "FUSION 360 — RIGHT_HAND V1"
-marker: "[GAUTHAM: confirm semester/year]"
 draft: false
 ---
 

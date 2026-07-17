@@ -9,7 +9,6 @@ image:
   width: 880
   height: 960
   alt: "The ISRO simulator's A-star exploration overlay — purple explored cells, three robots negotiating a grid"
-marker: "[GAUTHAM: full text on LinkedIn]"
 connected:
   - label: "CASE STUDY — MULTI-ROBOT SIMULATOR"
     href: "/systems/isro/"

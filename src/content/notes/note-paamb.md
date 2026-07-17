@@ -9,7 +9,6 @@ image:
   width: 1600
   height: 1200
   alt: "The assembled seven-joint PAAMB snake robot on a table"
-marker: "[GAUTHAM: full text on LinkedIn]"
 connected:
   - label: "CASE STUDY — PAAMB"
     href: "/systems/paamb/"

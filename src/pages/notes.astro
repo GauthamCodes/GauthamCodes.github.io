@@ -43,9 +43,8 @@ const bodies = await Promise.all(notes.map((n) => render(n)))
                   <a href={n.data.linkedinPost} target="_blank" rel="noopener">{n.data.title}</a>
                 </h2>
                 <div class="nt-opening"><Body /></div>
-                {n.data.marker && <p class="gm-marker">{n.data.marker}</p>}
+                <a class="mono nt-readmore" href={n.data.linkedinPost} target="_blank" rel="noopener">READ THE FULL POST ↗</a>
                 <footer class="mono nt-links">
-                  <a class="nt-original" href={n.data.linkedinPost} target="_blank" rel="noopener">VIEW ORIGINAL ON LINKEDIN ↗</a>
                   {n.data.connected?.map((c) => <a href={c.href}>[ {c.label} → ]</a>)}
                 </footer>
               </div>
@@ -116,7 +115,7 @@ const bodies = await Promise.all(notes.map((n) => render(n)))
   .nt-title { margin-top: 0.5rem; font-size: 1.3rem; max-width: 26ch; }
   .nt-opening { margin-top: 0.65rem; }
   .nt-opening :global(p) { color: var(--ink); font-size: 0.98rem; }
-  .nt-card .gm-marker { margin-top: 0.85rem; align-self: flex-start; }
+  .nt-readmore { margin-top: 0.85rem; align-self: flex-start; color: var(--signal-text); }
   .nt-links {
     margin-top: 1.1rem;
     padding-top: 1rem;
@@ -125,5 +124,4 @@ const bodies = await Promise.all(notes.map((n) => render(n)))
     flex-direction: column;
     gap: 0.55rem;
   }
-  .nt-original { color: var(--signal-text); }
 </style>
