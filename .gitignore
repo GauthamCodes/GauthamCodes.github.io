@@ -38,3 +38,8 @@ Thumbs.db
 
 # local claude settings
 .claude/
+
+# internal working docs — kept local, out of the public tree
+/PORTFOLIO_SPEC.md
+/DISCOVERY_REPORT.md
+/DISCOVERY_ADDENDUM.md

@@ -1,9 +1,9 @@
 {
   "name": "gauthamcodes.github.io",
   "type": "module",
-  "version": "2.0.0-phase0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Portfolio of Gautham Anil, robotics software engineer. Engineering-notebook redesign (PORTFOLIO_SPEC.md).",
+  "description": "Portfolio of Gautham Anil, robotics software engineer — Astro static site (engineering-notebook design), deployed to GitHub Pages.",
   "scripts": {
     "dev": "astro dev",
     "build": "node scripts/assert-media.mjs && astro build",

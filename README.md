@@ -1,48 +1,55 @@
 # Gautham Anil — Robotics Software Engineer · Portfolio
 
-A dark, technical single-page portfolio built with **React + Vite + Tailwind CSS v4**.
-Blueprint-grid backdrop, a terminal hero that types out a fake ROS 2 launch sequence,
-glowing project cards with real hardware photos and demo video, scroll-reveal motion,
-and a fully responsive layout — no heavy animation dependencies.
+Source for **[gauthamcodes.github.io](https://gauthamcodes.github.io)** — a static portfolio built
+as an engineer's field log: real robot systems, honest failures, defensible metrics. Mechanism →
+firmware → ROS 2 → perception.
 
-**Live sections:** Hero → About → Skills → Featured Projects → Experience → IEEE Publication → Contact
+Built with **[Astro](https://astro.build) 7** (static HTML output, near-zero JavaScript). Plain CSS
+with design tokens; self-hosted fonts; no UI framework. Every word of content ships in the built HTML
+(view-source friendly, good for SEO and link previews).
 
 ## Quick start
 
 ```bash
 npm install      # install dependencies
-npm run dev      # start the dev server → http://localhost:5173
+npm run dev      # dev server → http://localhost:4321
 npm run build    # production build → dist/
 npm run preview  # preview the production build locally
 ```
 
+`npm run build` runs `scripts/assert-media.mjs` first — a gate that fails the build if a referenced
+media file is missing or a video exceeds the size budget — then `astro build`.
+
 ## Editing content
 
-**Everything lives in one file:** [`src/data/content.js`](src/data/content.js) — profile,
-tagline, bio, skills, projects, timeline, publication, socials. The layout, animations,
-and styling update automatically.
+Content lives in **Astro content collections** under [`src/content/`](src/content/) — Markdown with
+typed frontmatter, validated by the schemas in [`src/content.config.ts`](src/content.config.ts). Copy
+never lives in components, so text can be edited without touching layout.
 
-- **Résumé button:** drop your PDF at `public/resume.pdf` — the buttons already point there.
-- **Project media:** images/video live in `public/media/<project>/`; each project's `media`
-  array in `content.js` controls the gallery tabs on its card.
-- **Recolor the site:** change `--color-accent` / `--accent` at the top of
-  [`src/index.css`](src/index.css) — the whole site (grid, glows, buttons) follows.
-- **Terminal boot lines:** edit the `bootSequence` array in `content.js`.
+| Collection | What it holds |
+|---|---|
+| `src/content/systems/` | Case studies — one `.md` per robot system (`full` or `compact` treatment) |
+| `src/content/experience/` | Internships (ISRO–URSC, Hut Labs, Evolve) |
+| `src/content/archive/` | Earlier builds, chronological |
+| `src/content/notes/` | Curated LinkedIn write-ups as editorial cards |
+| `src/content/code/` | Selected repositories, explained (real file trees) |
+| `src/content/log/` | Engineering-log entries (`draft: true` until published) |
+| `src/content/site.json` | Name, links (GitHub / LinkedIn / IEEE), email, résumé path, analytics |
 
-## Deploy to GitHub Pages (automatic)
+- **Résumé:** drop the PDF at [`public/resume.pdf`](public/resume.pdf) — links already point there.
+- **Media:** web-ready images/video live in `public/media/<project>/`. Raw originals are kept out of
+  the repo (gitignored) and compressed into `public/media/` via `scripts/compress-media.sh`.
+- **Theming:** design tokens (color, type, spacing) are CSS custom properties in
+  [`src/styles/tokens.css`](src/styles/tokens.css) — change them there and the whole site follows.
 
-`.github/workflows/deploy.yml` builds and publishes on every push to `main`.
+## Deploy
 
-1. Push this project to a GitHub repo's `main` branch.
-2. On GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. Site goes live at `https://<username>.github.io/<repo>/`.
-
-> `vite.config.js` uses `base: './'`, so the build works from a project page (`/Portfolio/`)
-> or a user page (`<username>.github.io`) with no config change.
+Pushing to `main` triggers [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which builds
+the site on Node 22 and publishes `dist/` to GitHub Pages (Settings → Pages → Source: **GitHub Actions**).
+`astro.config.mjs` sets `site: "https://gauthamcodes.github.io"` (a user page — no base path).
 
 ## Tech
 
-- React 18 + Vite 6
-- Tailwind CSS v4 (`@tailwindcss/vite`)
-- Zero animation libraries — motion is hand-rolled CSS + `IntersectionObserver`
-- Respects `prefers-reduced-motion`
+- Astro 7 · static output · `@astrojs/sitemap`
+- Plain CSS + design tokens · self-hosted fonts (`@fontsource`)
+- Motion is hand-rolled CSS + `IntersectionObserver`, and fully respects `prefers-reduced-motion`
