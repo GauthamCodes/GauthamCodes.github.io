@@ -58,12 +58,12 @@ function connectors(items: { d: number }[]) {
               <p class="cd-lang">{r.data.langLine}</p>
               <div class="cd-grid">
                 <div class="cd-body"><Body /></div>
-                <div class="cd-tree" role="img" aria-label={`Directory structure of ${r.data.repo}`}>
+                <div class="cd-tree">
                   <div class="cd-tree-bar mono" aria-hidden="true">
                     <span class="tdot"></span><span class="tdot"></span><span class="tdot"></span>
                     <span class="cd-tree-title">tree {r.data.repo.split("/")[1]}</span>
                   </div>
-                  <ul class="cd-tree-body mono" role="list">
+                  <ul class="cd-tree-body mono" role="list" aria-label={`File tree for ${r.data.repo}`}>
                     {r.data.tree.map((item, k) => (
                       <li class={`cd-row ${item.kind}${item.hl ? " hl" : ""}`}>
                         <span class="cd-conn" aria-hidden="true">{prefixes[k]}</span>

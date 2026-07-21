@@ -26,7 +26,7 @@ const ogDescription = d.hook.replace(/"/g, "'")
 const preload = hero?.type === "video" ? hero.poster : hero?.src
 ---
 
-<Base title={ogTitle} description={ogDescription} preloadImage={preload}>
+<Base title={ogTitle} description={ogDescription} ogImage={preload ?? "/og.png"} preloadImage={preload}>
   <article class="cs container">
     <!-- NN / SYSTEM header — the system's own counter (independent of the
          index-page section numbers) -->
@@ -203,7 +203,6 @@ const preload = hero?.type === "video" ? hero.poster : hero?.src
                 <rect x="220" y="94" width="110" height="32" rx="2" />
                 <rect x="220" y="126" width="110" height="32" rx="2" />
                 <rect x="220" y="170" width="110" height="32" rx="2" />
-                <rect x="220" y="196" width="110" height="0" rx="0" opacity="0" />
               </g>
               <g class="ap-label-g">
                 <text x="275" y="36" text-anchor="middle" class="ap-label">6 worker agents</text>
@@ -273,7 +272,7 @@ const preload = hero?.type === "video" ? hero.poster : hero?.src
       {d.repo && <a href={d.repo} target="_blank" rel="noopener">[ SOURCE ↗ ]</a>}
       {d.paper && <a href={d.paper} target="_blank" rel="noopener">[ PAPER ↗ ]</a>}
       {linkedinPost && <a href={linkedinPost} target="_blank" rel="noopener">[ WRITE-UP ON LINKEDIN ↗ ]</a>}
-      <a href="/#systems">[ ← ALL SYSTEMS ]</a>
+      <a href="/systems/">[ ← ALL SYSTEMS ]</a>
     </footer>
   </article>
 </Base>

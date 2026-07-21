@@ -15,7 +15,7 @@ const bodies = await Promise.all(entries.map((e) => render(e)))
   description="ISRO–URSC (mission planning & operations), Hut Labs (ROS 2 simulation, IEEE-published), Evolve Robotics (embedded firmware) — three internships across the robotics stack."
 >
   <!-- ═══ FIELD NOTE — ISRO (dark panel, moved here from the index) ════ -->
-  <section class="section panel-section fn" aria-labelledby="fieldnote-heading">
+  <section class="section panel-section fn" aria-label="Field note — ISRO multi-robot systems">
     <div class="container grid-12 fn-grid">
       <div class="fn-left">
         <p class="mono fn-eyebrow enter">
@@ -24,7 +24,7 @@ const bodies = await Promise.all(entries.map((e) => render(e)))
           MULTI-ROBOT SYSTEMS
         </p>
         <blockquote class="fn-quote enter">
-          <p id="fieldnote-heading" class="t-title">
+          <p class="t-title">
             "Planning movement for one robot is a navigation problem. Add more
             robots and every path becomes a constraint on every other."
           </p>
@@ -67,9 +67,10 @@ const bodies = await Promise.all(entries.map((e) => render(e)))
   </section>
 
   <!-- ═══ ENTRIES ══════════════════════════════════════════════════════ -->
-  <section class="section" aria-label="Experience entries">
+  <section class="section" aria-labelledby="exp-heading">
     <div class="container">
       <p class="mono eyebrow enter"><span class="index-num">01</span> — EXPERIENCE</p>
+      <h1 id="exp-heading" class="t-section xp-h1 enter">Three internships across the robotics stack</h1>
       <ol class="xp-list" role="list">
         {entries.map((e, i) => {
           const Body = bodies[i].Content
@@ -162,7 +163,8 @@ const bodies = await Promise.all(entries.map((e) => render(e)))
   .fn-caption { margin-top: 0.6rem; color: var(--panel-ink); opacity: 0.65; }
   .panel-section a:hover { color: var(--panel-ink); box-shadow: inset 0 -2px 0 var(--signal); }
 
-  .xp-list { list-style: none; margin: 2rem 0 0; padding: 0; }
+  .xp-h1 { margin: 0.75rem 0 0; max-width: 20ch; }
+  .xp-list { list-style: none; margin: 1.5rem 0 0; padding: 0; }
   /* Entry = text column + media column, both top-aligned so logo + heading +
      primary image + map compose near the top of the block (Phase 5.7). */
   .xp-entry {
