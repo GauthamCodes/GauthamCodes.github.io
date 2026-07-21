@@ -34,7 +34,7 @@ media:
     width: 848
     height: 478
     alt: "The seven-joint PAAMB snake robot performing its serpentine gait on the floor — real hardware, real time"
-    caption: "SERPENTINE GAIT — REAL HARDWARE, REAL TIME"
+    caption: "LATERAL UNDULATION (SERPENTINE) — REAL HARDWARE, REAL TIME"
   - src: "/media/paamb/final-assembly.jpeg"
     width: 1600
     height: 1200
@@ -63,9 +63,9 @@ media:
     width: 848
     height: 478
     alt: "The PAAMB snake robot moving in a straight line using its rectilinear gait"
-    caption: "RECTILINEAR GAIT — PRESS PLAY"
+    caption: "GAIT TEST — PRESS PLAY"
 problem:
-  - "Pipelines get inspected from the inside, where people and wheeled rigs don't fit well. A snake robot's cross-section is its entire footprint — if seven joints can be made to move like one body, hold a camera steady, and carry its own sensing."
+  - "Pipelines get inspected from the inside, where people and wheeled rigs don't fit well. A snake robot's cross-section is its entire footprint — if seven joints can be made to move like one body, hold a camera steady, and carry its own sensing, then a pipe no person can safely enter becomes inspectable from within."
   - "The question this project had to answer: could a three-person team build the whole loop — mechanism, firmware, gaits, telemetry, video, and on-device defect detection — and have it work outside a simulator?"
 system:
   - "Seven 3D-printed joint modules, modelled in Fusion 360 and validated with static-stress FEA before printing. An ESP32 drives seven MG996R servos through a PCA9685; the gait engine plays serpenoid curves — lateral undulation, sidewinding, and concertina — as phase-shifted joint angles."
@@ -94,4 +94,8 @@ result:
      validation; Fusion 360 modelling (Gopikrishna) and ML/FOMO training (team)
      are NOT claimed as his. R1: FOMO is the deployed model; YOLOv8 only
      evaluated-then-dropped. FoS is worst-case > 2.6 in ABS (the old single-part
-     figure is removed). Roll story is CoppeliaSim, not Gazebo. -->
+     figure is removed). Roll story is CoppeliaSim, not Gazebo.
+     Gait vocabulary: canonical trio = lateral undulation (serpentine),
+     sidewinding, concertina. gait-rectilinear.webm is captioned neutrally as
+     "GAIT TEST" because rectilinear is not in the trio —
+     [GAUTHAM: confirm which gait gait-rectilinear.webm shows; if concertina, relabel]. -->

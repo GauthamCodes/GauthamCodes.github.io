@@ -1,5 +1,5 @@
 ---
-order: 6
+order: 5
 eyebrow: "SEM 5 · 2024"
 title: "Arduino Hands-On Workshop (outreach)"
 tech: "LEADERSHIP · TEACHING · ARDUINO"

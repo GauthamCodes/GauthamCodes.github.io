@@ -36,7 +36,6 @@ media:
     height: 915
     alt: "Gazebo Classic running the Coco robot beside two terminals: a teleop keyboard node streaming speed and turn values, and a colcon build finishing clean"
     caption: "TELEOP + COLCON, CLASSIC ERA — MANIPULATOR TELEOP NODE LIVE"
-mediaMarker: "[GAUTHAM: record the Harmonic-era capture — the 'after' half of the migration story]"
 problem:
   - "Before you trust a robot with hardware, you want its failures to be free. The platform had to prove out a full mobile manipulator — 4-wheel differential drive, 3-DOF arm, gripper — entirely in simulation, with the same control interfaces the real robot would use."
   - "Halfway through its life, Gazebo Classic reached end-of-life. The platform's second act was surviving its own stack being deprecated underneath it."
@@ -53,7 +52,7 @@ broke:
   - text: "Three smaller faults surfaced on the way: passive rear wheels behaving badly, the arm oscillating at spawn, and mixed wheel joint axes from the CAD import. All three were tracked down and fixed — the platform runs clean in simulation."
 result:
   - "Peer-reviewed: the platform is the subject of an IEEE ICRM 2025 paper (Xplore & Scopus)"
-  - "Differential-drive navigation and 2-link manipulation validated fully in simulation"
+  - "Differential-drive navigation and 3-DOF manipulation validated fully in simulation"
   - "Survived a middleware generation change: runs on ROS 2 Jazzy + Gazebo Harmonic post-port"
 ---
 
@@ -61,5 +60,6 @@ result:
      Classic EOL (Jan 2025). Never retroactively rename the original stack.
      R3b: Coco descends from a Hut Labs team project (7 interns / 2 teams, mentor
      Dr. Rajesh Kannan Megalingam) — Gautham's part was the manipulator; the base
-     and ROS 2/Gazebo integration were teammates'. Faults are fixed (marker
-     retired). Interaction B (the animated node graph) renders on this page only. -->
+     and ROS 2/Gazebo integration were teammates'. Faults are fixed. Media marker
+     removed; the Harmonic-era "after" capture is still to be recorded (not blocking).
+     Interaction B (the animated node graph) renders on this page only. -->

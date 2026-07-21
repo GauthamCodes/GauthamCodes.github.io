@@ -1,5 +1,5 @@
 ---
-order: 5
+order: 6
 eyebrow: "SEM 6 · JUN 2025"
 title: "Gesture-Controlled Bionic Hand"
 tech: "ARDUINO ×2 · FLEX SENSORS · SERVOS · 3D PRINT (PLA)"
@@ -22,6 +22,7 @@ draft: false
 
 *"Bend a finger; the printed hand bends with you."* Flex sensors on a glove
 mapped to servos driving a 3D-printed (PLA) hand, Arduino in the middle. The
-real lesson was electrical: the first single-Arduino, MG998-class build
-browned out under full actuator load — final architecture used SG-series
-servos split across **two Arduino boards**.
+real lesson was electrical: the first single-Arduino build — on high-torque
+MG-series metal-gear servos — browned out under full actuator load, so the
+final architecture swapped to SG-series servos split across **two Arduino
+boards**.

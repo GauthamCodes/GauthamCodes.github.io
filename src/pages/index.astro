@@ -18,7 +18,7 @@ const ttdw = [
   { head: "THE TOPICS DISAPPEARED.", body: "After migrating to ROS 2 Jazzy and Gazebo Harmonic, `ros2 topic list` returned nothing. The robot was fine; my mental model of the sim–ROS bridge wasn't.", href: "/systems/coco/", label: "Coco Robot" },
   { head: "THE MODEL RAN. IT DETECTED NOTHING.", body: "The dashboard's TFLite inference was silently wrong until I matched the model's real contract: grayscale, 96×96, INT8, softmax.", href: "/systems/paamb/", label: "PAAMB" },
   { head: "THE BUS LIED.", body: "Six daisy-chained serial-bus servos, intermittent faults, no microcontroller to blame. Debugging happened at the protocol level.", href: "/systems/lerobot/", label: "LeRobot arm" },
-  { head: "ONE ARDUINO WASN'T ENOUGH FOR ONE HAND.", body: "The bionic hand's first power architecture browned out under the full actuator load. The fix wasn't code: the servo class changed (MG998-class → SG-series) and the system split across two Arduino boards.", href: "/systems/#archive", label: "Bionic Hand (Archive)" },
+  { head: "ONE ARDUINO WASN'T ENOUGH FOR ONE HAND.", body: "The bionic hand's first power architecture browned out under the full actuator load. The fix wasn't code: the servo class changed (high-torque MG-series → SG-series) and the system split across two Arduino boards.", href: "/systems/#archive", label: "Bionic Hand (Archive)" },
 ]
 
 // Featured rows render the pipeline's 480w thumbs (12–44KB). Below the trace
@@ -131,7 +131,7 @@ const trace = [
 
           <!-- per-slot caption + spec, swapped in sync with the media -->
           <div class="show-meta active" data-i="0">
-            <figcaption class="mono mono-sm hero-media-caption">PAAMB · SEVEN-JOINT SERPENTINE GAIT — REAL HARDWARE</figcaption>
+            <figcaption class="mono mono-sm hero-media-caption">PAAMB · SEVEN-JOINT LATERAL UNDULATION — REAL HARDWARE</figcaption>
             <dl class="mono hero-spec">
               <div><dt>SYSTEM</dt><dd>7-JOINT SERPENTINE SNAKE</dd></div>
               <div><dt>STATUS</dt><dd><span class="status-dot" aria-hidden="true"></span> PHYSICAL · REAL ROBOT</dd></div>
@@ -266,7 +266,7 @@ const trace = [
         </p>
         <p class="pub-finding">
           A reproducible ROS 2 + Gazebo test platform that validates
-          differential-drive navigation and 2-link manipulation entirely in
+          differential-drive navigation and 3-DOF manipulation entirely in
           simulation, before any hardware is committed.
         </p>
       </div>
@@ -462,7 +462,6 @@ const trace = [
     color: var(--ink);
   }
   .proof-cell { display: inline-block; }
-  .hero-trajectory { margin-top: 0.9rem; color: var(--ink-soft); }
   .hero-location { margin-top: 0.9rem; color: var(--ink-soft); font-size: 1rem; }
   .hero-cta { display: inline-block; margin-top: 1.25rem; }
   /* tight crop window over the media */
@@ -521,7 +520,6 @@ const trace = [
        immediately — an opacity animation would gate its LCP behind the frame. */
     .cho-headline { animation-name: cho-rise-solid; animation-delay: 120ms; }
     .cho-subline  { animation-delay: 420ms; }
-    .cho-traj     { animation-delay: 500ms; }
     .cho-loc      { animation-delay: 540ms; }
     .cho-cta      { animation-delay: 620ms; }
     .cho-media    { animation-delay: 340ms; }

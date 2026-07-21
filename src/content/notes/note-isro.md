@@ -16,6 +16,6 @@ connected:
     href: "/experience/#isro"
 ---
 
-Completed my URSC/ISRO internship: "Autonomous Navigation of Robots in Dark
-Factories using A*" — a Python/Pygame simulator comparing A*, BFS and Dijkstra
-with dynamic obstacles and multi-robot navigation.
+Completed my URSC/ISRO internship — "Autonomous Robot Navigation in a Factory
+Environment Using Comparative Pathfinding Algorithms" — a Python/Pygame simulator
+comparing A*, BFS and Dijkstra with dynamic obstacles and multi-robot navigation.

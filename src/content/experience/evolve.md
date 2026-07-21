@@ -5,7 +5,7 @@ role: "Embedded Systems Intern"
 dates: "JAN–FEB 2025"
 location: "Kozhikode, Kerala, India"
 mapsUrl: "https://www.google.com/maps/search/?api=1&query=Evolve+Robotics+Kozhikode"
-focus: ["Arduino", "PIC16F877A", "Sensor integration", "Proteus"]
+focus: ["Arduino", "PIC16F877A", "Sensor integration", "MPLAB"]
 logo: "/media/logos/evolve.png"
 image:
   src: "/media/experience/evolve-bench.jpg"
@@ -27,8 +27,8 @@ connected:
 ---
 
 Wrote firmware for Arduino and PIC16F877A microcontrollers, interfacing
-ultrasonic, IR, IMU, and Bluetooth sensors — and debugged the circuits in
-Proteus before touching hardware.
+ultrasonic, IR, IMU, and Bluetooth sensors — and simulated and debugged the
+PIC16F877A in MPLAB before touching hardware.
 
 This is where the embedded thread of the earlier Arduino builds turned
 professional: same instincts, real deadlines, other people's hardware.
