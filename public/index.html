@@ -8,13 +8,16 @@
 <meta property="og:title" content="Gautham Anil · Robotics engineer">
 <meta property="og:description" content="Robots I've designed, wired, programmed and debugged until they worked.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://gauthamcodes.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B0D10">
 <link rel="canonical" href="https://gauthamcodes.github.io/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:url" content="https://gauthamcodes.github.io/">
-<meta property="og:image" content="https://gauthamcodes.github.io/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -100,6 +103,62 @@ body::after{content:"";position:fixed;left:50%;top:-30vh;width:120vw;height:80vh
 @keyframes nudge{50%{transform:translateX(6px)}}
 .jr .th.ill{display:block}.jr .th.ill svg{display:block}
 .jr .th.ill svg{background:linear-gradient(135deg,var(--card2),var(--bg2))}
+.spec{margin-top:10px}.spec>summary{cursor:pointer;list-style:none;font-size:13px;font-weight:600;color:var(--ink2,inherit);display:inline-flex;gap:6px;align-items:center}.spec>summary::-webkit-details-marker{display:none}.spec>summary::after{content:"+";color:var(--accent)}.spec[open]>summary::after{content:"–"}.spec[open]>summary{margin-bottom:10px}
+.fold{margin-top:8px}.fold>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px}.fold>summary::-webkit-details-marker{display:none}.fold>summary::after{content:"+";color:var(--accent);font-size:20px;line-height:1;transition:transform .3s}.fold[open]>summary::after{transform:rotate(45deg)}.fold[open]>summary{margin-bottom:20px}
+
+/* v16 smoothness */
+.fill::after{opacity:clamp(0,calc(var(--p,0)*30),1)}
+.mosaic figure:first-child{border:2px solid transparent!important;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(150deg,var(--accent),var(--accent2) 60%,var(--cyan)) border-box!important}
+@media (min-width:761px){.notes>.note:nth-child(4){grid-column:span 2}.notes>.note:nth-child(4) .ni{height:220px}}
+.photo{padding:4px;border:0!important;background:linear-gradient(150deg,var(--accent),var(--accent2) 55%,color-mix(in srgb,var(--accent2) 20%,transparent))!important;box-shadow:0 30px 70px -35px color-mix(in srgb,var(--accent) 60%,transparent)}
+.photo img{border-radius:18px;display:block}
+.tile,.cs,.sc,.note,.sk,.ed,.pub{background-image:linear-gradient(180deg,color-mix(in srgb,var(--ink) 3.5%,transparent),transparent 42%);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ink) 7%,transparent)}
+.tile,.sc,.note,.sk{transition-timing-function:cubic-bezier(.2,.7,.2,1)!important}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid color-mix(in srgb,var(--accent) 70%,transparent);outline-offset:3px;border-radius:10px}
+
+.sec::before{filter:none!important;will-change:transform}
+.sec::before,.sec>.eyebrow::before,.sec>.h2::after,.cta::before,.grad,.mq{animation-play-state:paused}
+.sec.live::before,.sec.live>.eyebrow::before,.sec.live>.h2::after,.cta.live::before,.live .grad,.grad.live,.marquee.live .mq{animation-play-state:running}
+.menu{-webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important}
+.tag{width:fit-content;max-width:100%}
+.rail-dots{display:none;justify-content:center;gap:6px;margin:2px 0 6px}
+.rail-dots i{width:6px;height:6px;border-radius:99px;background:var(--line);transition:width .35s cubic-bezier(.2,.7,.2,1),background .35s}
+.rail-dots i.on{width:20px;background:var(--accent)}
+.rail-dots.show{display:flex}
+@media (max-width:760px){
+#now{margin-top:28px!important}
+.cta .row{display:grid!important;grid-template-columns:1fr 1fr;gap:10px!important;width:100%}
+.cta .row a{text-align:center;justify-content:center;margin:0!important}
+.cta .row .btn{grid-column:span 2;padding:15px 20px!important}
+.mosaic figcaption{font-size:9px!important;left:8px!important;bottom:8px!important;right:8px!important}
+.mosaic figure:not(:first-child) figcaption{display:none!important}
+.mosaic figcaption span:first-child{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mosaic figcaption span:last-child{flex-shrink:0;white-space:nowrap}
+ .sys,.repos,.arch,.notes,#now,.ttdw,.skills,.bench{scroll-snap-type:x mandatory;scroll-padding-inline:16px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+ .sys>*,.notes>*,#now>*,.ttdw>*,.skills>*,.bench>*,.arch>*{scroll-snap-align:start!important;scroll-snap-stop:always}
+ .hint{display:none!important}
+ #now{align-items:start!important}
+ .sys>*,.notes>*,#now>*,.ttdw>*,.skills>*,.bench>*{transition:transform .4s cubic-bezier(.2,.7,.2,1),opacity .4s}
+}
+@media (prefers-reduced-motion:reduce){.rail-dots i{transition:none}}
+@media (min-width:761px){
+ html.js .jr:not(.all) > div:not(.key){display:none}
+ html.js .jr:not(.all) .jmore{display:flex;grid-column:1/-1;justify-self:center;order:99;align-items:center;gap:8px;margin:12px 0 8px;padding:13px 24px;position:relative;z-index:3;border:1px dashed color-mix(in srgb,var(--accent) 55%,var(--line));border-radius:14px;background:color-mix(in srgb,var(--accent) 8%,var(--card));color:var(--ink);font:600 14px/1 inherit;cursor:pointer;transition:background .25s,transform .25s}
+ html.js .jr:not(.all) .jmore:hover{background:color-mix(in srgb,var(--accent) 16%,var(--card));transform:translateY(-1px)}
+ html.js .jr:not(.all) > div.key{margin-top:0!important;margin-bottom:32px}
+ html.js .jr > div.sL{grid-column:1;margin-top:0}
+ html.js .jr > div.sR{grid-column:2;margin-top:110px}
+ html.js .jr > div.sL::after{right:-56px;left:auto}html.js .jr > div.sR::after{left:-56px;right:auto}
+ html.js .jr > div.sL::before{right:-42px;left:auto}html.js .jr > div.sR::before{left:-42px;right:auto}
+}
+.org img,.ed h3 img{width:32px!important;height:32px!important;padding:0!important;background:none!important;border-radius:9px!important;object-fit:cover!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 14%,transparent),0 4px 12px -4px rgba(0,0,0,.4);flex-shrink:0}
+.org{gap:12px!important;font-weight:500;color:var(--ink)!important}
+.org.wm{gap:12px!important;align-items:center}
+.org.wm .wmk{display:inline-flex;align-items:center;border-radius:10px;flex-shrink:0;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 14%,transparent),0 6px 16px -6px rgba(0,0,0,.45)}
+.org.wm .wmk img{width:auto!important;padding:0!important;background:none!important;border-radius:0!important;box-shadow:none!important;object-fit:contain!important}
+.wmk-agile{background:#292b38;padding:9px 13px}.wmk-agile img{height:18px!important}
+.wmk-anscer{background:#fff;padding:6px 12px}.wmk-anscer img{height:22px!important}
+.org.wm .wmt{display:none}
 </style>
 
 <style>
@@ -122,7 +181,7 @@ html{overflow-x:clip}
 .repos>.repo:nth-child(5n+1),.skills>.sk:nth-child(5n+1){--c:#FF6A2B}
 .repos>.repo:nth-child(5n+2),.skills>.sk:nth-child(5n+2){--c:#4FD1C5}
 .repos>.repo:nth-child(5n+3),.skills>.sk:nth-child(5n+3){--c:#A78BFA}
-.repos>.repo:nth-child(5n+4),.skills>.sk:nth-child(5n+4){--c:#3DDC97}
+.repos>.repo:nth-child(5n+4),.skills>.sk:nth-child(5n+4){--c:#6CA8FF}
 .repos>.repo:nth-child(5n+5),.skills>.sk:nth-child(5n+5){--c:#FFB347}
 .repo h4{display:flex;align-items:center;gap:9px}
 .repo h4::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--c,var(--accent));box-shadow:0 0 0 4px color-mix(in srgb,var(--c,var(--accent)) 20%,transparent)}
@@ -174,9 +233,9 @@ html{overflow-x:clip}
         <a href="#journey" style="text-decoration:none;padding:6px 9px;">Journey</a>
         <a href="#work" style="text-decoration:none;padding:6px 9px;">Work</a>
         <a href="#experience" style="text-decoration:none;padding:6px 9px;">Experience</a>
-        <a href="#code" style="text-decoration:none;padding:6px 9px;">Code</a>
+        
         <a href="#notes" style="text-decoration:none;padding:6px 9px;">Notes</a>
-        <a href="#education" style="text-decoration:none;padding:6px 9px;">Education</a>
+        
         <a href="https://gauthamcodes.github.io/resume.pdf" style="text-decoration:none;padding:6px 13px;margin-left:6px;border:1px solid var(--line);border-radius:999px;color:var(--ink);">Résumé ↗</a>
       </div>
     </div>
@@ -206,13 +265,13 @@ html{overflow-x:clip}
         <a href="#journey" style="text-decoration:none;padding:14px 24px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px;">My journey</a>
       </div>
       <div style="margin-top:28px;display:flex;gap:10px 18px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--ink3);letter-spacing:.06em;">
-        <span>📍 BENGALURU</span><a href="https://gauthamcodes.github.io/resume.pdf" style="color:var(--accent);text-decoration:none">RÉSUMÉ ↗</a><span>ROS 2 · MANIPULATION · PLANNING · EMBEDDED</span>
+        <span>📍 BENGALURU</span><a href="https://gauthamcodes.github.io/resume.pdf" style="color:var(--accent);text-decoration:none">RÉSUMÉ ↗</a>
       </div>
     </div>
 
     <div class="mosaic" style="display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:200px 200px;gap:12px;">
       <figure style="position:relative;margin:0;grid-row:span 2;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--card2);">
-        <video src="/media/v3/paamb-gait.webm" poster="/media/v3/paamb-gait-poster.jpg" autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover;"></video>
+        <video src="/media/v3/paamb-gait.webm" poster="/media/v3/paamb-gait-poster.jpg" autoplay muted loop playsinline style="background:#111 url(/media/v3/paamb-gait-poster.jpg) center/cover no-repeat;width:100%;height:100%;object-fit:cover;"></video>
         <figcaption style="position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;align-items:end;gap:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:#fff;"><span style="background:rgba(0,0,0,.6);padding:5px 9px;border-radius:7px;">PAAMB · 7 JOINTS · REAL HARDWARE</span><span style="background:#E8490F;padding:5px 8px;border-radius:7px;">● REC</span></figcaption>
       </figure>
       <figure style="position:relative;margin:0;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--card2);">
@@ -220,7 +279,7 @@ html{overflow-x:clip}
         <figcaption style="position:absolute;left:10px;bottom:10px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:#fff;background:rgba(0,0,0,.6);padding:4px 8px;border-radius:7px;">6-DOF ARM · TEACH &amp; REPLAY</figcaption>
       </figure>
       <figure style="position:relative;margin:0;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--card2);">
-        <video src="/media/v3/isro-sim.webm" poster="/media/v3/isro-poster.jpg" autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover;"></video>
+        <video src="/media/v3/isro-sim.webm" poster="/media/v3/isro-poster.jpg" autoplay muted loop playsinline style="background:#111 url(/media/v3/isro-poster.jpg) center/cover no-repeat;width:100%;height:100%;object-fit:cover;"></video>
         <figcaption style="position:absolute;left:10px;bottom:10px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:#fff;background:rgba(0,0,0,.6);padding:4px 8px;border-radius:7px;">ISRO-URSC · MULTI-ROBOT A*</figcaption>
       </figure>
     </div>
@@ -237,15 +296,6 @@ html{overflow-x:clip}
 .stat span{font-size:14px;color:var(--ink2)}
 @media (max-width:640px){.stat{border-right:0;border-bottom:1px solid var(--line)}.stat:last-child{border-bottom:0}}
 </style>
-<section class="wrap" aria-label="Highlights">
-  <div class="stats">
-    <div class="stat rv"><b data-count="5">5</b><span>Robotics internships, from Evolve to Agile Robots</span></div>
-    <div class="stat rv" style="--d:.08s"><b>IEEE</b><span>ICRM 2025 paper, on Xplore and Scopus</span></div>
-    <div class="stat rv" style="--d:.16s"><b data-count="13" data-suf="+">13+</b><span>Robots and systems built, physical and simulated</span></div>
-    <div class="stat rv" style="--d:.24s"><b data-count="50" data-pre="~">~50</b><span>School students taught their first microcontroller</span></div>
-  </div>
-</section>
-
 <style>
 .marquee{margin-top:40px;border-block:1px solid var(--line);overflow:hidden;background:var(--bg2);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
 .mq{display:flex;gap:44px;width:max-content;padding:16px 0;font-family:var(--display);font-size:20px;font-weight:600;color:var(--ink3);animation:mq 40s linear infinite}
@@ -261,13 +311,7 @@ html.js .jr > .rv.in{transform:none}
 @media (prefers-reduced-motion:reduce){html.js .rv{opacity:1!important;transform:none!important;transition:none!important}}
 .grad-border{position:relative}
 .grad-border::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 60%,transparent),transparent 40%,transparent 60%,color-mix(in srgb,var(--cyan) 50%,transparent));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
-</style>
-<div class="marquee" aria-hidden="true"><div class="mq">
-  <span>ROS 2 Jazzy</span><span>Franka FR3</span><span>Gazebo Harmonic</span><span>Nav2</span><span>ros2_control</span><span>ESP32</span><span>OpenCV</span><span>TFLite</span><span>Fusion 360 FEA</span><span>A* · Dijkstra</span><span>Python</span><span>C++</span>
-  <span>ROS 2 Jazzy</span><span>Franka FR3</span><span>Gazebo Harmonic</span><span>Nav2</span><span>ros2_control</span><span>ESP32</span><span>OpenCV</span><span>TFLite</span><span>Fusion 360 FEA</span><span>A* · Dijkstra</span><span>Python</span><span>C++</span>
-</div></div>
-
-<style>
+</style><style>
 .sec{padding-top:104px}
 .eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;color:var(--accent);text-transform:uppercase;margin:0 0 12px}
 .h2{font-size:clamp(30px,4.4vw,46px);letter-spacing:-0.03em;line-height:1.08;margin:0 0 14px;font-weight:720}
@@ -296,53 +340,7 @@ html.js .jr > .rv.in{transform:none}
 .s4{grid-column:span 4}.s2{grid-column:span 2}.s3{grid-column:span 3}
 .glow::after{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 22%,transparent),transparent 70%);pointer-events:none}
 @media (max-width:860px){.s4,.s2,.s3{grid-column:span 6}}
-</style>
-<section class="wrap sec" id="about">
-  <p class="eyebrow">01 · About</p>
-  <div class="about">
-    <div>
-      <h2 class="h2">I got into robotics through things that didn't behave the way I expected.</h2>
-      <p>A simulated rover became a <strong>published test platform</strong>. A final-year project became a <strong>snake robot with seven joints and three gaits</strong>. An internship at <strong>ISRO</strong> turned "shortest path" into a negotiation between robots. Now I'm working with industrial arms at <strong>Agile Robots</strong>.</p>
-      <p>Most of my work sits in the messy middle, where a URDF meets a real motor and a control loop meets a serial-bus fault. I like getting a system running. I like finding out why it wasn't running even more.</p>
-      <div class="facts">
-        <span>▸ B.TECH AUTOMATION &amp; ROBOTICS · AMRITA VISHWA VIDYAPEETHAM · 2026</span>
-        <span>▸ BASED IN BENGALURU · BUILDING WITH FRANKA ARMS AT AGILE ROBOTS</span>
-        <span>▸ OUTREACH: LED AN ARDUINO WORKSHOP FOR ~50 SCHOOL STUDENTS</span>
-      </div>
-    </div>
-    <figure class="photo" style="margin:0"><img src="/media/v3/me.jpg" alt="Portrait of Gautham Anil" loading="lazy"></figure>
-  </div>
-
-  <div class="bento" id="now">
-    <article class="tile s4 glow">
-      <span class="tag hot">RIGHT NOW · AGILE ROBOTS SE · OCT 2026 –</span>
-      <h3>Bringing up the Franka Research 3 in simulation</h3>
-      <p>Technical intern at Agile Robots, Manyata Tech Park. I'm getting the 7-DOF FR3 moving reliably in a simulated environment as the base for further manipulation work.</p>
-      <ul class="bul">
-        <li>Built the FR3 cinematic photo and video booth for Agile Robots' stand at DIDAC India 2026, with kiosk sign-up and each visitor's clip delivered automatically to WhatsApp</li>
-        <li>Worked on the Franka GELLO Duo teleoperation demo at the same stand</li>
-      </ul>
-    </article>
-    <article class="tile s2">
-      <span class="tag">LIVE PROJECT</span>
-      <h3>COCO Lab</h3>
-      <p>A browser robotics lab built on my COCO robot: drive it, watch costmaps and planners compute in real time, and compare algorithms side by side.</p>
-      <p style="margin-top:14px"><a class="alink" href="https://gauthamcodes.github.io/coco-labs/">Open COCO Lab ↗</a></p>
-    </article>
-    <article class="tile s3">
-      <span class="tag">COMPETITION · 2026–27</span>
-      <h3>e-Yantra Robotics Competition</h3>
-      <p>Competing in IIT Bombay's eYRC Strata Cobot theme as Team 2200, on a ROS 2 Jazzy and Gazebo Harmonic stack.</p>
-    </article>
-    <article class="tile s3">
-      <span class="tag">NEXT</span>
-      <h3>Toward a master's in robotics</h3>
-      <p>Building toward graduate study, with manipulation and autonomy as the focus.</p>
-    </article>
-  </div>
-</section>
-
-<style>
+</style><style>
 .jr{position:relative;display:grid;grid-template-columns:1fr 1fr;column-gap:96px;row-gap:0;padding:12px 0 8px}
 .jr::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--line);border-radius:2px}
 .jr > .fill,.tl > .fill{position:absolute;top:0;width:3px;height:calc(var(--p,0)*100%);background:linear-gradient(var(--accent2),var(--accent));border-radius:3px;box-shadow:0 0 18px color-mix(in srgb,var(--accent) 70%,transparent);z-index:1}
@@ -386,38 +384,7 @@ html.js .jr > .rv.in{transform:none}
 .manifesto blockquote{margin:0 auto;max-width:980px;font-family:var(--display);font-size:clamp(28px,4.6vw,54px);line-height:1.12;letter-spacing:-0.03em;font-weight:600}
 .manifesto blockquote em{font-style:normal;color:var(--accent)}
 .manifesto p{margin:24px 0 0;font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;color:var(--ink3)}
-</style>
-<section class="wrap sec" id="journey">
-  <p class="eyebrow">The journey</p>
-  <h2 class="h2">Sixteen years of tinkering, one layer at a time</h2>
-  <p class="lede">Every robot taught me the next layer of the stack. Keep scrolling to follow the path.</p>
-  <div class="jr" data-fill><i class="fill" aria-hidden="true"></i>
-    <div><span class="yr">2010 – 2022</span><div class="th"><img src="/media/v3/l-loyola.jpg" alt="Loyola School crest" style="object-fit:contain;background:#fff"></div><h4>Loyola School, Thiruvananthapuram</h4><p>Where the schooling, and the tinkering, started.</p></div>
-    <div><span class="yr">2022 – 2026</span><div class="th"><img src="/media/v3/amrita.jpg" alt="Amrita campus"></div><h4>Amrita: B.Tech Automation &amp; Robotics</h4><p>Four years of building robots toward a degree.</p></div>
-    <div><span class="yr">APR 2024</span><div class="th"><img src="/media/v3/a-line.jpg" alt="Line-following rover"></div><h4>Sound-sensing line follower</h4><p>My first robot that reacted to more than a line.</p></div>
-    <div><span class="yr">OCT 2024</span><div class="th"><img src="/media/v3/a-rpi.jpg" alt="Raspberry Pi rover"></div><h4>Raspberry Pi four-wheel rover</h4><p>Off the microcontroller and onto Linux.</p></div>
-    <div><span class="yr">DEC 2024</span><div class="th"><img src="/media/v3/a-workshop.jpg" alt="Workshop team"></div><h4>Taught ~50 students Arduino</h4><p>Led the team and wrote the curriculum.</p></div>
-    <div><span class="yr">JAN 2025</span><div class="th"><img src="/media/v3/a-solar.jpg" alt="Solar cleaning prototype"></div><h4>Solar panel cleaning robot</h4><p>A design-thinking build for a real maintenance problem.</p></div>
-    <div><span class="yr">JAN – FEB 2025</span><div class="th"><img src="/media/v3/x-evolve.jpg" alt="Firmware bench"></div><h4>Evolve Robotics</h4><p>First firmware internship: Arduino, PIC, Embedded C.</p></div>
-    <div><span class="yr">MAR – APR 2025</span><div class="th"><img src="/media/v3/coco.jpg" alt="COCO in Gazebo"></div><h4>Hut Labs → COCO robot</h4><p>A team ROS 2 build that grew into my IEEE paper.</p></div>
-    <div><span class="yr">JUN 2025</span><div class="th"><img src="/media/v3/a-hand.jpg" alt="Bionic hand"></div><h4>Gesture-controlled bionic hand</h4><p>A printed hand that followed a flex-sensor glove.</p></div>
-    <div><span class="yr">JUL – AUG 2025</span><div class="th"><img src="/media/v3/isro-planner.jpg" alt="ISRO planner view"></div><h4>ISRO-URSC</h4><p>Multi-robot planning at a satellite centre.</p></div>
-    <div><span class="yr">SEP 2025 – MAR 2026</span><div class="th"><img src="/media/v3/paamb.jpeg" alt="PAAMB"></div><h4>PAAMB snake robot</h4><p>Seven joints, three gaits, a pipe to inspect from inside.</p></div>
-    <div><span class="yr">JAN 2026</span><div class="th ill"><svg viewBox="0 0 260 150" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Line drawing of a published paper"><rect x="0" y="0" width="260" height="150" fill="none"/><g transform="translate(80 18)"><rect x="8" y="8" width="100" height="124" rx="6" fill="var(--card2)" stroke="var(--line)"/><rect x="0" y="0" width="100" height="124" rx="6" fill="var(--card)" stroke="var(--ink3)"/><rect x="12" y="14" width="56" height="8" rx="2" fill="var(--accent)"/><g fill="var(--line)"><rect x="12" y="32" width="76" height="4" rx="2"/><rect x="12" y="42" width="70" height="4" rx="2"/><rect x="12" y="52" width="74" height="4" rx="2"/><rect x="12" y="62" width="34" height="30" rx="3"/><rect x="52" y="62" width="36" height="4" rx="2"/><rect x="52" y="72" width="30" height="4" rx="2"/><rect x="52" y="82" width="34" height="4" rx="2"/><rect x="12" y="100" width="76" height="4" rx="2"/></g><circle cx="94" cy="112" r="14" fill="var(--good)"/><path d="M87 112l5 5 9-10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg></div><h4>ICRM 2025 paper published</h4><p>Peer-reviewed, on Xplore and Scopus.</p></div>
-    <div><span class="yr">FEB 2026</span><div class="th"><img src="/media/v3/lerobot.jpg" alt="LeRobot arm"></div><h4>LeRobot 6-DOF arm</h4><p>Six serial-bus servos and kinesthetic teaching.</p></div>
-    <div><span class="yr">AUG 2026</span><div class="th"><img src="/media/v3/grad-arch.jpg" alt="Gautham at the Carry the Flame arch, Amrita convocation day" style="object-position:center 40%"></div><h4>Graduated from Amrita</h4><p>Convocation day. Four years, and somewhere in there I turned into an engineer.</p></div>
-    <div><span class="yr">AUG 2026</span><div class="th"><img src="/media/v3/amr-fleet.jpg" alt="Two AMRs and their shared map"></div><h4>AMR fleet navigation</h4><p>Two robots, one shared map, and an arbiter between them.</p></div>
-    <div><span class="yr">SEP – NOV 2026</span><div class="th"><img src="/media/v3/anscer-wall.jpg" alt="Gautham at the ANSCER Robotics logo wall" style="object-position:30% 40%"></div><h4>ANSCER Robotics</h4><p>Deployment intern on autonomous mobile robots.</p></div>
-    <div class="now"><span class="yr">OCT 2026 → NOW</span><div class="th"><img src="/media/v3/didac-split.jpg" alt="Gautham with the FR3 at DIDAC India" style="object-position:center 30%"></div><h4>Agile Robots SE</h4><p>Industrial arms, and the next robot that doesn't behave as expected.</p></div>
-  </div>
-</section>
-
-<div class="manifesto">
-  <blockquote>"I like getting a system running. I like finding out <em>why it wasn't</em> even more."</blockquote>
-  <p>WHERE A URDF MEETS A REAL MOTOR · WHERE A CONTROL LOOP MEETS A BUS FAULT</p>
-</div>
-
-<style>
+</style><style>
 .cs{border:1px solid var(--line);border-radius:26px;background:var(--card);overflow:hidden;margin-bottom:28px}
 .cs-head{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
 .cs-media{position:relative;min-height:280px;background:var(--card2)}
@@ -448,18 +415,139 @@ details.more[open] summary::after{content:"−"}
 .gallery figcaption{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--ink3);padding:9px 12px}
 .credit{font-size:13.5px;color:var(--ink3);border-top:1px dashed var(--line);padding-top:14px}
 code{font-family:var(--mono);font-size:.9em;background:var(--card2);padding:1px 6px;border-radius:6px}
-</style>
+</style><style>
+.sys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.sc{border:1px solid var(--line);border-radius:20px;background:var(--card);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s ease,border-color .25s ease}
+.sc:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.sc .im{aspect-ratio:16/9;background:linear-gradient(135deg,var(--card2),var(--bg2));position:relative;overflow:hidden}
+.sc .im img{width:100%;height:100%;object-fit:cover}
+.sc .bd{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.sc h4{margin:0;font-size:19px;letter-spacing:-0.01em;line-height:1.3}
+.sc .hk{margin:0;color:var(--ink2);font-size:14.5px}
+.sheet{margin:4px 0 0;display:grid;gap:6px;font-size:13.5px}
+.sheet div{display:grid;grid-template-columns:92px 1fr;gap:10px;color:var(--ink2)}
+.sheet dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--ink3);padding-top:3px}
+.sheet dd{margin:0}
+.sc .ft{margin-top:auto;padding-top:8px}
+.ph{display:grid;place-items:center;height:100%;font-family:var(--mono);font-size:12px;color:var(--ink3);letter-spacing:.08em}
+</style><style>
+.arch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.ar{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.ar img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.ar div{padding:14px 16px}
+.ar small{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--ink3)}
+.ar h5{margin:4px 0 6px;font-size:16px;line-height:1.3}
+.ar p{margin:0;color:var(--ink2);font-size:13.5px}
+.ttdw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:8px}
+.tt{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--bg2)}
+.tt b{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--accent);margin-bottom:8px}
+.tt p{margin:0;color:var(--ink2);font-size:14.5px}
+</style><style>
+.bench{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;grid-auto-flow:dense;gap:14px}
+.bench figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card);position:relative}
+.bench figure.w{grid-column:span 2}.bench figure.t{grid-row:span 2}@media(min-width:641px){.bench figure.v{grid-column:span 3;grid-row:span 2}}@media(max-width:640px){.bench figure.v{grid-column:span 1;grid-row:span 2}}a.chip{text-decoration:none}.sc .ft{display:flex;gap:18px;flex-wrap:wrap}a.chip:hover{border-color:var(--accent);color:var(--ink)}
+.bench img,.bench video{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.bench figure:hover img{transform:scale(1.05)}
+.bench figcaption{position:absolute;left:10px;bottom:10px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:#fff;background:rgba(0,0,0,.62);padding:5px 9px;border-radius:7px;max-width:calc(100% - 20px)}
+@media (max-width:860px){.bench{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px;gap:10px}.bench figcaption{font-size:9px;left:8px;bottom:8px}}
+</style><style>
+.tl{position:relative;margin-top:8px}
+.tl::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--accent),var(--line) 30%)}
+.job{position:relative;padding:0 0 40px 46px}
+.job::before{content:"";position:absolute;left:4px;top:7px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--ink3)}
+.tl > .fill{left:10px}
+.job::before{transition:all .35s ease;z-index:2}
+.job.on::before{border-color:var(--accent);background:var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 22%,transparent)}
+.job.cur::before{border-color:var(--accent);background:var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 22%,transparent)}
+.jcard{border:1px solid var(--line);border-radius:20px;background:var(--card);overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 260px}
+.jcard.noimg{grid-template-columns:1fr}
+.jcard .jb{padding:24px 26px}
+.jcard .ji{background:var(--card2);min-height:180px}
+.jcard .ji img{width:100%;height:100%;object-fit:cover}
+.when{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--ink3)}
+.job h3{margin:6px 0 2px;font-size:21px;letter-spacing:-0.01em;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.org{color:var(--ink2);font-size:15.5px;margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.org img{width:28px;height:28px;object-fit:contain;border-radius:6px;background:#fff;padding:2px}
+.job p.t{margin:0 0 12px;color:var(--ink2);font-size:15px}
+.org .mono{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:6px;background:var(--ink);color:var(--bg);font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.02em;flex-shrink:0}
+.jcard .ill{display:grid;place-items:stretch;border-left:1px solid var(--line)}
+@media (max-width:760px){.jcard{grid-template-columns:1fr}.jcard .ji{height:180px;order:-1}.jcard .ill{border-left:0;border-bottom:1px solid var(--line)}.jcard .jb{padding:20px}}
+</style><style>
+.pub{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;border:1px solid var(--line);border-radius:22px;padding:28px;background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 10%,var(--card)),var(--card) 55%)}
+.pub .ic{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-family:var(--mono);font-weight:700;font-size:13px}
+.pub h3{margin:6px 0 4px;font-size:20px;letter-spacing:-0.01em}
+.pub p{margin:0;color:var(--ink2);font-size:15px}
+.btn{display:inline-block;text-decoration:none;padding:12px 20px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600;font-size:14.5px;white-space:nowrap}
+@media (max-width:720px){.pub{grid-template-columns:1fr}}
+</style><style>
+.repos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.repo{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:22px;display:flex;flex-direction:column;gap:10px}
+.repo h4{margin:0;font-family:var(--mono);font-size:14px;font-weight:600;word-break:break-all}
+.repo .m{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--ink3)}
+.repo p{margin:0;color:var(--ink2);font-size:14.5px}
+.tree{font-family:var(--mono);font-size:12.5px;line-height:1.75;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink3);white-space:pre;overflow-x:auto}
+.tree b{color:var(--ink);font-weight:500}
+.tree i{color:var(--accent);font-style:normal}
+</style><style>
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.note{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:22px;display:flex;flex-direction:column;gap:10px;text-decoration:none;transition:transform .25s ease,border-color .25s ease}
+.note:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.note .m{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--ink3)}
+.note h4{margin:0;font-size:18px;letter-spacing:-0.01em;line-height:1.3}
+.note p{margin:0;color:var(--ink2);font-size:14.5px}
+.note .go{margin-top:auto;color:var(--accent);font-weight:600;font-size:14px}
+</style><style>
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.sk{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:22px}
+.sk h4{margin:0 0 14px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--accent);font-weight:500}
+</style><style>
+.edu{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px}
+.ed{border:1px solid var(--line);border-radius:22px;background:var(--card);overflow:hidden}
+.ed .im{height:240px;background:var(--card2)}
+.ed .im img{width:100%;height:100%;object-fit:cover}
+.ed .bd{padding:24px}
+.ed h3{margin:8px 0 4px;font-size:21px;letter-spacing:-0.01em;display:flex;gap:10px;align-items:center}
+.ed h3 img{width:32px;height:32px;object-fit:contain;border-radius:6px;background:#fff;padding:2px}
+.ed p{margin:0 0 14px;color:var(--ink2);font-size:15px}
+.prog{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ink2);margin-top:6px}
+.prog span{border:1px solid var(--line);border-radius:6px;padding:4px 8px;background:var(--bg2)}
+.prog i{color:var(--accent);font-style:normal}
+@media (max-width:820px){.edu{grid-template-columns:1fr}}
+</style><style>
+.cta{margin:104px auto 0;text-align:center;border:1px solid var(--line);border-radius:28px;padding:64px 24px;background:radial-gradient(ellipse at top,color-mix(in srgb,var(--accent) 16%,var(--card)),var(--card) 65%)}
+.cta h2{font-size:clamp(32px,5vw,52px);letter-spacing:-0.035em;line-height:1.05;margin:0 0 14px}
+.cta p{color:var(--ink2);margin:0 auto 28px;max-width:520px;font-size:17px}
+.row{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.ghost{text-decoration:none;padding:12px 20px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);font-weight:600;font-size:14.5px}
+footer{max-width:1160px;margin:0 auto;padding:40px 16px 48px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:var(--mono);font-size:12px;color:var(--ink3);letter-spacing:.04em}
+</style><section class="wrap" aria-label="Highlights">
+  <div class="stats">
+    <div class="stat rv"><b data-count="5">5</b><span>Robotics internships, from Evolve to Agile Robots</span></div>
+    <div class="stat rv" style="--d:.08s"><b>IEEE</b><span>ICRM 2025 paper, on Xplore and Scopus</span></div>
+    <div class="stat rv" style="--d:.16s"><b data-count="13" data-suf="+">13+</b><span>Robots and systems built, physical and simulated</span></div>
+    <div class="stat rv" style="--d:.24s"><b data-count="50" data-pre="~">~50</b><span>School students taught their first microcontroller</span></div>
+  </div>
+</section>
+
+
+<div class="marquee" aria-hidden="true"><div class="mq">
+  <span>ROS 2 Jazzy</span><span>Franka FR3</span><span>Gazebo Harmonic</span><span>Nav2</span><span>ros2_control</span><span>ESP32</span><span>OpenCV</span><span>TFLite</span><span>Fusion 360 FEA</span><span>A* · Dijkstra</span><span>Python</span><span>C++</span>
+  <span>ROS 2 Jazzy</span><span>Franka FR3</span><span>Gazebo Harmonic</span><span>Nav2</span><span>ros2_control</span><span>ESP32</span><span>OpenCV</span><span>TFLite</span><span>Fusion 360 FEA</span><span>A* · Dijkstra</span><span>Python</span><span>C++</span>
+</div></div>
+
+
+
 <section class="wrap sec" id="work">
-  <p class="eyebrow">02 · Selected work</p>
+  <p class="eyebrow">Selected work</p>
   <h2 class="h2">Systems I've built end to end</h2>
   <p class="lede">Three deep case studies first. Open any of them for the system design, what I built, what broke and how I fixed it.</p>
 
   <!-- PAAMB -->
   <article class="cs rv grad-border"id="paamb">
     <div class="cs-head">
-      <div class="cs-media"><video src="/media/v3/paamb-gait.webm" poster="/media/v3/paamb-gait-poster.jpg" autoplay muted loop playsinline></video><span class="lbl">LATERAL UNDULATION · REAL HARDWARE</span></div>
+      <div class="cs-media"><video src="/media/v3/paamb-gait.webm" poster="/media/v3/paamb-gait-poster.jpg" autoplay muted loop playsinline style="background:#111 url(/media/v3/paamb-gait-poster.jpg) center/cover no-repeat;"></video><span class="lbl">LATERAL UNDULATION · REAL HARDWARE</span></div>
       <div class="cs-intro">
-        <span class="tag hot">01 · HARDWARE · FIRMWARE · VISION · 2025–26</span>
+        <span class="tag hot">HARDWARE · 2025–26</span>
         <h3>PAAMB: bioinspired robotic snake for pipeline inspection</h3>
         <p class="hook">Seven joints. Three gaits. A pipeline it has to inspect from the inside.</p>
         <p class="d">A snake robot's cross-section is its entire footprint. If seven joints can move like one body, hold a camera steady and carry their own sensing, a pipe no person can safely enter becomes inspectable from within.</p>
@@ -487,7 +575,7 @@ code{font-family:var(--mono);font-size:.9em;background:var(--card2);padding:1px 
           <div><strong>Wi-Fi credentials were hardcoded.</strong> A repo audit caught them; they moved to a gitignored <code>secrets.h</code>.</div>
         </div></div>
         <div class="gallery">
-          <figure><img src="/media/v3/paamb.jpeg" alt="Assembled 7-joint chain" loading="lazy"><figcaption>ASSEMBLED 7-JOINT CHAIN</figcaption></figure>
+          <figure><img src="/media/v3/paamb-assembly.jpg" alt="Assembled 7-joint chain on a table" loading="lazy"><figcaption>ASSEMBLED 7-JOINT CHAIN</figcaption></figure><figure><video src="/media/v3/paamb-rect.webm" poster="/media/v3/paamb-rect-poster.jpg" style="background:#111 url(/media/v3/paamb-rect-poster.jpg) center/cover no-repeat;" muted loop playsinline preload="none" controls></video><figcaption>RECTILINEAR GAIT · REAL HARDWARE</figcaption></figure>
           <figure class="t"><img src="/media/v3/paamb-dash.jpg" alt="Flask dashboard with defect overlay" loading="lazy"><figcaption>FLASK DASHBOARD · FOMO OVERLAY, DEFECT DETECTED</figcaption></figure>
           <figure class="w"><img src="/media/v3/paamb-fea.jpg" alt="Static stress FEA result" loading="lazy"><figcaption>STATIC-STRESS FEA · FoS &gt; 2.6 (ABS)</figcaption></figure>
         </div>
@@ -501,7 +589,7 @@ code{font-family:var(--mono);font-size:.9em;background:var(--card2);padding:1px 
     <div class="cs-head">
       <div class="cs-media"><img src="/media/v3/coco.jpg" alt="COCO robot with its arm in a Gazebo world with a ramp" loading="lazy"><span class="lbl">GAZEBO · PICK-AND-PLACE RAMP WORLD</span></div>
       <div class="cs-intro">
-        <span class="tag hot">02 · ROS 2 · GAZEBO · MANIPULATION · 2025–26</span>
+        <span class="tag hot">ROS 2 · 2025–26</span>
         <h3>COCO: ROS 2 mobile manipulator platform</h3>
         <p class="hook">Built on Humble and Gazebo Classic. Then Classic reached end of life, and the port became the project.</p>
         <p class="d">A full mobile manipulator (4-wheel differential drive, 3-DOF arm, gripper) proven out entirely in simulation, using the same control interfaces a real robot would use.</p>
@@ -537,9 +625,9 @@ code{font-family:var(--mono);font-size:.9em;background:var(--card2);padding:1px 
   <!-- ISRO -->
   <article class="cs rv grad-border"id="isro">
     <div class="cs-head">
-      <div class="cs-media"><video src="/media/v3/isro-sim.webm" poster="/media/v3/isro-poster.jpg" autoplay muted loop playsinline></video><span class="lbl">3 ROBOTS · 17 STATIC + 3 DYNAMIC OBSTACLES · A*</span></div>
+      <div class="cs-media"><video src="/media/v3/isro-sim.webm" poster="/media/v3/isro-poster.jpg" autoplay muted loop playsinline style="background:#111 url(/media/v3/isro-poster.jpg) center/cover no-repeat;"></video><span class="lbl">3 ROBOTS · 17 STATIC + 3 DYNAMIC OBSTACLES · A*</span></div>
       <div class="cs-intro">
-        <span class="tag hot">03 · PLANNING · MULTI-ROBOT · ISRO-URSC · 2025</span>
+        <span class="tag hot">PLANNING · 2025</span>
         <h3>Multi-robot pathfinding simulator</h3>
         <p class="hook">One robot takes the shortest path. Three robots have to negotiate it.</p>
         <p class="d">Built at U R Rao Satellite Centre, Mission Planning &amp; Operations, for an Industry 4.0 "dark factory" floor where robots, not people, move the goods.</p>
@@ -583,69 +671,48 @@ code{font-family:var(--mono);font-size:.9em;background:var(--card2);padding:1px 
   </article>
 </section>
 
-<style>
-.sys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
-.sc{border:1px solid var(--line);border-radius:20px;background:var(--card);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s ease,border-color .25s ease}
-.sc:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
-.sc .im{aspect-ratio:16/9;background:linear-gradient(135deg,var(--card2),var(--bg2));position:relative;overflow:hidden}
-.sc .im img{width:100%;height:100%;object-fit:cover}
-.sc .bd{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
-.sc h4{margin:0;font-size:19px;letter-spacing:-0.01em;line-height:1.3}
-.sc .hk{margin:0;color:var(--ink2);font-size:14.5px}
-.sheet{margin:4px 0 0;display:grid;gap:6px;font-size:13.5px}
-.sheet div{display:grid;grid-template-columns:92px 1fr;gap:10px;color:var(--ink2)}
-.sheet dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--ink3);padding-top:3px}
-.sheet dd{margin:0}
-.sc .ft{margin-top:auto;padding-top:8px}
-.ph{display:grid;place-items:center;height:100%;font-family:var(--mono);font-size:12px;color:var(--ink3);letter-spacing:.08em}
-</style>
+
+
 <section class="wrap" style="padding-top:40px" aria-label="More systems">
   <h3 style="font-size:24px;margin:24px 0 18px;letter-spacing:-0.015em">More systems</h3>
   <p class="hint">SWIPE <b>→</b></p>
   <div class="sys">
+    <article class="sc rv" id="eyrc"><div class="im"><div class="ph"><svg viewBox="0 0 320 180" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a robot arm and a small rover sorting coloured ore on a red planet"><defs><linearGradient id="mars2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A1A2E"/><stop offset=".55" stop-color="#7A2E1C"/><stop offset="1" stop-color="#C8572A"/></linearGradient></defs><rect width="320" height="180" fill="url(#mars2)"/><circle cx="262" cy="34" r="16" fill="#FFB347" opacity=".85"/><g fill="#fff" opacity=".7"><circle cx="40" cy="22" r="1.2"/><circle cx="96" cy="40" r="1"/><circle cx="150" cy="16" r="1.3"/><circle cx="210" cy="52" r="1"/></g><path d="M0 128 Q60 112 120 124 T240 118 T320 126 V180 H0Z" fill="#5A2214" opacity=".7"/><rect x="52" y="124" width="56" height="18" rx="3" fill="#2B3038"/><g stroke="#E9EDF2" stroke-width="9" stroke-linecap="round" fill="none"><path d="M80 124 V96 L112 70 L146 88"/></g><circle cx="80" cy="96" r="6" fill="#4FD1C5"/><circle cx="112" cy="70" r="6" fill="#4FD1C5"/><path d="M146 88 v10" stroke="#9AA4B1" stroke-width="5" stroke-linecap="round"/><g><rect x="138" y="132" width="14" height="14" rx="2" fill="#2C6BFF"/><rect x="158" y="134" width="13" height="13" rx="2" fill="#2FBF71"/><rect x="176" y="131" width="15" height="15" rx="2" fill="#FF7A2B"/></g><g transform="translate(212 118)"><rect x="0" y="0" width="64" height="26" rx="7" fill="#F2F4F7"/><rect x="8" y="-10" width="22" height="12" rx="3" fill="#FFB347"/><circle cx="14" cy="28" r="7" fill="#1C2026"/><circle cx="50" cy="28" r="7" fill="#1C2026"/></g><path d="M196 156 C230 168 268 160 300 150" stroke="#FFB347" stroke-width="2" stroke-dasharray="4 5" fill="none" opacity=".8"/></svg></div></div><div class="bd">
+      <span class="tag">COMPETITION · eYRC 2026–27</span><h4>Strata Cobot: Round 1</h4><p class="hk">Find the ore, move the arm, drive the rover. Three skills a two-robot Mars colony needs.</p>
+      <details class="spec"><summary>Specs</summary><dl class="sheet"><div><dt>CONTEST</dt><dd>e-Yantra Robotics Competition, IIT Bombay · Team 2200</dd></div><div><dt>STACK</dt><dd>ROS 2 Jazzy, Gazebo Harmonic, Python</dd></div><div><dt>SEE</dt><dd>RGB-D camera → colour masks → depth → a 3D frame for every ore</dd></div><div><dt>REACH</dt><dd>UR arm tool steered through five waypoints with closed-loop servoing</dd></div><div><dt>DRIVE</dt><dd>eBot rover follows ten waypoints with its own A* on an inflated map</dd></div><div><dt>LESSON</dt><dd>A loose heading check let the rover drift; tighter turns and more clearance fixed it</dd></div></dl></details>
+      <div class="ft"><a class="alink" href="https://www.e-yantra.org/">About e-Yantra ↗</a></div></div></article>
     <article class="sc rv"><div class="im"><img src="/media/v3/lerobot.jpg" alt="Hand guiding the 3D-printed arm with live servo feedback on a laptop" loading="lazy"></div><div class="bd">
-      <span class="tag">04 · HARDWARE · 2026</span><h4>LeRobot 6-DOF arm: teach and replay</h4><p class="hk">No microcontroller. Six servos on one serial bus, and a bus that sometimes lied.</p>
-      <dl class="sheet"><div><dt>SERVOS</dt><dd>6× Feetech ST3215, daisy-chained</dd></div><div><dt>CONTROL</dt><dd>Python, 3 threads at 50 Hz: read, control, record</dd></div><div><dt>MODE</dt><dd>Grab the arm, move it, play it back</dd></div><div><dt>DEBUG</dt><dd>Intermittent bus faults chased at protocol level</dd></div></dl>
+      <span class="tag">HARDWARE · 2026</span><h4>LeRobot 6-DOF arm: teach and replay</h4><p class="hk">No microcontroller. Six servos on one serial bus, and a bus that sometimes lied.</p>
+      <details class="spec"><summary>Specs</summary><dl class="sheet"><div><dt>SERVOS</dt><dd>6× Feetech ST3215, daisy-chained</dd></div><div><dt>CONTROL</dt><dd>Python, 3 threads at 50 Hz: read, control, record</dd></div><div><dt>MODE</dt><dd>Grab the arm, move it, play it back</dd></div><div><dt>DEBUG</dt><dd>Intermittent bus faults chased at protocol level</dd></div></dl></details>
       <div class="ft"><a class="alink" href="https://github.com/GauthamCodes/LeRobot-ST3215-Controller">Repository ↗</a></div></div></article>
     <article class="sc rv"><div class="im"><img src="/media/v3/amr-fleet.jpg" alt="Two AMRs in a Gazebo warehouse above their shared SLAM map with both planned paths" loading="lazy" style="object-position:center 30%"></div><div class="bd">
-      <span class="tag">05 · MULTI-ROBOT · 2026</span><h4>AMR fleet navigation</h4><p class="hk">Two autonomous robots, one warehouse, and a referee for every conflict.</p>
-      <dl class="sheet"><div><dt>STACK</dt><dd>ROS 2 Jazzy, Gazebo Harmonic, Nav2, slam_toolbox</dd></div><div><dt>MAPPING</dt><dd>Two SLAM maps merged into one; 44% of updates deferred as redundant</dd></div><div><dt>CONFLICTS</dt><dd>Arbiter predicts the clash at a 3 m gap and holds one robot back</dd></div><div><dt>SAFETY</dt><dd>Fail-closed stop, 8.5 ms sensor to command</dd></div><div><dt>TESTS</dt><dd>241 unit tests, 82 evidence artifacts</dd></div></dl>
+      <span class="tag">MULTI-ROBOT · 2026</span><h4>AMR fleet navigation</h4><p class="hk">Two autonomous robots, one warehouse, and a referee for every conflict.</p>
+      <details class="spec"><summary>Specs</summary><dl class="sheet"><div><dt>STACK</dt><dd>ROS 2 Jazzy, Gazebo Harmonic, Nav2, slam_toolbox</dd></div><div><dt>MAPPING</dt><dd>Two SLAM maps merged into one; 44% of updates deferred as redundant</dd></div><div><dt>CONFLICTS</dt><dd>Arbiter predicts the clash at a 3 m gap and holds one robot back</dd></div><div><dt>SAFETY</dt><dd>Fail-closed stop, 8.5 ms sensor to command</dd></div><div><dt>TESTS</dt><dd>241 unit tests, 82 evidence artifacts</dd></div></dl></details>
       <div class="ft"><a class="alink" href="https://github.com/GauthamCodes/amr-fleet-nav">Repository ↗</a><a class="alink" href="https://www.linkedin.com/feed/update/urn:li:activity:7498250756907483136/">Build story on LinkedIn ↗</a></div></div></article>
     <article class="sc rv"><div class="im"><img src="/media/v3/uav.jpg" alt="Streamlit 3D airspace dashboard with a conflict marker" loading="lazy"></div><div class="bd">
-      <span class="tag">06 · AERIAL · 2025</span><h4>UAV strategic deconfliction</h4><p class="hk">"Is this mission safe to fly?" answered in continuous time, with no missed near-miss.</p>
-      <dl class="sheet"><div><dt>MATH</dt><dd>Closed-form CPA, solved as a quadratic, not sampled</dd></div><div><dt>WHY EXACT</dt><dd>A 1 s time step can miss a 0.5 s near-miss</dd></div><div><dt>RESOLVER</dt><dd>Searches minimal departure delays</dd></div><div><dt>INTERFACES</dt><dd>Streamlit 3D, FastAPI, CLI</dd></div></dl>
+      <span class="tag">AERIAL · 2025</span><h4>UAV strategic deconfliction</h4><p class="hk">"Is this mission safe to fly?" answered in continuous time, with no missed near-miss.</p>
+      <details class="spec"><summary>Specs</summary><dl class="sheet"><div><dt>MATH</dt><dd>Closed-form CPA, solved as a quadratic, not sampled</dd></div><div><dt>WHY EXACT</dt><dd>A 1 s time step can miss a 0.5 s near-miss</dd></div><div><dt>RESOLVER</dt><dd>Searches minimal departure delays</dd></div><div><dt>INTERFACES</dt><dd>Streamlit 3D, FastAPI, CLI</dd></div></dl></details>
       <div class="ft"><a class="alink" href="https://github.com/GauthamCodes/UAV-Strategic-Deconfliction-in-Shared-Airspace-">Repository ↗</a></div></div></article>
     <article class="sc rv"><div class="im"><img src="/media/v3/turtlebot.jpg" alt="TurtleBot3 in Gazebo detecting a red ball with Nav2 output in a terminal" loading="lazy"></div><div class="bd">
-      <span class="tag">07 · PERCEPTION · 2025</span><h4>TurtleBot3 red-ball tracker</h4><p class="hk">Find the red ball. Then actually drive to it.</p>
-      <dl class="sheet"><div><dt>DETECTION</dt><dd>HSV masking, centroid and area → bearing, distance</dd></div><div><dt>BEHAVIOR</dt><dd>Search → detect → Nav2 goal → drive</dd></div><div><dt>LOOP</dt><dd>Closed-loop visual servoing</dd></div></dl>
+      <span class="tag">PERCEPTION · 2025</span><h4>TurtleBot3 red-ball tracker</h4><p class="hk">Find the red ball. Then actually drive to it.</p>
+      <details class="spec"><summary>Specs</summary><dl class="sheet"><div><dt>DETECTION</dt><dd>HSV masking, centroid and area → bearing, distance</dd></div><div><dt>BEHAVIOR</dt><dd>Search → detect → Nav2 goal → drive</dd></div><div><dt>LOOP</dt><dd>Closed-loop visual servoing</dd></div></dl></details>
       <div class="ft"><a class="alink" href="https://github.com/GauthamCodes/red_ball_nav">Repository ↗</a></div></div></article>
     <article class="sc rv"><div class="im"><div class="ph">
       <svg viewBox="0 0 320 180" width="100%" height="100%" role="img" aria-label="Supervisor routing six agents through three gates"><circle cx="160" cy="40" r="18" fill="var(--accent)"/><text x="160" y="44" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9" fill="#111">SUP</text><g stroke="var(--ink3)"><path d="M160 58 L40 110M160 58 L88 110M160 58 L136 110M160 58 L184 110M160 58 L232 110M160 58 L280 110"/></g><g fill="var(--card)" stroke="var(--line)"><rect x="26" y="110" width="28" height="22" rx="5"/><rect x="74" y="110" width="28" height="22" rx="5"/><rect x="122" y="110" width="28" height="22" rx="5"/><rect x="170" y="110" width="28" height="22" rx="5"/><rect x="218" y="110" width="28" height="22" rx="5"/><rect x="266" y="110" width="28" height="22" rx="5"/></g><g fill="var(--cyan)"><rect x="110" y="152" width="22" height="6" rx="3"/><rect x="149" y="152" width="22" height="6" rx="3"/><rect x="188" y="152" width="22" height="6" rx="3"/></g></svg></div></div><div class="bd">
-      <span class="tag">08 · AI AGENTS · 2026</span><h4>AI accounts-payable agent</h4><p class="hk">Six agents, three safety gates, seven passing tests.</p>
-      <dl class="sheet"><div><dt>PATTERN</dt><dd>LangGraph supervisor routing six agents</dd></div><div><dt>SAFETY</dt><dd>Three hard gates before money moves</dd></div><div><dt>API</dt><dd>FastAPI endpoint for the whole pipeline</dd></div><div><dt>TESTS</dt><dd>7/7 end-to-end pytest</dd></div></dl>
+      <span class="tag">AI AGENTS · 2026</span><h4>AI accounts-payable agent</h4><p class="hk">Six agents, three safety gates, seven passing tests.</p>
+      <details class="spec"><summary>Specs</summary><dl class="sheet"><div><dt>PATTERN</dt><dd>LangGraph supervisor routing six agents</dd></div><div><dt>SAFETY</dt><dd>Three hard gates before money moves</dd></div><div><dt>API</dt><dd>FastAPI endpoint for the whole pipeline</dd></div><div><dt>TESTS</dt><dd>7/7 end-to-end pytest</dd></div></dl></details>
       <div class="ft"><a class="alink" href="https://github.com/GauthamCodes/ai-ap-employee">Repository ↗</a></div></div></article>
     <article class="sc rv"><div class="im"><img src="/media/v3/didac-split.jpg" alt="Gautham at Booth B5 beside the FR3, and the same scene as filmed by the robot" loading="lazy" style="object-position:center 35%"></div><div class="bd">
-      <span class="tag">09 · EVENT TECH · 2026</span><h4>FR3 cinematic booth at DIDAC India</h4><p class="hk">An industrial arm as camera operator, and a goodie that lands in each visitor's WhatsApp.</p>
-      <dl class="sheet"><div><dt>FLOW</dt><dd>Kiosk sign-up → token → pick a robot motion</dd></div><div><dt>OUTPUT</dt><dd>Branded clip sent to WhatsApp afterwards</dd></div><div><dt>WHY KIOSK</dt><dd>Visitors had little or no internet at the stall</dd></div><div><dt>REACH</dt><dd>200+ visitors filmed in the first two days</dd></div><div><dt>WHERE</dt><dd>Agile Robots, Booth B5, BIEC Bengaluru</dd></div></dl>
+      <span class="tag">EVENT TECH · 2026</span><h4>FR3 cinematic booth at DIDAC India</h4><p class="hk">An industrial arm as camera operator, and a goodie that lands in each visitor's WhatsApp.</p>
+      <details class="spec"><summary>Specs</summary><dl class="sheet"><div><dt>FLOW</dt><dd>Kiosk sign-up → token → pick a robot motion</dd></div><div><dt>OUTPUT</dt><dd>Branded clip sent to WhatsApp afterwards</dd></div><div><dt>WHY KIOSK</dt><dd>Visitors had little or no internet at the stall</dd></div><div><dt>REACH</dt><dd>200+ visitors filmed in the first two days</dd></div><div><dt>WHERE</dt><dd>Agile Robots, Booth B5, BIEC Bengaluru</dd></div></dl></details>
       <div class="ft"><a class="alink" href="https://www.linkedin.com/feed/update/urn:li:activity:7531754346741399552/">See it on LinkedIn ↗</a></div></div></article>
   </div>
 </section>
 
-<style>
-.arch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
-.ar{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
-.ar img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.ar div{padding:14px 16px}
-.ar small{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--ink3)}
-.ar h5{margin:4px 0 6px;font-size:16px;line-height:1.3}
-.ar p{margin:0;color:var(--ink2);font-size:13.5px}
-.ttdw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:8px}
-.tt{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--bg2)}
-.tt b{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--accent);margin-bottom:8px}
-.tt p{margin:0;color:var(--ink2);font-size:14.5px}
-</style>
+
+
 <section class="wrap" style="padding-top:64px" id="archive" aria-label="Earlier builds">
-  <h3 style="font-size:24px;margin:0 0 6px;letter-spacing:-0.015em">Where it started: earlier builds</h3>
+  <details class="fold"><summary>Earlier builds, and what broke along the way</summary><h3 style="font-size:24px;margin:8px 0 6px;letter-spacing:-0.015em">Where it started: earlier builds</h3>
   <p style="color:var(--ink2);margin:0 0 20px">Semester projects and prototypes from 2024–25, each one a layer of the stack I learned the hard way.</p>
   <p class="hint">SWIPE <b>→</b></p>
   <div class="arch">
@@ -659,27 +726,77 @@ code{font-family:var(--mono);font-size:.9em;background:var(--card2);padding:1px 
 
   <h3 style="font-size:24px;margin:56px 0 6px;letter-spacing:-0.015em">Things that didn't work (at first)</h3>
   <p style="color:var(--ink2);margin:0 0 20px">The failures taught me more than the demos did.</p>
+  <p class="hint">SWIPE <b>→</b></p>
   <div class="ttdw">
     <div class="tt"><b>THE TOPICS DISAPPEARED</b><p>After moving to ROS 2 Jazzy and Gazebo Harmonic, <code>ros2 topic list</code> returned nothing. The fix was a bridge I hadn't built.</p></div>
     <div class="tt"><b>THE MODEL DETECTED NOTHING</b><p>TFLite inference was silently wrong until I matched the model's real contract: grayscale, 96×96, INT8, softmax.</p></div>
     <div class="tt"><b>THE BUS LIED</b><p>Six daisy-chained servos, intermittent faults, no microcontroller to blame. Debugging happened at protocol level.</p></div>
     <div class="tt"><b>ONE ARDUINO WASN'T ENOUGH</b><p>The bionic hand browned out under full load. The fix wasn't code: smaller servos, split across two boards.</p></div>
   </div>
+</details></section>
+
+
+
+<section class="wrap sec" id="experience">
+  <p class="eyebrow">Experience</p>
+  <h2 class="h2">Where I've worked</h2>
+  <p class="lede">From embedded firmware to mission planning to industrial arms. Each role moved me a layer further up the stack.</p>
+  <div class="tl" data-fill><i class="fill" aria-hidden="true"></i>
+    <div class="job cur"><div class="rv jcard"><div class="jb">
+      <div class="when">OCT 2026 – PRESENT · MANYATA TECH PARK, BENGALURU</div>
+      <h3>Technical Intern</h3><div class="org wm"><span class="wmk wmk-agile"><img src="/media/v3/w-agile.png" alt="Agile Robots" width="104" height="16"></span><span class="wmt">Agile Robots SE</span></div>
+      <p class="t cl">Bringing up the Franka Research 3 arm in simulation. For the company's DIDAC India 2026 stand (Booth B5) I built the FR3 cinematic photo and video booth with kiosk sign-up and WhatsApp delivery, and worked on the Franka GELLO Duo teleoperation demo.</p>
+      <div class="chips"><span class="chip">Franka FR3</span><span class="chip">FCI</span><span class="chip">Simulation</span><span class="chip">GELLO Duo</span><span class="chip">Event automation</span></div>
+      <p style="margin:14px 0 0;display:flex;gap:18px;flex-wrap:wrap"><a class="alink" href="https://www.linkedin.com/feed/update/urn:li:activity:7531754346741399552/">LinkedIn post ↗</a></p>
+    </div><div class="ji"><img src="/media/v3/didac-split.jpg" alt="Gautham with the FR3 at the Agile Robots booth, DIDAC India 2026" loading="lazy" style="object-position:center 30%"></div></div></div>
+    <div class="job"><div class="rv jcard"><div class="jb">
+      <div class="when">SEP – NOV 2026 · BENGALURU</div>
+      <h3>Deployment Intern</h3><div class="org wm"><span class="wmk wmk-anscer"><img src="/media/v3/w-anscer.png" alt="ANSCER Robotics" width="83" height="22"></span><span class="wmt">ANSCER Robotics</span></div>
+      <p class="t cl">Tested the AR1250 autonomous mobile robot (ROS 1 on Jetson, Ubuntu 20.04), catching issues before they reached a customer site, and joined a senior on a site visit. Built a business-facing Node-RED dashboard on top of the fleet management system.</p>
+      <div class="chips"><span class="chip">AMR</span><span class="chip">ROS 1</span><span class="chip">Jetson</span><span class="chip">Node-RED</span><span class="chip">Fleet management</span><span class="chip">Robot testing</span></div>
+      <p style="margin:14px 0 0;display:flex;gap:18px;flex-wrap:wrap"><a class="alink" href="https://www.linkedin.com/feed/update/urn:li:activity:7522509835628736513/">LinkedIn post ↗</a></p>
+    </div><div class="ji"><img src="/media/v3/anscer-amr.jpg" alt="Gautham beside an ANSCER autonomous mobile robot in the warehouse" loading="lazy" style="object-position:center 35%"></div></div></div>
+    <div class="job"><div class="rv jcard"><div class="jb">
+      <div class="when">JUL – AUG 2025 · OLD AIRPORT ROAD, BENGALURU</div>
+      <h3>Summer Intern, Mission Planning &amp; Operations</h3><div class="org"><img src="/media/v3/s-isro.png" alt="" width="32" height="32">ISRO, U R Rao Satellite Centre</div>
+      <p class="t cl">Under Mr. M. Srikanth, built a Python / Pygame simulator comparing path planners for "dark factory" logistics: a 30×30 grid, three robots, static and moving obstacles, space-time reservation tables. A* reached goals ~5× faster than Dijkstra by exploring far fewer nodes.</p>
+      <div class="chips"><span class="chip">Multi-robot planning</span><span class="chip">A* / Dijkstra / BFS</span><span class="chip">Python</span></div>
+      <p style="margin:14px 0 0;display:flex;gap:18px;flex-wrap:wrap"><a class="alink" href="#isro">Case study</a><a class="alink" href="https://www.linkedin.com/posts/gautham-anil-452ab6334_isro-ursc-internshipexperience-ugcPost-7368323474819399680-xlzI/">LinkedIn post ↗</a></p>
+    </div><div class="ji"><img src="/media/v3/x-ursc.jpg" alt="Main gate of U R Rao Satellite Centre" loading="lazy"></div></div></div>
+    <div class="job"><div class="rv jcard"><div class="jb">
+      <div class="when">MAR – APR 2025 · AMRITAPURI, KERALA</div>
+      <h3>Robotics Simulation Intern</h3><div class="org"><img src="/media/v3/s-hut.png" alt="" width="32" height="32">Hut Labs</div>
+      <p class="t cl">A pick-and-place ramp robot in ROS 2 and Gazebo, built by seven interns across two teams: the base climbs a ramp, grabs fruit at the top and throws it back down. My part was the manipulator. Published at IEEE ICRM 2025, and it grew into the COCO robot. Mentor: Dr. Rajesh Kannan Megalingam.</p>
+      <div class="chips"><span class="chip">ROS 2</span><span class="chip">Gazebo</span><span class="chip">URDF</span><span class="chip">IEEE publication</span></div>
+      <p style="margin:14px 0 0;display:flex;gap:18px;flex-wrap:wrap"><a class="alink" href="#coco">Case study</a><a class="alink" href="https://www.linkedin.com/posts/gautham-anil-452ab6334_during-the-short-break-in-march-2025-ugcPost-7354140335809142784-02Me/">LinkedIn post ↗</a></p>
+    </div><div class="ji"><img src="/media/v3/coco.jpg" alt="Pick-and-place ramp platform in Gazebo" loading="lazy"></div></div></div>
+    <div class="job"><div class="rv jcard"><div class="jb">
+      <div class="when">JAN – FEB 2025 · KOZHIKODE, KERALA</div>
+      <h3>Embedded Systems Intern</h3><div class="org"><img src="/media/v3/s-evolve.png" alt="" width="32" height="32">Evolve Robotics LLP</div>
+      <p class="t cl">Firmware for Arduino and PIC16F877A microcontrollers in Embedded C, interfacing ultrasonic, IR, IMU and Bluetooth sensors, simulated and debugged in MPLAB before touching hardware.</p>
+      <div class="chips"><span class="chip">Arduino</span><span class="chip">PIC16F877A</span><span class="chip">Sensor integration</span><span class="chip">MPLAB</span></div>
+      <p style="margin:14px 0 0"><a class="alink" href="https://www.linkedin.com/posts/gautham-anil-452ab6334_embeddedsystems-internshipexperience-arduino-ugcPost-7295862139905331200-Heek/">LinkedIn post ↗</a></p>
+    </div><div class="ji"><img src="/media/v3/x-evolve.jpg" alt="Firmware bench with a board and breadboard" loading="lazy"></div></div></div>
+  </div>
 </section>
 
-<style>
-.bench{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;grid-auto-flow:dense;gap:14px}
-.bench figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card);position:relative}
-.bench figure.w{grid-column:span 2}.bench figure.t{grid-row:span 2}@media(min-width:641px){.bench figure.v{grid-column:span 3;grid-row:span 2}}@media(max-width:640px){.bench figure.v{grid-column:span 1;grid-row:span 2}}a.chip{text-decoration:none}.sc .ft{display:flex;gap:18px;flex-wrap:wrap}a.chip:hover{border-color:var(--accent);color:var(--ink)}
-.bench img,.bench video{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
-.bench figure:hover img{transform:scale(1.05)}
-.bench figcaption{position:absolute;left:10px;bottom:10px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:#fff;background:rgba(0,0,0,.62);padding:5px 9px;border-radius:7px;max-width:calc(100% - 20px)}
-@media (max-width:860px){.bench{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px;gap:10px}.bench figcaption{font-size:9px;left:8px;bottom:8px}}
-</style>
+
+
+<section class="wrap" style="padding-top:24px" id="publication" aria-label="Publication">
+  <div class="pub">
+    <div class="ic">IEEE</div>
+    <div><span class="tag">PUBLICATION · ICRM 2025 · XPLORE &amp; SCOPUS</span><h3>Published at IEEE ICRM 2025</h3><p>A reproducible ROS 2 differential-drive and 3-DOF arm test platform. Peer-reviewed paper from the Hut Labs simulation work that became the COCO robot. Published January 2026.</p></div>
+    <a class="btn" href="https://ieeexplore.ieee.org/document/11349105">Read on IEEE Xplore ↗</a>
+  </div>
+</section>
+
+
+
 <section class="wrap sec" id="workbench">
   <p class="eyebrow">From the workbench</p>
   <h2 class="h2">The unglamorous part, which is most of it</h2>
   <p class="lede">CAD revisions, stress tests, dashboards, terminals and wiring. This is what the work looks like before the demo video.</p>
+  <details class="fold"><summary>Open the workbench</summary><p class="hint">SWIPE <b>→</b></p>
   <div class="bench">
     <figure><img src="/media/v3/paamb-fea.jpg" alt="Static stress FEA on a PAAMB part" loading="lazy"><figcaption>PAAMB · FEA RE-RUN UNTIL FoS &gt; 2.6</figcaption></figure>
     <figure><img src="/media/v3/a-hand-cad.jpg" alt="Fusion 360 model of the bionic hand" loading="lazy"><figcaption>BIONIC HAND · FUSION 360</figcaption></figure>
@@ -689,189 +806,99 @@ code{font-family:var(--mono);font-size:.9em;background:var(--card2);padding:1px 
     <figure><img src="/media/v3/a-joy.jpg" alt="joyRobot electronics" loading="lazy"><figcaption>JOYROBOT · ELECTRONICS</figcaption></figure>
     <figure class="w"><img src="/media/v3/turtlebot.jpg" alt="TurtleBot3 red ball tracking" loading="lazy"><figcaption>TURTLEBOT3 · DETECT → NAV2</figcaption></figure>
     <figure class="t"><img src="/media/v3/a-poster.jpg" alt="Arduino workshop poster" loading="lazy"><figcaption>OUTREACH · WORKSHOP POSTER</figcaption></figure>
-    <figure class="w v"><video src="/media/v3/paamb-demo.webm" poster="/media/v3/paamb-demo-poster.jpg" muted loop playsinline controls preload="none"></video><figcaption>PAAMB · GAIT DEMO</figcaption></figure>
+    <figure class="w v"><video src="/media/v3/paamb-demo.webm" poster="/media/v3/paamb-demo-poster.jpg" muted loop playsinline controls preload="none" style="background:#111 url(/media/v3/paamb-demo-poster.jpg) center/cover no-repeat;"></video><figcaption>PAAMB · GAIT DEMO</figcaption></figure>
   </div>
-</section>
+</details></section>
 
-<style>
-.tl{position:relative;margin-top:8px}
-.tl::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--accent),var(--line) 30%)}
-.job{position:relative;padding:0 0 40px 46px}
-.job::before{content:"";position:absolute;left:4px;top:7px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--ink3)}
-.tl > .fill{left:10px}
-.job::before{transition:all .35s ease;z-index:2}
-.job.on::before{border-color:var(--accent);background:var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 22%,transparent)}
-.job.cur::before{border-color:var(--accent);background:var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 22%,transparent)}
-.jcard{border:1px solid var(--line);border-radius:20px;background:var(--card);overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 260px}
-.jcard.noimg{grid-template-columns:1fr}
-.jcard .jb{padding:24px 26px}
-.jcard .ji{background:var(--card2);min-height:180px}
-.jcard .ji img{width:100%;height:100%;object-fit:cover}
-.when{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--ink3)}
-.job h3{margin:6px 0 2px;font-size:21px;letter-spacing:-0.01em;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.org{color:var(--ink2);font-size:15.5px;margin:0 0 10px;display:flex;align-items:center;gap:10px}
-.org img{width:28px;height:28px;object-fit:contain;border-radius:6px;background:#fff;padding:2px}
-.job p.t{margin:0 0 12px;color:var(--ink2);font-size:15px}
-.org .mono{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:6px;background:var(--ink);color:var(--bg);font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.02em;flex-shrink:0}
-.jcard .ill{display:grid;place-items:stretch;border-left:1px solid var(--line)}
-@media (max-width:760px){.jcard{grid-template-columns:1fr}.jcard .ji{height:180px;order:-1}.jcard .ill{border-left:0;border-bottom:1px solid var(--line)}.jcard .jb{padding:20px}}
-</style>
-<section class="wrap sec" id="experience">
-  <p class="eyebrow">03 · Experience</p>
-  <h2 class="h2">Where I've worked</h2>
-  <p class="lede">From embedded firmware to mission planning to industrial arms. Each role moved me a layer further up the stack.</p>
-  <div class="tl" data-fill><i class="fill" aria-hidden="true"></i>
-    <div class="job cur"><div class="rv jcard"><div class="jb">
-      <div class="when">OCT 2026 – PRESENT · MANYATA TECH PARK, BENGALURU</div>
-      <h3>Technical Intern</h3><div class="org"><img src="/media/v3/l-agile.png" alt="">Agile Robots SE</div>
-      <p class="t">Bringing up the Franka Research 3 arm in simulation. For the company's DIDAC India 2026 stand (Booth B5) I built the FR3 cinematic photo and video booth with kiosk sign-up and WhatsApp delivery, and worked on the Franka GELLO Duo teleoperation demo.</p>
-      <div class="chips"><span class="chip">Franka FR3</span><span class="chip">FCI</span><span class="chip">Simulation</span><span class="chip">GELLO Duo</span><span class="chip">Event automation</span></div>
-      <p style="margin:14px 0 0;display:flex;gap:18px;flex-wrap:wrap"><a class="alink" href="https://www.linkedin.com/feed/update/urn:li:activity:7531754346741399552/">LinkedIn post ↗</a></p>
-    </div><div class="ji"><img src="/media/v3/didac-split.jpg" alt="Gautham with the FR3 at the Agile Robots booth, DIDAC India 2026" loading="lazy" style="object-position:center 30%"></div></div></div>
-    <div class="job"><div class="rv jcard"><div class="jb">
-      <div class="when">SEP – NOV 2026 · BENGALURU</div>
-      <h3>Deployment Intern</h3><div class="org"><img src="/media/v3/l-anscer.png" alt="">ANSCER Robotics</div>
-      <p class="t">Tested the AR1250 autonomous mobile robot (ROS 1 on Jetson, Ubuntu 20.04), catching issues before they reached a customer site, and joined a senior on a site visit. Built a business-facing Node-RED dashboard on top of the fleet management system.</p>
-      <div class="chips"><span class="chip">AMR</span><span class="chip">ROS 1</span><span class="chip">Jetson</span><span class="chip">Node-RED</span><span class="chip">Fleet management</span><span class="chip">Robot testing</span></div>
-      <p style="margin:14px 0 0;display:flex;gap:18px;flex-wrap:wrap"><a class="alink" href="https://www.linkedin.com/feed/update/urn:li:activity:7522509835628736513/">LinkedIn post ↗</a></p>
-    </div><div class="ji"><img src="/media/v3/anscer-amr.jpg" alt="Gautham beside an ANSCER autonomous mobile robot in the warehouse" loading="lazy" style="object-position:center 35%"></div></div></div>
-    <div class="job"><div class="rv jcard"><div class="jb">
-      <div class="when">JUL – AUG 2025 · OLD AIRPORT ROAD, BENGALURU</div>
-      <h3>Summer Intern, Mission Planning &amp; Operations</h3><div class="org"><img src="/media/v3/l-isro.png" alt="">ISRO, U R Rao Satellite Centre</div>
-      <p class="t">Under Mr. M. Srikanth, built a Python / Pygame simulator comparing path planners for "dark factory" logistics: a 30×30 grid, three robots, static and moving obstacles, space-time reservation tables. A* reached goals ~5× faster than Dijkstra by exploring far fewer nodes.</p>
-      <div class="chips"><span class="chip">Multi-robot planning</span><span class="chip">A* / Dijkstra / BFS</span><span class="chip">Python</span></div>
-      <p style="margin:14px 0 0;display:flex;gap:18px;flex-wrap:wrap"><a class="alink" href="#isro">Case study</a><a class="alink" href="https://www.linkedin.com/posts/gautham-anil-452ab6334_isro-ursc-internshipexperience-ugcPost-7368323474819399680-xlzI/">LinkedIn post ↗</a></p>
-    </div><div class="ji"><img src="/media/v3/x-ursc.jpg" alt="Main gate of U R Rao Satellite Centre" loading="lazy"></div></div></div>
-    <div class="job"><div class="rv jcard"><div class="jb">
-      <div class="when">MAR – APR 2025 · AMRITAPURI, KERALA</div>
-      <h3>Robotics Simulation Intern</h3><div class="org"><img src="/media/v3/l-hut.png" alt="">Hut Labs</div>
-      <p class="t">A pick-and-place ramp robot in ROS 2 and Gazebo, built by seven interns across two teams: the base climbs a ramp, grabs fruit at the top and throws it back down. My part was the manipulator. Published at IEEE ICRM 2025, and it grew into the COCO robot. Mentor: Dr. Rajesh Kannan Megalingam.</p>
-      <div class="chips"><span class="chip">ROS 2</span><span class="chip">Gazebo</span><span class="chip">URDF</span><span class="chip">IEEE publication</span></div>
-      <p style="margin:14px 0 0;display:flex;gap:18px;flex-wrap:wrap"><a class="alink" href="#coco">Case study</a><a class="alink" href="https://www.linkedin.com/posts/gautham-anil-452ab6334_during-the-short-break-in-march-2025-ugcPost-7354140335809142784-02Me/">LinkedIn post ↗</a></p>
-    </div><div class="ji"><img src="/media/v3/coco.jpg" alt="Pick-and-place ramp platform in Gazebo" loading="lazy"></div></div></div>
-    <div class="job"><div class="rv jcard"><div class="jb">
-      <div class="when">JAN – FEB 2025 · KOZHIKODE, KERALA</div>
-      <h3>Embedded Systems Intern</h3><div class="org"><img src="/media/v3/l-evolve.png" alt="">Evolve Robotics LLP</div>
-      <p class="t">Firmware for Arduino and PIC16F877A microcontrollers in Embedded C, interfacing ultrasonic, IR, IMU and Bluetooth sensors, simulated and debugged in MPLAB before touching hardware.</p>
-      <div class="chips"><span class="chip">Arduino</span><span class="chip">PIC16F877A</span><span class="chip">Sensor integration</span><span class="chip">MPLAB</span></div>
-      <p style="margin:14px 0 0"><a class="alink" href="https://www.linkedin.com/posts/gautham-anil-452ab6334_embeddedsystems-internshipexperience-arduino-ugcPost-7295862139905331200-Heek/">LinkedIn post ↗</a></p>
-    </div><div class="ji"><img src="/media/v3/x-evolve.jpg" alt="Firmware bench with a board and breadboard" loading="lazy"></div></div></div>
+
+
+<section class="wrap sec" id="about">
+  <p class="eyebrow">About</p>
+  <div class="about">
+    <div>
+      <h2 class="h2">I got into robotics through things that didn't behave the way I expected.</h2>
+      <p>A simulated rover became a <strong>published test platform</strong>. A final-year project became a <strong>snake robot with seven joints and three gaits</strong>. An internship at <strong>ISRO</strong> turned "shortest path" into a negotiation between robots. Now I'm working with industrial arms at <strong>Agile Robots</strong>.</p>
+      <p class="cl">Most of my work sits in the messy middle, where a URDF meets a real motor and a control loop meets a serial-bus fault.</p>
+      <div class="facts">
+        <span>▸ B.TECH AUTOMATION &amp; ROBOTICS · AMRITA VISHWA VIDYAPEETHAM · 2026</span>
+        <span>▸ BASED IN BENGALURU · BUILDING WITH FRANKA ARMS AT AGILE ROBOTS</span>
+        <span>▸ OUTREACH: LED AN ARDUINO WORKSHOP FOR ~50 SCHOOL STUDENTS</span>
+      </div>
+    </div>
+    <figure class="photo" style="margin:0"><img src="/media/v3/me.jpg" alt="Portrait of Gautham Anil" loading="lazy"></figure>
   </div>
-</section>
 
-<style>
-.pub{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;border:1px solid var(--line);border-radius:22px;padding:28px;background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 10%,var(--card)),var(--card) 55%)}
-.pub .ic{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-family:var(--mono);font-weight:700;font-size:13px}
-.pub h3{margin:6px 0 4px;font-size:20px;letter-spacing:-0.01em}
-.pub p{margin:0;color:var(--ink2);font-size:15px}
-.btn{display:inline-block;text-decoration:none;padding:12px 20px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600;font-size:14.5px;white-space:nowrap}
-@media (max-width:720px){.pub{grid-template-columns:1fr}}
-</style>
-<section class="wrap" style="padding-top:24px" id="publication" aria-label="Publication">
-  <div class="pub">
-    <div class="ic">IEEE</div>
-    <div><span class="tag">PUBLICATION · ICRM 2025 · XPLORE &amp; SCOPUS</span><h3>Published at IEEE ICRM 2025</h3><p>A reproducible ROS 2 differential-drive and 3-DOF arm test platform. Peer-reviewed paper from the Hut Labs simulation work that became the COCO robot. Published January 2026.</p></div>
-    <a class="btn" href="https://ieeexplore.ieee.org/document/11349105">Read on IEEE Xplore ↗</a>
-  </div>
-</section>
-
-<style>
-.repos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
-.repo{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:22px;display:flex;flex-direction:column;gap:10px}
-.repo h4{margin:0;font-family:var(--mono);font-size:14px;font-weight:600;word-break:break-all}
-.repo .m{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--ink3)}
-.repo p{margin:0;color:var(--ink2);font-size:14.5px}
-.tree{font-family:var(--mono);font-size:12.5px;line-height:1.75;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink3);white-space:pre;overflow-x:auto}
-.tree b{color:var(--ink);font-weight:500}
-.tree i{color:var(--accent);font-style:normal}
-</style>
-<section class="wrap sec" id="code">
-  <p class="eyebrow">04 · Code</p>
-  <h2 class="h2">Repositories, explained</h2>
-  <p class="lede">The repos behind the work, with a map of where the interesting parts live.</p>
   <p class="hint">SWIPE <b>→</b></p>
-  <div class="repos">
-    <div class="repo"><h4>amr-fleet-nav</h4><span class="m">PYTHON + C++ · 9 ROS 2 PACKAGES · 241 TESTS</span><p>Cooperative two-robot fleet: shared map, payload-aware motion, an arbiter and a fail-closed safety stop.</p>
-<div class="tree"><b>fleet config YAML</b>  <i>← every robot difference</i>
-map merge · payload smoother
-<b>arbiter</b>  <i>← yields only when local fails</i>
-<b>results/</b>  <i>← 82 evidence artifacts</i></div><a class="alink" href="https://github.com/GauthamCodes/amr-fleet-nav">View on GitHub ↗</a></div>
-    <div class="repo"><h4>coco-robot-jazzy-2.0</h4><span class="m">PYTHON · ROS 2 JAZZY · NAV2 · MOVEIT 2</span><p>COCO 2.0: pick a colour on your phone, and the robot finds, grasps and brings back that cylinder.</p>
-<div class="tree"><b>mission executive</b> <i>← 19 explicit states</i>
-perception · IK · Nav2
-<b>PPO ramp policy</b>  <i>← 10/10 on 18° and 24°</i>
-<b>fetch matrix</b>  <i>← 19/20 runs</i></div><a class="alink" href="https://github.com/GauthamCodes/coco-robot-jazzy-2.0">View on GitHub ↗</a></div>
-    <div class="repo"><h4>coco-robot-ros2</h4><span class="m">PYTHON · 2 ROS 2 PACKAGES · 67 FILES</span><p>Two ROS 2 packages behind the IEEE ICRM 2025 paper.</p>
-<div class="tree"><b>gazebo_models/</b>     <i>← robot + worlds</i>
-  <b>urdf/</b>           <i>← from CAD meshes</i>
-  meshes/  launch/
-<b>custom_teleop/</b>     <i>← base + arm teleop</i>
-README.md</div><a class="alink" href="https://github.com/GauthamCodes/coco-robot-ros2">View on GitHub ↗</a></div>
-    <div class="repo"><h4>PAAMB-Bioinspired-Robotic-Snake</h4><span class="m">C++ FIRMWARE + PYTHON · 52 FILES</span><p>The whole snake in one repo: firmware, dashboard, model, STLs.</p>
-<div class="tree"><b>paamb_motor/</b>      <i>← gait firmware</i>
-paamb_sensor/  paamb_cam/
-<b>dashboard_app.py</b>  <i>← Flask + TFLite</i>
-<b>model.tflite</b>      <i>← deployed detector</i>
-design/  <b>secrets.h.example</b></div><a class="alink" href="https://github.com/GauthamCodes/PAAMB-Bioinspired-Robotic-Snake-for-Pipeline-Surveillance">View on GitHub ↗</a></div>
-    <div class="repo"><h4>LeRobot-ST3215-Controller</h4><span class="m">PYTHON · SERIAL-BUS SDK · 31 FILES</span><p>Teach-and-replay over a serial-bus servo protocol.</p>
-<div class="tree"><b>scripts/teach_replay.py</b> <i>← 3 threads @ 50 Hz</i>
-scripts/realtime_feedback.py
-<b>scservo_sdk/</b>  <i>← ST3215 protocol</i>
-<b>docs/TROUBLESHOOTING.md</b> <i>← bus faults</i></div><a class="alink" href="https://github.com/GauthamCodes/LeRobot-ST3215-Controller">View on GitHub ↗</a></div>
-    <div class="repo"><h4>red_ball_nav</h4><span class="m">PYTHON · 1 ROS 2 PACKAGE · 17 FILES</span><p>One node that finds a red ball and drives to it.</p>
-<div class="tree"><b>color_search_node.py</b> <i>← HSV → Nav2 goal</i>
-red_ball.sdf
-launch/  <i>← node_only + full</i>
-package.xml  setup.py</div><a class="alink" href="https://github.com/GauthamCodes/red_ball_nav">View on GitHub ↗</a></div>
-    <div class="repo"><h4>ai-ap-employee</h4><span class="m">PYTHON · LANGGRAPH · 44 FILES</span><p>A supervisor / worker pipeline with safety gates before payment.</p>
-<div class="tree"><b>agents/supervisor.py</b> <i>← orchestrator</i>
-agents/ingestion · matching · accounting
-<b>agents/approval.py</b>  <i>← 3 safety gates</i>
-<b>tests/</b>  <i>← 7/7 end-to-end</i>  <b>main.py</b></div><a class="alink" href="https://github.com/GauthamCodes/ai-ap-employee">View on GitHub ↗</a></div>
-    <div class="repo"><h4>coco-labs</h4><span class="m">WEB · LIVE SITE</span><p>Browser robotics lab built on the COCO robot: drive it and watch the algorithms think.</p>
-<div class="tree"><b>3D arena</b>         <i>← drive the robot</i>
-<b>costmaps + planners</b> <i>← visible compute</i>
-learning + research modes</div><p style="margin:0;display:flex;gap:18px;flex-wrap:wrap"><a class="alink" href="https://gauthamcodes.github.io/coco-labs/">Open COCO Lab ↗</a><a class="alink" href="https://github.com/GauthamCodes/coco-labs">Source ↗</a></p></div>
+  <div class="bento" id="now">
+    <article class="tile s4 glow">
+      <span class="tag hot">RIGHT NOW · AGILE ROBOTS SE · OCT 2026 –</span>
+      <h3>Bringing up the Franka Research 3 in simulation</h3>
+      <p>Technical intern at Agile Robots, Manyata Tech Park. I'm getting the 7-DOF FR3 moving reliably in a simulated environment as the base for further manipulation work.</p>
+      <ul class="bul">
+        <li>Built the FR3 cinematic photo and video booth for Agile Robots' stand at DIDAC India 2026, with kiosk sign-up and each visitor's clip delivered automatically to WhatsApp</li>
+        <li>Worked on the Franka GELLO Duo teleoperation demo at the same stand</li>
+      </ul>
+    </article>
+    <article class="tile s2">
+      <span class="tag">LIVE PROJECT</span>
+      <h3>COCO Lab</h3>
+      <p>A browser robotics lab built on my COCO robot: drive it, watch costmaps and planners compute in real time, and compare algorithms side by side.</p>
+      <p style="margin-top:14px"><a class="alink" href="https://gauthamcodes.github.io/coco-labs/">Open COCO Lab ↗</a></p>
+    </article>
+    <article class="tile s3">
+      <span class="tag">COMPETITION · 2026–27</span>
+      <h3>e-Yantra Robotics Competition</h3>
+      <p>IIT Bombay's national robotics contest. As Team 2200 on the Strata Cobot theme, I took on Round 1: a robot arm and a rover working a simulated Mars mining colony.</p>
+      <p style="margin-top:14px"><a class="alink" href="#eyrc">How Round 1 worked ↓</a></p>
+    </article>
+    <article class="tile s3">
+      <span class="tag">NEXT</span>
+      <h3>Toward a master's in robotics</h3>
+      <p>Building toward graduate study, with manipulation and autonomy as the focus.</p>
+    </article>
   </div>
 </section>
 
-<style>
-.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
-.note{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:22px;display:flex;flex-direction:column;gap:10px;text-decoration:none;transition:transform .25s ease,border-color .25s ease}
-.note:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
-.note .m{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--ink3)}
-.note h4{margin:0;font-size:18px;letter-spacing:-0.01em;line-height:1.3}
-.note p{margin:0;color:var(--ink2);font-size:14.5px}
-.note .go{margin-top:auto;color:var(--accent);font-weight:600;font-size:14px}
-</style>
-<section class="wrap sec" id="notes">
-  <p class="eyebrow">05 · Notes</p>
-  <h2 class="h2">Field notes</h2>
-  <p class="lede">Every build, internship and milestone, written up on LinkedIn as it happened.</p>
-  <p class="hint">SWIPE <b>→</b></p>
-  <div class="notes">
-    <a class="note" href="https://www.linkedin.com/feed/update/urn:li:activity:7531754346741399552/"><div class="ni"><img src="/media/v3/didac-shot.jpg" alt="" loading="lazy" style="object-position:center 30%"></div><div class="m"><span>NOV 2026</span><span>AGILE ROBOTS · DIDAC</span></div><h4>Every frame shot by a robot</h4><p>The FR3 filmed 200+ visitors at Booth B5 in two days, moving the camera along precise, repeatable paths.</p><span class="go">Read on LinkedIn ↗</span></a>
-    <a class="note" href="https://www.linkedin.com/feed/update/urn:li:activity:7522509835628736513/"><div class="ni"><img src="/media/v3/anscer-amr.jpg" alt="" loading="lazy" style="object-position:center 30%"></div><div class="m"><span>NOV 2026</span><span>ANSCER · AMR</span></div><h4>What deployment really looks like</h4><p>Structured testing of AMRs before they reach a customer site, and one site visit that showed how far the field is from the lab.</p><span class="go">Read on LinkedIn ↗</span></a>
-    <a class="note" href="https://www.linkedin.com/feed/update/urn:li:activity:7498250756907483136/"><div class="ni"><img src="/media/v3/amr-fleet.jpg" alt="" loading="lazy" style="object-position:center"></div><div class="m"><span>AUG 2026</span><span>ROS 2 · NAV2 · MULTI-ROBOT</span></div><h4>The hard part is between the robots</h4><p>A two-robot fleet with one shared map, an arbiter for the 3 m gap, and four of my own findings retracted on the way.</p><span class="go">Read on LinkedIn ↗</span></a>
-    <a class="note" href="https://www.linkedin.com/feed/update/urn:li:activity:7495009988227166208/"><div class="ni"><img src="/media/v3/grad-arch.jpg" alt="" loading="lazy" style="object-position:center 25%"></div><div class="m"><span>AUG 2026</span><span>MILESTONE</span></div><h4>Convocation: four years, done</h4><p>Designed robots, broke them, stayed up until they worked. Thank you, Amrita, and the people who made it home.</p><span class="go">Read on LinkedIn ↗</span></a>
-    <a class="note" href="https://www.linkedin.com/feed/update/urn:li:activity:7487014000199651328/"><div class="ni gen"><span>GenAI<br>hackathon</span></div><div class="m"><span>JUL 2026</span><span>VOLUNTEERING</span></div><h4>Volunteering at PromptWars Kerala</h4><p>Helping run a Google for Developers GenAI hackathon, and meeting the people who build things for a living.</p><span class="go">Read on LinkedIn ↗</span></a>
-    <a class="note" href="https://www.linkedin.com/posts/gautham-anil-452ab6334_robotics-embeddedsystems-mechatronics-ugcPost-7468633458072780801-pXCl/"><div class="ni"><img src="/media/v3/paamb.jpeg" alt="" loading="lazy" style="object-position:center"></div><div class="m"><span>JUN 2026</span><span>ROBOTICS · MECHATRONICS</span></div><h4>PAAMB: the snake robot, built in public</h4><p>Months building a snake to crawl through pipes people can't safely enter. In simulation it did exactly one thing: rolled onto its side and stopped.</p><span class="go">Read on LinkedIn ↗</span></a>
-    <a class="note" href="https://www.linkedin.com/posts/gautham-anil-452ab6334_isro-ursc-internshipexperience-ugcPost-7368323474819399680-xlzI/"><div class="ni"><img src="/media/v3/isro.jpg" alt="" loading="lazy" style="object-position:center 35%"></div><div class="m"><span>SEP 2025</span><span>ISRO · URSC</span></div><h4>Inside a satellite centre</h4><p>Autonomous robot navigation in a factory using comparative pathfinding: A*, BFS and Dijkstra with dynamic obstacles.</p><span class="go">Read on LinkedIn ↗</span></a>
-    <a class="note" href="https://www.linkedin.com/posts/gautham-anil-452ab6334_during-the-short-break-in-march-2025-ugcPost-7354140335809142784-02Me/"><div class="ni"><img src="/media/v3/t-coco.jpg" alt="" loading="lazy" style="object-position:center"></div><div class="m"><span>MAR 2025</span><span>ROS 2 · GAZEBO</span></div><h4>A ramp, a fruit and a differential-drive robot</h4><p>Climb a ramp, grab fruit at the top, throw it back down. Seven interns, two teams, one steep URDF learning curve.</p><span class="go">Read on LinkedIn ↗</span></a>
-    <a class="note" href="https://www.linkedin.com/posts/gautham-anil-452ab6334_embeddedsystems-internshipexperience-arduino-ugcPost-7295862139905331200-Heek/"><div class="ni"><img src="/media/v3/x-evolve.jpg" alt="" loading="lazy" style="object-position:center"></div><div class="m"><span>FEB 2025</span><span>EMBEDDED</span></div><h4>First firmware internship: Evolve Robotics</h4><p>Embedded C on Arduino UNO and the PIC16F877A, simulated in MPLAB before touching hardware.</p><span class="go">Read on LinkedIn ↗</span></a>
-    <a class="note" href="https://www.linkedin.com/posts/gautham-anil-452ab6334_arduinoworkshop-tinkercad-handsonlearning-ugcPost-7270519204263428097-I9Ao/"><div class="ni"><img src="/media/v3/a-workshop.jpg" alt="" loading="lazy" style="object-position:center"></div><div class="m"><span>DEC 2024</span><span>OUTREACH</span></div><h4>Fifty students, first microcontrollers</h4><p>LED circuits, an ultrasonic radar, alarms, moisture sensors and a robotic-car demo for Grades 8 and 9.</p><span class="go">Read on LinkedIn ↗</span></a>
+
+
+<section class="wrap sec" id="journey">
+  <p class="eyebrow">The journey</p>
+  <h2 class="h2">Sixteen years of tinkering, one layer at a time</h2>
+  <p class="lede">Every robot taught me the next layer of the stack. Keep scrolling to follow the path.</p>
+  <div class="jr" data-fill><i class="fill" aria-hidden="true"></i>
+    <div><span class="yr">2010 – 2022</span><div class="th"><img src="/media/v3/l-loyola.jpg" alt="Loyola School crest" style="object-fit:contain;background:#fff"></div><h4>Loyola School, Thiruvananthapuram</h4><p>Where the schooling, and the tinkering, started.</p></div>
+    <div class="key"><span class="yr">2022 – 2026</span><div class="th"><img src="/media/v3/amrita.jpg" alt="Amrita campus"></div><h4>Amrita: B.Tech Automation &amp; Robotics</h4><p>Four years of building robots toward a degree.</p></div>
+    <div><span class="yr">APR 2024</span><div class="th"><img src="/media/v3/a-line.jpg" alt="Line-following rover"></div><h4>Sound-sensing line follower</h4><p>My first robot that reacted to more than a line.</p></div>
+    <div><span class="yr">OCT 2024</span><div class="th"><img src="/media/v3/a-rpi.jpg" alt="Raspberry Pi rover"></div><h4>Raspberry Pi four-wheel rover</h4><p>Off the microcontroller and onto Linux.</p></div>
+    <div><span class="yr">DEC 2024</span><div class="th"><img src="/media/v3/a-workshop.jpg" alt="Workshop team"></div><h4>Taught ~50 students Arduino</h4><p>Led the team and wrote the curriculum.</p></div>
+    <div><span class="yr">JAN 2025</span><div class="th"><img src="/media/v3/a-solar.jpg" alt="Solar cleaning prototype"></div><h4>Solar panel cleaning robot</h4><p>A design-thinking build for a real maintenance problem.</p></div>
+    <div><span class="yr">JAN – FEB 2025</span><div class="th"><img src="/media/v3/x-evolve.jpg" alt="Firmware bench"></div><h4>Evolve Robotics</h4><p>First firmware internship: Arduino, PIC, Embedded C.</p></div>
+    <div class="key"><span class="yr">MAR – APR 2025</span><div class="th"><img src="/media/v3/coco.jpg" alt="COCO in Gazebo"></div><h4>Hut Labs → COCO robot</h4><p>A team ROS 2 build that grew into my IEEE paper.</p></div>
+    <div><span class="yr">JUN 2025</span><div class="th"><img src="/media/v3/a-hand.jpg" alt="Bionic hand"></div><h4>Gesture-controlled bionic hand</h4><p>A printed hand that followed a flex-sensor glove.</p></div>
+    <div class="key"><span class="yr">JUL – AUG 2025</span><div class="th"><img src="/media/v3/isro-planner.jpg" alt="ISRO planner view"></div><h4>ISRO-URSC</h4><p>Multi-robot planning at a satellite centre.</p></div>
+    <div class="key"><span class="yr">SEP 2025 – MAR 2026</span><div class="th"><img src="/media/v3/paamb.jpeg" alt="PAAMB"></div><h4>PAAMB snake robot</h4><p>Seven joints, three gaits, a pipe to inspect from inside.</p></div>
+    <div class="key"><span class="yr">JAN 2026</span><div class="th ill"><svg viewBox="0 0 260 150" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Line drawing of a published paper"><rect x="0" y="0" width="260" height="150" fill="none"/><g transform="translate(80 18)"><rect x="8" y="8" width="100" height="124" rx="6" fill="var(--card2)" stroke="var(--line)"/><rect x="0" y="0" width="100" height="124" rx="6" fill="var(--card)" stroke="var(--ink3)"/><rect x="12" y="14" width="56" height="8" rx="2" fill="var(--accent)"/><g fill="var(--line)"><rect x="12" y="32" width="76" height="4" rx="2"/><rect x="12" y="42" width="70" height="4" rx="2"/><rect x="12" y="52" width="74" height="4" rx="2"/><rect x="12" y="62" width="34" height="30" rx="3"/><rect x="52" y="62" width="36" height="4" rx="2"/><rect x="52" y="72" width="30" height="4" rx="2"/><rect x="52" y="82" width="34" height="4" rx="2"/><rect x="12" y="100" width="76" height="4" rx="2"/></g><circle cx="94" cy="112" r="14" fill="var(--good)"/><path d="M87 112l5 5 9-10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg></div><h4>ICRM 2025 paper published</h4><p>Peer-reviewed, on Xplore and Scopus.</p></div>
+    <div><span class="yr">FEB 2026</span><div class="th"><img src="/media/v3/lerobot.jpg" alt="LeRobot arm"></div><h4>LeRobot 6-DOF arm</h4><p>Six serial-bus servos and kinesthetic teaching.</p></div>
+    <div class="key"><span class="yr">AUG 2026</span><div class="th"><img src="/media/v3/grad-arch.jpg" alt="Gautham at the Carry the Flame arch, Amrita convocation day" style="object-position:center 40%"></div><h4>Graduated from Amrita</h4><p>Convocation day. Four years, and somewhere in there I turned into an engineer.</p></div>
+    <div><span class="yr">AUG 2026</span><div class="th"><img src="/media/v3/amr-fleet.jpg" alt="Two AMRs and their shared map"></div><h4>AMR fleet navigation</h4><p>Two robots, one shared map, and an arbiter between them.</p></div>
+    <div class="key"><span class="yr">SEP 2026</span><div class="th ill"><svg viewBox="0 0 320 180" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a robot arm and a small rover sorting coloured ore on a red planet"><defs><linearGradient id="mars" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A1A2E"/><stop offset=".55" stop-color="#7A2E1C"/><stop offset="1" stop-color="#C8572A"/></linearGradient></defs><rect width="320" height="180" fill="url(#mars)"/><circle cx="262" cy="34" r="16" fill="#FFB347" opacity=".85"/><g fill="#fff" opacity=".7"><circle cx="40" cy="22" r="1.2"/><circle cx="96" cy="40" r="1"/><circle cx="150" cy="16" r="1.3"/><circle cx="210" cy="52" r="1"/></g><path d="M0 128 Q60 112 120 124 T240 118 T320 126 V180 H0Z" fill="#5A2214" opacity=".7"/><rect x="52" y="124" width="56" height="18" rx="3" fill="#2B3038"/><g stroke="#E9EDF2" stroke-width="9" stroke-linecap="round" fill="none"><path d="M80 124 V96 L112 70 L146 88"/></g><circle cx="80" cy="96" r="6" fill="#4FD1C5"/><circle cx="112" cy="70" r="6" fill="#4FD1C5"/><path d="M146 88 v10" stroke="#9AA4B1" stroke-width="5" stroke-linecap="round"/><g><rect x="138" y="132" width="14" height="14" rx="2" fill="#2C6BFF"/><rect x="158" y="134" width="13" height="13" rx="2" fill="#2FBF71"/><rect x="176" y="131" width="15" height="15" rx="2" fill="#FF7A2B"/></g><g transform="translate(212 118)"><rect x="0" y="0" width="64" height="26" rx="7" fill="#F2F4F7"/><rect x="8" y="-10" width="22" height="12" rx="3" fill="#FFB347"/><circle cx="14" cy="28" r="7" fill="#1C2026"/><circle cx="50" cy="28" r="7" fill="#1C2026"/></g><path d="M196 156 C230 168 268 160 300 150" stroke="#FFB347" stroke-width="2" stroke-dasharray="4 5" fill="none" opacity=".8"/></svg></div><h4>e-Yantra Robotics Competition</h4><p>IIT Bombay's national contest. Round 1 on a simulated Mars colony: spot ore, move a UR arm, drive a rover.</p></div>
+    <div class="key"><span class="yr">SEP – NOV 2026</span><div class="th"><img src="/media/v3/anscer-wall.jpg" alt="Gautham at the ANSCER Robotics logo wall" style="object-position:30% 40%"></div><h4>ANSCER Robotics</h4><p>Deployment intern on autonomous mobile robots.</p></div>
+    <button class="jmore" type="button" aria-expanded="false">Show all 18 stops <span>↓</span></button>
+    <div class="now key"><span class="yr">OCT 2026 → NOW</span><div class="th"><img src="/media/v3/didac-split.jpg" alt="Gautham with the FR3 at DIDAC India" style="object-position:center 30%"></div><h4>Agile Robots SE</h4><p>Industrial arms, and the next robot that doesn't behave as expected.</p></div>
   </div>
 </section>
 
-<style>
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
-.sk{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:22px}
-.sk h4{margin:0 0 14px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--accent);font-weight:500}
-</style>
+<div class="manifesto">
+  <blockquote>“I like getting a system running. I like finding out <em>why it wasn't</em> even more.”</blockquote>
+</div>
+
+
+
 <section class="wrap sec" id="skills">
-  <p class="eyebrow">06 · Toolkit</p>
+  <p class="eyebrow">Toolkit</p>
   <h2 class="h2">What I work with</h2>
   <p class="lede">Comfortable anywhere between a CAD model and a deployed robot.</p>
+  <p class="hint">SWIPE <b>→</b></p>
   <div class="skills">
     <div class="sk"><h4>ROBOTICS</h4><div class="chips"><span class="chip">ROS 2 Jazzy / Humble</span><span class="chip">ROS 1</span><span class="chip">Nav2</span><span class="chip">SLAM Toolbox</span><span class="chip">ros2_control</span><span class="chip">TF2</span><span class="chip">Gazebo Harmonic</span><span class="chip">CoppeliaSim</span></div></div>
     <div class="sk"><h4>SOFTWARE</h4><div class="chips"><span class="chip">Python</span><span class="chip">C / C++</span><span class="chip">Embedded C</span><span class="chip">Flask</span><span class="chip">FastAPI</span><span class="chip">Node-RED</span><span class="chip">LangGraph</span><span class="chip">Linux</span></div></div>
@@ -881,28 +908,16 @@ learning + research modes</div><p style="margin:0;display:flex;gap:18px;flex-wra
   </div>
 </section>
 
-<style>
-.edu{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px}
-.ed{border:1px solid var(--line);border-radius:22px;background:var(--card);overflow:hidden}
-.ed .im{height:240px;background:var(--card2)}
-.ed .im img{width:100%;height:100%;object-fit:cover}
-.ed .bd{padding:24px}
-.ed h3{margin:8px 0 4px;font-size:21px;letter-spacing:-0.01em;display:flex;gap:10px;align-items:center}
-.ed h3 img{width:32px;height:32px;object-fit:contain;border-radius:6px;background:#fff;padding:2px}
-.ed p{margin:0 0 14px;color:var(--ink2);font-size:15px}
-.prog{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ink2);margin-top:6px}
-.prog span{border:1px solid var(--line);border-radius:6px;padding:4px 8px;background:var(--bg2)}
-.prog i{color:var(--accent);font-style:normal}
-@media (max-width:820px){.edu{grid-template-columns:1fr}}
-</style>
+
+
 <section class="wrap sec" id="education">
-  <p class="eyebrow">07 · Education</p>
+  <p class="eyebrow">Education</p>
   <h2 class="h2">Where I learned it</h2>
   <p class="lede">The degree reads left to right: it started with physical robots and control, and each year moved one layer up the stack.</p>
   <div class="edu">
     <div class="ed"><div class="im"><img src="/media/v3/grad-stage.jpg" alt="Gautham receiving his B.Tech degree on stage at the Amrita convocation" loading="lazy" style="object-position:center 12%"></div><div class="bd">
       <span class="tag">2022 – 2026 · AMRITAPURI, KERALA · GRADUATED AUG 2026</span>
-      <h3><img src="/media/v3/l-amrita.png" alt="">B.Tech, Automation &amp; Robotics Engineering</h3>
+      <h3><img src="/media/v3/s-amrita.png" alt="" width="32" height="32">B.Tech, Automation &amp; Robotics Engineering</h3>
       <p>Amrita Vishwa Vidyapeetham · NAAC A++ · NIRF 2024 #7 university</p>
       <div class="chips" style="margin-bottom:16px"><span class="chip">Kinematics &amp; dynamics</span><span class="chip">Control systems</span><span class="chip">Embedded systems</span><span class="chip">Sensors &amp; instrumentation</span><span class="chip">Industrial automation &amp; PLC</span><span class="chip">AI in robotics</span></div>
       <div class="prog"><span>PHYSICAL ROBOTICS</span><i>→</i><span>CONTROL</span><i>→</i><span>ROS 2</span><i>→</i><span>SIMULATION</span><i>→</i><span>NAVIGATION</span><i>→</i><span>MULTI-ROBOT</span></div>
@@ -910,7 +925,7 @@ learning + research modes</div><p style="margin:0;display:flex;gap:18px;flex-wra
     </div></div>
     <div class="ed"><div class="bd">
       <span class="tag">2010 – 2022 · THIRUVANANTHAPURAM</span>
-      <h3><img src="/media/v3/l-loyola.jpg" alt="">Loyola School</h3>
+      <h3><img src="/media/v3/s-loyola.png" alt="" width="32" height="32">Loyola School</h3>
       <p>Grades 1–12, the whole run at a single school, primary through higher secondary. Where the schooling, and the tinkering, started.</p>
       <div style="border-top:1px solid var(--line);margin-top:18px;padding-top:18px">
         <span class="tag">OUTREACH · DEC 2024</span>
@@ -921,17 +936,32 @@ learning + research modes</div><p style="margin:0;display:flex;gap:18px;flex-wra
   </div>
 </section>
 
-<style>
-.cta{margin:104px auto 0;text-align:center;border:1px solid var(--line);border-radius:28px;padding:64px 24px;background:radial-gradient(ellipse at top,color-mix(in srgb,var(--accent) 16%,var(--card)),var(--card) 65%)}
-.cta h2{font-size:clamp(32px,5vw,52px);letter-spacing:-0.035em;line-height:1.05;margin:0 0 14px}
-.cta p{color:var(--ink2);margin:0 auto 28px;max-width:520px;font-size:17px}
-.row{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
-.ghost{text-decoration:none;padding:12px 20px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);font-weight:600;font-size:14.5px}
-footer{max-width:1160px;margin:0 auto;padding:40px 16px 48px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:var(--mono);font-size:12px;color:var(--ink3);letter-spacing:.04em}
-</style>
+
+
+<section class="wrap sec" id="notes">
+  <p class="eyebrow">Notes</p>
+  <h2 class="h2">Field notes</h2>
+  <p class="lede">Every build, internship and milestone, written up on LinkedIn as it happened.</p>
+  <p class="hint">SWIPE <b>→</b></p>
+  <div class="notes">
+    <a class="note" href="https://www.linkedin.com/feed/update/urn:li:activity:7531754346741399552/"><div class="ni"><img src="/media/v3/didac-shot.jpg" alt="" loading="lazy" style="object-position:center 30%"></div><div class="m"><span>NOV 2026</span><span>AGILE ROBOTS · DIDAC</span></div><h4>Every frame shot by a robot</h4><p>The FR3 filmed 200+ visitors at Booth B5 in two days, moving the camera along precise, repeatable paths.</p><span class="go">Read on LinkedIn ↗</span></a>
+    <a class="note" href="https://www.linkedin.com/feed/update/urn:li:activity:7522509835628736513/"><div class="ni"><img src="/media/v3/anscer-amr.jpg" alt="" loading="lazy" style="object-position:center 30%"></div><div class="m"><span>NOV 2026</span><span>ANSCER · AMR</span></div><h4>What deployment really looks like</h4><p>Structured testing of AMRs before they reach a customer site, and one site visit that showed how far the field is from the lab.</p><span class="go">Read on LinkedIn ↗</span></a>
+    <a class="note" href="https://www.linkedin.com/feed/update/urn:li:activity:7498250756907483136/"><div class="ni"><img src="/media/v3/amr-fleet.jpg" alt="" loading="lazy" style="object-position:center"></div><div class="m"><span>AUG 2026</span><span>ROS 2 · NAV2 · MULTI-ROBOT</span></div><h4>The hard part is between the robots</h4><p>A two-robot fleet with one shared map, an arbiter for the 3 m gap, and four of my own findings retracted on the way.</p><span class="go">Read on LinkedIn ↗</span></a>
+    <a class="note" href="https://www.linkedin.com/feed/update/urn:li:activity:7495009988227166208/"><div class="ni"><img src="/media/v3/grad-arch.jpg" alt="" loading="lazy" style="object-position:center 25%"></div><div class="m"><span>AUG 2026</span><span>MILESTONE</span></div><h4>Convocation: four years, done</h4><p>Designed robots, broke them, stayed up until they worked. Thank you, Amrita, and the people who made it home.</p><span class="go">Read on LinkedIn ↗</span></a>
+    
+    
+    
+    
+    
+    
+  </div>
+</section>
+
+
+
 <section class="wrap" id="contact">
   <div class="cta">
-    <p class="eyebrow">08 · Contact</p>
+    <p class="eyebrow">Contact</p>
     <h2>Have a robot problem <span class="grad">worth thinking about?</span></h2>
     <p>Building something with motors, sensors and ROS 2? I love talking robots, swapping debugging stories and collaborating on interesting builds.</p>
     <div class="row">
@@ -965,11 +995,13 @@ var fills=d.querySelectorAll('[data-fill]'),bar=d.querySelector('.pbar');
 var links=d.querySelectorAll('.navlinks a[href^="#"]'),nav=d.querySelector('.navlinks'),cur=null;
 var secs=[];for(var z=0;z<links.length;z++){var t=d.getElementById(links[z].getAttribute('href').slice(1));if(t)secs.push([t,links[z]])}
 var tick=false;
-var upd=function(){tick=false;var vh=innerHeight,anchor=vh*0.62;
- var h=root.scrollHeight-vh;bar.style.setProperty('--sp',h>0?Math.min(scrollY/h,1):0);
- for(var f=0;f<fills.length;f++){var el=fills[f],rc=el.getBoundingClientRect(),p=(anchor-rc.top)/rc.height;p=p<0?0:p>1?1:p;el.style.setProperty('--p',p.toFixed(4));
-  var kids=el.querySelectorAll(':scope > div,:scope > .job');for(var x=0;x<kids.length;x++){var top=kids[x].getBoundingClientRect().top+30;kids[x].classList.toggle('on',top<anchor)}}
- var act=null;for(var y=0;y<secs.length;y++){if(secs[y][0].getBoundingClientRect().top<vh*0.35)act=secs[y][1]}
+var kidsOf=[];for(var f0=0;f0<fills.length;f0++){kidsOf.push(fills[f0].querySelectorAll(':scope > div,:scope > .job'))}
+var upd=function(){tick=false;var vh=innerHeight,anchor=vh*0.62,sy=scrollY;
+ var h=root.scrollHeight-vh,ps=[],ons=[],act=null;
+ for(var f=0;f<fills.length;f++){var rc=fills[f].getBoundingClientRect(),p=(anchor-rc.top)/rc.height;ps.push(p<0?0:p>1?1:p);var ks=kidsOf[f],o=[];for(var x=0;x<ks.length;x++){o.push(ks[x].getBoundingClientRect().top+30<anchor)}ons.push(o)}
+ for(var y=0;y<secs.length;y++){if(secs[y][0].getBoundingClientRect().top<vh*0.35)act=secs[y][1]}
+ bar.style.setProperty('--sp',h>0?Math.min(sy/h,1):0);
+ for(f=0;f<fills.length;f++){fills[f].style.setProperty('--p',ps[f].toFixed(4));var ks2=kidsOf[f];for(x=0;x<ks2.length;x++){ks2[x].classList.toggle('on',ons[f][x])}}
  if(act!==cur){if(cur)cur.classList.remove('act');if(act){act.classList.add('act');if(nav.scrollWidth>nav.clientWidth){nav.scrollTo({left:act.offsetLeft-nav.clientWidth/2+act.offsetWidth/2,behavior:reduce?'auto':'smooth'})}}cur=act}
 };
 var on=function(){if(!tick){tick=true;requestAnimationFrame(upd)}};
@@ -979,8 +1011,68 @@ btn.addEventListener('click',function(){setMenu(!root.classList.contains('menu-o
 menu.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
 d.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
 var lastY=scrollY;
-addEventListener('scroll',function(){var y=scrollY;if(!root.classList.contains('menu-open')){topnav.classList.toggle('hide',y>lastY&&y>240)}lastY=y},{passive:true});
+addEventListener('scroll',function(){var y=scrollY,dy=y-lastY;if(Math.abs(dy)<8)return;if(!root.classList.contains('menu-open')){topnav.classList.toggle('hide',dy>0&&y>240)}lastY=y},{passive:true});
 addEventListener('scroll',on,{passive:true});addEventListener('resize',on);upd();
+})();
+</script>
+<style>
+/* phone: shorter, swipeable, details on tap */
+@media (min-width:1180px){.sys{grid-template-columns:repeat(3,1fr)}#eyrc,.sys>.sc:last-child{grid-column:span 2}#eyrc .im,.sys>.sc:last-child .im{height:260px}}
+.jmore{display:none}
+.clb{display:none}
+@media (max-width:640px){
+.about .facts,.cs .chips,.job .chips,.ed .chips,.cs-intro p.d{display:none!important}
+.cs-media{min-height:210px}.cs-intro{padding:22px 20px}.cs-intro h3{font-size:23px}
+details.more summary{padding:16px 20px}.more-body{padding:4px 20px 24px}
+.jcard .ji{height:150px}.job{padding-bottom:24px}
+.cl{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.cl.open{display:block;-webkit-line-clamp:unset}
+.clb{display:inline-flex;align-items:center;gap:6px;margin:-4px 0 12px;padding:0;border:0;background:none;color:var(--accent);font:600 13px/1 var(--sans,inherit);cursor:pointer}
+html.js .jr > div:not(.key){display:none}
+html.js .jr.all > div{display:grid}
+.jmore{display:flex;grid-column:1;justify-content:center;align-items:center;gap:8px;margin:0 0 20px;padding:12px 16px;border:1px dashed color-mix(in srgb,var(--accent) 55%,var(--line));border-radius:14px;background:color-mix(in srgb,var(--accent) 8%,var(--card));color:var(--ink);font:600 14px/1 inherit;cursor:pointer}
+html:not(.js) .jmore,.jr.all .jmore{display:none}
+#now{display:grid!important;grid-auto-flow:column;grid-template-columns:none!important;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:4px 16px 16px;gap:12px!important;scrollbar-width:none;align-items:stretch}
+#now::-webkit-scrollbar,.ttdw::-webkit-scrollbar,.skills::-webkit-scrollbar,.bench::-webkit-scrollbar{display:none}
+#now > *{grid-column:auto!important;scroll-snap-align:center}
+.ttdw,.skills{display:grid!important;grid-auto-flow:column;grid-template-columns:none!important;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:4px 16px 16px;gap:12px!important;scrollbar-width:none;align-items:stretch}
+.ttdw > *,.skills > *{scroll-snap-align:center}
+.bench{grid-auto-flow:column!important;grid-template-columns:none!important;grid-template-rows:200px!important;grid-auto-columns:68%!important;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:4px 16px 16px;scrollbar-width:none}
+.bench figure,.bench figure.w,.bench figure.t,.bench figure.v{grid-column:auto!important;grid-row:auto!important;scroll-snap-align:center}
+.sec{padding-top:72px!important}
+.lede{font-size:15.5px}
+#about .hint{margin:28px 0 10px}.jcard .ji{height:130px!important}
+}
+</style>
+<script>
+(function(){
+var mq=matchMedia('(max-width:640px)');
+document.querySelectorAll('.jmore').forEach(function(b){var jr=b.closest('.jr');b.addEventListener('click',function(){jr.classList.add('all');b.setAttribute('aria-expanded','true');window.dispatchEvent(new Event('scroll'))})});
+function clamps(){if(!mq.matches)return;document.querySelectorAll('.cl').forEach(function(p){if(p.nextElementSibling&&p.nextElementSibling.classList.contains('clb'))return;if(p.scrollHeight<=p.clientHeight+2)return;var b=document.createElement('button');b.type='button';b.className='clb';b.textContent='Read more ↓';b.addEventListener('click',function(){var o=p.classList.toggle('open');b.textContent=o?'Show less ↑':'Read more ↓'});p.after(b)})}
+if(document.readyState!=='loading')clamps();else document.addEventListener('DOMContentLoaded',clamps);
+window.addEventListener('load',clamps);
+})();
+</script>
+
+<script>
+(function(){
+var d=document;
+if('IntersectionObserver' in window){
+ var live=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('live',e.isIntersecting)})},{rootMargin:'120px 0px'});
+ d.querySelectorAll('.sec,.cta,.marquee,.grad').forEach(function(el){live.observe(el)});
+ var vo=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(v.autoplay||v.dataset.auto){var pr=v.play();pr&&pr.catch&&pr.catch(function(){})}}else if(!v.paused){v.pause()}})},{threshold:.15});
+ d.querySelectorAll('video').forEach(function(v){vo.observe(v)});
+}else{d.querySelectorAll('.sec,.cta,.marquee,.grad').forEach(function(el){el.classList.add('live')})}
+var mq=matchMedia('(max-width:760px)');
+d.querySelectorAll('.jr').forEach(function(jr){var side=function(){var n=0;[].forEach.call(jr.children,function(c){if(c.tagName!=='DIV')return;c.classList.remove('sL','sR');if(jr.classList.contains('all')||c.classList.contains('key')){c.classList.add(n%2?'sR':'sL');n++}})};side();new MutationObserver(side).observe(jr,{attributes:true,attributeFilter:['class']})});
+d.querySelectorAll('.sys,.notes,#now,.ttdw,.skills,.bench').forEach(function(r){
+ var dots=d.createElement('div');dots.className='rail-dots';dots.setAttribute('aria-hidden','true');r.after(dots);
+ var items=[].filter.call(r.children,function(c){return c.offsetParent!==null||true});
+ var build=function(){dots.innerHTML='';var on=mq.matches&&r.scrollWidth>r.clientWidth+4;dots.classList.toggle('show',on);if(!on)return;for(var i=0;i<items.length;i++){dots.appendChild(d.createElement('i'))}sync()};
+ var tick=false,sync=function(){tick=false;if(!dots.children.length)return;var max=r.scrollWidth-r.clientWidth,i=max>0?Math.round(r.scrollLeft/max*(items.length-1)):0;for(var k=0;k<dots.children.length;k++){dots.children[k].classList.toggle('on',k===i)}};
+ r.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(sync)}},{passive:true});
+ mq.addEventListener?mq.addEventListener('change',build):mq.addListener(build);addEventListener('load',build);build();
+});
 })();
 </script>
 </body>
