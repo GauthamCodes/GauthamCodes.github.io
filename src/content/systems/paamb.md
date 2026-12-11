@@ -8,7 +8,7 @@ subtitle: "Bioinspired pipeline-inspection snake robot"
 status: "PHYSICAL"
 myScope:
   - "Mechanical design of the 7-joint serpenoid mechanism"
-  - "Electronics — the two-ESP32 architecture + PCA9685 servo driver"
+  - "Electronics — the three-ESP32 architecture (motors, sensors, head camera) + PCA9685 servo driver"
   - "Gait firmware — three serpenoid gaits (lateral undulation, sidewinding, concertina), written from scratch"
   - "Sensor system — MQ135 gas + BMP280 telemetry on a second ESP32"
   - "FEA structural validation — re-run until every component cleared FoS > 2.6 in ABS"
@@ -69,7 +69,7 @@ problem:
   - "The question this project had to answer: could a three-person team build the whole loop — mechanism, firmware, gaits, telemetry, video, and on-device defect detection — and have it work outside a simulator?"
 system:
   - "Seven 3D-printed joint modules, modelled in Fusion 360 and validated with static-stress FEA before printing. An ESP32 drives seven MG996R servos through a PCA9685; the gait engine plays serpenoid curves — lateral undulation, sidewinding, and concertina — as phase-shifted joint angles."
-  - "A second ESP32 carries the sensing: MQ135 gas readings and BMP280 pressure/temperature streamed as telemetry. An ESP32-CAM at the head streams MJPEG to a Flask dashboard, which overlays live defect inference and exposes gait and e-stop controls."
+  - "A second ESP32 carries the sensing: MQ135 gas readings and BMP280 pressure/temperature streamed as telemetry. A third, an ESP32-CAM at the head, streams MJPEG to a Flask dashboard, which overlays live defect inference and exposes gait and e-stop controls."
 built:
   - "Mechanical design of the 7-joint mechanism — validated with static-stress FEA (every component cleared FoS > 2.6 in ABS)"
   - "ESP32 + PCA9685 firmware: serpenoid gait engine with three switchable gaits"
@@ -86,7 +86,7 @@ result:
   - "Three working gaits, switchable live from the dashboard"
   - "Structure validated before printing: every component cleared a factor of safety above 2.6 in static-stress FEA (ABS)"
   - "Defect detection ran on-device in real time on a FOMO / MobileNetV2 TFLite model — grayscale 96×96 INT8; YOLOv8 was evaluated during development and dropped"
-  - "End-to-end system: gait firmware, telemetry, live video, and detection running together off two ESP32s and a camera module"
+  - "End-to-end system: gait firmware, telemetry, live video, and detection running together off three ESP32s: one for the motors, one for the sensors and one camera board at the head"
 ---
 
 <!-- Full case study renders from frontmatter above. R3b: 3-person team —
