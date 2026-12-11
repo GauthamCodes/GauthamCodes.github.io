@@ -8,6 +8,8 @@ Built with **[Astro](https://astro.build) 7** (static HTML output, near-zero Jav
 with design tokens; self-hosted fonts; no UI framework. Every word of content ships in the built HTML
 (view-source friendly, good for SEO and link previews).
 
+The home page is the exception: it is a hand-written static page at [`public/index.html`](public/index.html), with its media under `public/media/v3/`, and Astro copies it into `dist/` as is. Edit the home page there; the content collections below feed the other pages.
+
 ## Quick start
 
 ```bash
