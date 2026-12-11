@@ -7,5 +7,5 @@ import sitemap from "@astrojs/sitemap"
 export default defineConfig({
   site: "https://gauthamcodes.github.io",
   output: "static",
-  integrations: [sitemap({ filter: (page) => !page.includes("/404") })],
+  integrations: [sitemap({ customPages: ["https://gauthamcodes.github.io/"], filter: (page) => !page.includes("/404") })],
 })
