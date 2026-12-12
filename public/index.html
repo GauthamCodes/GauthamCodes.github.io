@@ -347,7 +347,7 @@ html{overflow-x:clip}
         <figcaption style="position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;align-items:end;gap:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:#fff;"><span style="background:rgba(0,0,0,.6);padding:5px 9px;border-radius:7px;">HUMANOID CELL · FR3 · DIDAC 2026</span><span style="background:#E8490F;padding:5px 8px;border-radius:7px;">300+ FILMED</span></figcaption>
       </figure>
       <figure style="position:relative;margin:0;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--card2);">
-        <video src="/media/v3/paamb-gait.webm" poster="/media/v3/paamb-gait-poster.jpg" autoplay muted loop playsinline style="background:#111 url(/media/v3/paamb-gait-poster.jpg) center/cover no-repeat;width:100%;height:100%;object-fit:cover;"></video>
+        <video src="/media/v3/paamb-hero.webm" poster="/media/v3/paamb-hero-poster.jpg" autoplay muted loop playsinline aria-label="PAAMB, the seven-joint snake robot, crawling across a workbench in its rectilinear gait" style="background:#111 url(/media/v3/paamb-hero-poster.jpg) center/cover no-repeat;width:100%;height:100%;object-fit:cover;"></video>
         <figcaption style="position:absolute;left:10px;bottom:10px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:#fff;background:rgba(0,0,0,.6);padding:4px 8px;border-radius:7px;">PAAMB · 7 JOINTS · REAL HARDWARE</figcaption>
       </figure>
       <figure style="position:relative;margin:0;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--card2);">
@@ -376,7 +376,7 @@ html{overflow-x:clip}
 @keyframes mq{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.mq{animation:none}}
 .rv{opacity:1}
-html.js .rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+html.js .rv{opacity:0;transform:translateY(20px);transition:opacity .5s cubic-bezier(.2,.7,.2,1),transform .5s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 html.js .rv.in{opacity:1;transform:none}
 html.js .jr > .rv.l{transform:translateX(-46px)}html.js .jr > .rv.r{transform:translateX(46px)}
 html.js .jr > .rv.in{transform:none}
@@ -652,7 +652,7 @@ footer{max-width:1160px;margin:0 auto;padding:40px 16px 48px;display:flex;justif
   <!-- PAAMB -->
   <article class="cs rv grad-border"id="paamb">
     <div class="cs-head">
-      <div class="cs-media"><video src="/media/v3/paamb-gait.webm" poster="/media/v3/paamb-gait-poster.jpg" autoplay muted loop playsinline style="background:#111 url(/media/v3/paamb-gait-poster.jpg) center/cover no-repeat;"></video><span class="lbl">LATERAL UNDULATION · REAL HARDWARE</span></div>
+      <div class="cs-media"><video src="/media/v3/paamb-demo.webm" poster="/media/v3/paamb-demo-poster.jpg" autoplay muted loop playsinline aria-label="PAAMB, the seven-joint snake robot, driven from a laptop during a gait test on real hardware" style="background:#111 url(/media/v3/paamb-demo-poster.jpg) center/cover no-repeat;"></video><span class="lbl">LATERAL UNDULATION · REAL HARDWARE</span></div>
       <div class="cs-intro">
         <span class="tag hot">HARDWARE · 2025–26</span>
         <h3>PAAMB: bioinspired robotic snake for pipeline inspection</h3>
@@ -909,7 +909,7 @@ footer{max-width:1160px;margin:0 auto;padding:40px 16px 48px;display:flex;justif
 <section class="wrap sec" id="lab">
   <p class="eyebrow">Live from GitHub</p>
   <h2 class="h2">My year, as a lidar scan</h2>
-  <p class="lede">Every ray is one day of commits, sweeping clockwise from a year ago to today. The farther the return, the busier the day. It redraws itself from GitHub every day.</p>
+  <p class="lede">Every ray is one day of my GitHub activity, sweeping clockwise from a year ago to today. The farther the return, the busier the day. It redraws itself from GitHub every few minutes.</p>
   <div class="lab">
     <div class="lab-bar">
       <span class="lab-dots"><i></i><i></i><i></i></span>
@@ -934,7 +934,7 @@ footer{max-width:1160px;margin:0 auto;padding:40px 16px 48px;display:flex;justif
   <p class="eyebrow">From the workbench</p>
   <h2 class="h2">The unglamorous part, which is most of it</h2>
   <p class="lede">CAD revisions, stress tests, dashboards, terminals and wiring. This is what the work looks like before the demo video.</p>
-  <details class="fold"><summary>Open the workbench</summary><p class="hint">SWIPE <b>→</b></p>
+  <details class="fold" open><summary>The workbench</summary><p class="hint">SWIPE <b>→</b></p>
   <div class="bench">
     <figure><img src="/media/v3/paamb-fea.jpg" alt="Static stress FEA on a PAAMB part" loading="lazy"><figcaption>PAAMB · FEA RE-RUN UNTIL FoS &gt; 2.6</figcaption></figure>
     <figure><img src="/media/v3/a-hand-cad.jpg" alt="Fusion 360 model of the bionic hand" loading="lazy"><figcaption>BIONIC HAND · FUSION 360</figcaption></figure>
@@ -944,7 +944,7 @@ footer{max-width:1160px;margin:0 auto;padding:40px 16px 48px;display:flex;justif
     <figure><img src="/media/v3/a-joy.jpg" alt="joyRobot electronics" loading="lazy"><figcaption>JOYROBOT · ELECTRONICS</figcaption></figure>
     <figure class="w"><img src="/media/v3/turtlebot-view.jpg" alt="TurtleBot3 red ball tracking" loading="lazy"><figcaption>TURTLEBOT3 · DETECT → NAV2</figcaption></figure>
     <figure class="t"><img src="/media/v3/a-poster.jpg" alt="Arduino workshop poster" loading="lazy"><figcaption>OUTREACH · WORKSHOP POSTER</figcaption></figure>
-    <figure class="w v"><video src="/media/v3/paamb-demo.webm" poster="/media/v3/paamb-demo-poster.jpg" muted loop playsinline controls preload="none" style="background:#111 url(/media/v3/paamb-demo-poster.jpg) center/cover no-repeat;"></video><figcaption>PAAMB · GAIT DEMO</figcaption></figure>
+    <figure class="w v"><video src="/media/v3/paamb-gait.webm" poster="/media/v3/paamb-gait-poster.jpg" muted loop playsinline controls preload="none" style="background:#111 url(/media/v3/paamb-gait-poster.jpg) center/cover no-repeat;"></video><figcaption>PAAMB · FIRST GAIT ON THE BENCH</figcaption></figure>
   </div>
 </details></section>
 
@@ -959,11 +959,11 @@ footer{max-width:1160px;margin:0 auto;padding:40px 16px 48px;display:flex;justif
       <p class="cl">Most of my work sits in the messy middle, where a URDF meets a real motor and a control loop meets a serial-bus fault.</p>
       <div class="facts">
         <span>▸ B.TECH AUTOMATION &amp; ROBOTICS · AMRITA VISHWA VIDYAPEETHAM · 2026</span>
-        <span>▸ BASED IN BENGALURU · BUILDING WITH FRANKA ARMS AT AGILE ROBOTS</span>
+        <span>▸ BASED IN BENGALURU, INDIA</span>
         <span>▸ OUTREACH: LED AN ARDUINO WORKSHOP FOR ~50 SCHOOL STUDENTS</span>
       </div>
     </div>
-    <figure class="photo" style="margin:0"><img src="/media/v3/me.jpg" alt="Portrait of Gautham Anil" loading="lazy"></figure>
+    <figure class="photo" style="margin:0"><img src="/media/v3/about-me.jpg" alt="Gautham Anil with the Agile ONE humanoid at the Agile Robots stand, DIDAC India 2026" loading="lazy" style="object-position:center 65%"></figure>
   </div>
 
   <p class="hint">SWIPE <b>→</b></p>
@@ -973,7 +973,7 @@ footer{max-width:1160px;margin:0 auto;padding:40px 16px 48px;display:flex;justif
       <h3>Bringing up the Franka Research 3 in simulation</h3>
       <p>Technical intern at Agile Robots, Manyata Tech Park. I'm getting the 7-DOF FR3 moving reliably in a simulated environment as the base for further manipulation work.</p>
       <ul class="bul">
-        <li>Built the FR3 cinematic photo and video booth for Agile Robots' stand at DIDAC India 2026, with kiosk sign-up and each visitor's clip delivered automatically to WhatsApp</li>
+        <li>Built the Humanoid Cell, the main FR3 system on Agile Robots' stand at DIDAC India 2026: the FR3 filmed each visitor beside the Agile ONE humanoid, and their photo and video arrived by Gmail and WhatsApp</li>
         <li>Worked on the Franka GELLO Duo teleoperation demo at the same stand</li>
       </ul>
     </article>
