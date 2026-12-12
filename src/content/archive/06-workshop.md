@@ -15,7 +15,7 @@ image2:
   height: 800
   alt: "The workshop poster: an Arduino board illustration over the word ARDUINO, with the Amrita Amritapuri and Student Social Responsibility marks"
   caption: "THE WORKSHOP POSTER"
-linkedinPost: "https://www.linkedin.com/posts/gautham-anil-452ab6334_arduinoworkshop-tinkercad-handsonlearning-ugcPost-7270519204263428097-I9Ao/"
+linkedinPost: "https://www.linkedin.com/posts/gautham-anil21_arduinoworkshop-tinkercad-handsonlearning-ugcPost-7270519204263428097-I9Ao/"
 draft: false
 ---
 

@@ -19,7 +19,7 @@ map:
   alt: "Map of the U R Rao Satellite Centre area on Old Airport Road, Bengaluru, with the location marked"
   place: "OLD AIRPORT ROAD · BENGALURU"
 oneLiner: "Multi-robot path-planning simulator for mission planning & operations"
-linkedinPost: "https://www.linkedin.com/posts/gautham-anil-452ab6334_isro-ursc-internshipexperience-ugcPost-7368323474819399680-xlzI/"
+linkedinPost: "https://www.linkedin.com/posts/gautham-anil21_isro-ursc-internshipexperience-ugcPost-7368323474819399680-xlzI/"
 connected:
   - label: "CASE STUDY — MULTI-ROBOT PATHFINDING SIMULATOR"
     href: "/systems/isro/"

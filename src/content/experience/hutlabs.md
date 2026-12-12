@@ -7,7 +7,7 @@ location: "Amritapuri, Vallikavu, Kerala 690525"
 mapsUrl: "https://www.google.com/maps/search/?api=1&query=Amrita+Vishwa+Vidyapeetham+Amritapuri+Vallikavu"
 focus: ["ROS 2", "Gazebo", "URDF", "IEEE publication"]
 logo: "/media/logos/hutlabs.png"
-linkedinPost: "https://www.linkedin.com/posts/gautham-anil-452ab6334_during-the-short-break-in-march-2025-ugcPost-7354140335809142784-02Me/"
+linkedinPost: "https://www.linkedin.com/posts/gautham-anil21_during-the-short-break-in-march-2025-ugcPost-7354140335809142784-02Me/"
 image:
   src: "/media/coco/gazebo-ramp.png"
   alt: "The differential-drive robot with a manipulator arm inside a walled Gazebo world with a ramp"

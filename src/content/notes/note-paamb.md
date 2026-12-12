@@ -3,7 +3,7 @@ index: "NOTE 01"
 date: "2026-06"
 title: "PAAMB — the snake robot, built in public"
 tags: ["ROBOTICS", "EMBEDDED", "MECHATRONICS"]
-linkedinPost: "https://www.linkedin.com/posts/gautham-anil-452ab6334_robotics-embeddedsystems-mechatronics-ugcPost-7468633458072780801-pXCl/"
+linkedinPost: "https://www.linkedin.com/posts/gautham-anil21_robotics-embeddedsystems-mechatronics-ugcPost-7468633458072780801-pXCl/"
 image:
   src: "/media/paamb/final-assembly.jpeg"
   width: 1600

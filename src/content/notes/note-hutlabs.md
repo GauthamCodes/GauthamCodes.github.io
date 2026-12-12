@@ -3,7 +3,7 @@ index: "NOTE 03"
 date: "2025-03"
 title: "A ramp, a fruit, and a differential-drive robot"
 tags: ["ROS 2", "GAZEBO", "INTERNSHIP"]
-linkedinPost: "https://www.linkedin.com/posts/gautham-anil-452ab6334_during-the-short-break-in-march-2025-ugcPost-7354140335809142784-02Me/"
+linkedinPost: "https://www.linkedin.com/posts/gautham-anil21_during-the-short-break-in-march-2025-ugcPost-7354140335809142784-02Me/"
 image:
   src: "/media/coco/gazebo-ramp.png"
   width: 1600
