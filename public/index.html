@@ -256,6 +256,24 @@ html{overflow-x:clip}
 .armcv{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.5}
 @media (max-width:760px){.armcv{display:none}}
 </style>
+<style id="orglinks">
+.orglink{display:inline-flex;align-items:center;gap:12px;color:inherit;text-decoration:none;flex-wrap:wrap;row-gap:6px}
+.orglink .onm{background:linear-gradient(90deg,var(--accent),var(--accent2)) no-repeat 0 100%/0 1.5px;transition:background-size .35s ease;padding-bottom:2px}
+.orglink:hover .onm,.orglink:focus-visible .onm{background-size:100% 1.5px}
+.orglink img,.orglink .wmk{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.orglink:hover img,.orglink:hover .wmk{transform:translateY(-2px) rotate(-3deg)}
+.orglink .dom{font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:lowercase;color:var(--ink2);border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);border-radius:999px;padding:6px 10px;opacity:0;transform:translateX(-8px);transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1),color .3s,border-color .3s;white-space:nowrap}
+.orglink .dom b{font-weight:600;color:var(--accent)}
+.orglink:hover .dom,.orglink:focus-visible .dom{opacity:1;transform:none;color:var(--ink);border-color:color-mix(in srgb,var(--accent) 55%,transparent)}
+.orglink:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:10px}
+.edorg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.edorg .edmeta{color:var(--ink2);font-weight:400}
+.edorg .edmeta{flex-basis:100%}
+.edh{display:flex;align-items:center}
+.edh .orglink{gap:12px}
+@media (hover:none),(max-width:760px){.orglink .dom{opacity:.85;transform:none}}
+@media (prefers-reduced-motion:reduce){.orglink *,.orglink{transition:none!important}.orglink:hover img,.orglink:hover .wmk{transform:none}}
+</style>
 </head>
 <body>
 <a class="skip" href="#work">Skip to projects</a>
@@ -784,28 +802,28 @@ footer{max-width:1160px;margin:0 auto;padding:40px 16px 48px;display:flex;justif
   <div class="tl" data-fill><i class="fill" aria-hidden="true"></i>
     <div class="job cur"><div class="rv jcard"><div class="jb">
       <div class="when">OCT 2026 – PRESENT · MANYATA TECH PARK, BENGALURU</div>
-      <h3>Technical Intern</h3><div class="org wm"><span class="wmk wmk-agile"><img src="/media/v3/w-agile.png" alt="Agile Robots" width="104" height="16"></span><span class="wmt">Agile Robots SE</span></div>
+      <h3>Technical Intern</h3><div class="org wm"><a class="orglink" href="https://www.agile-robots.com/" target="_blank" rel="noopener"><span class="wmk wmk-agile"><img src="/media/v3/w-agile.png" alt="Agile Robots" width="104" height="16"></span><span class="wmt">Agile Robots SE</span><span class="dom">agile-robots.com <b>↗</b></span></a></div>
       <p class="t cl">Bringing up the Franka Research 3 arm in simulation. For the company's DIDAC India 2026 stand (Booth B5) I built the FR3 cinematic photo and video booth with kiosk sign-up and WhatsApp delivery, and worked on the Franka GELLO Duo teleoperation demo.</p>
       <div class="chips"><span class="chip">Franka FR3</span><span class="chip">FCI</span><span class="chip">Simulation</span><span class="chip">GELLO Duo</span><span class="chip">Event automation</span></div>
       <p style="margin:14px 0 0;display:flex;gap:18px;flex-wrap:wrap"><a class="alink" href="https://www.linkedin.com/feed/update/urn:li:activity:7531754346741399552/">LinkedIn post ↗</a></p>
     </div><div class="ji"><img src="/media/v3/didac-split.jpg" alt="Gautham with the FR3 at the Agile Robots booth, DIDAC India 2026" loading="lazy" style="object-position:center 30%"></div></div></div>
     <div class="job"><div class="rv jcard"><div class="jb">
       <div class="when">SEP – OCT 2026 · BENGALURU</div>
-      <h3>Deployment Intern</h3><div class="org wm"><span class="wmk wmk-anscer"><img src="/media/v3/w-anscer.png" alt="ANSCER Robotics" width="83" height="22"></span><span class="wmt">ANSCER Robotics</span></div>
+      <h3>Deployment Intern</h3><div class="org wm"><a class="orglink" href="https://anscer.com/" target="_blank" rel="noopener"><span class="wmk wmk-anscer"><img src="/media/v3/w-anscer.png" alt="ANSCER Robotics" width="83" height="22"></span><span class="wmt">ANSCER Robotics</span><span class="dom">anscer.com <b>↗</b></span></a></div>
       <p class="t cl">Tested the AR1250 autonomous mobile robot (ROS 1 on Jetson, Ubuntu 20.04), catching issues before they reached a customer site, and joined a senior on a site visit. Built a business-facing Node-RED dashboard on top of the fleet management system.</p>
       <div class="chips"><span class="chip">AMR</span><span class="chip">ROS 1</span><span class="chip">Jetson</span><span class="chip">Node-RED</span><span class="chip">Fleet management</span><span class="chip">Robot testing</span></div>
       <p style="margin:14px 0 0;display:flex;gap:18px;flex-wrap:wrap"><a class="alink" href="https://www.linkedin.com/feed/update/urn:li:activity:7522509835628736513/">LinkedIn post ↗</a></p>
     </div><div class="ji"><img src="/media/v3/anscer-amr.jpg" alt="Gautham beside an ANSCER autonomous mobile robot in the warehouse" loading="lazy" style="object-position:center 35%"></div></div></div>
     <div class="job"><div class="rv jcard"><div class="jb">
       <div class="when">JUL – AUG 2025 · OLD AIRPORT ROAD, BENGALURU</div>
-      <h3>Summer Intern, Mission Planning &amp; Operations</h3><div class="org"><img src="/media/v3/s-isro.png" alt="" width="32" height="32">ISRO, U R Rao Satellite Centre</div>
+      <h3>Summer Intern, Mission Planning &amp; Operations</h3><div class="org"><a class="orglink" href="https://www.isro.gov.in/URSC.html" target="_blank" rel="noopener"><img src="/media/v3/s-isro.png" alt="" width="32" height="32"><span class="onm">ISRO, U R Rao Satellite Centre</span><span class="dom">isro.gov.in <b>↗</b></span></a></div>
       <p class="t cl">Under Mr. M. Srikanth, built a Python / Pygame simulator comparing path planners for "dark factory" logistics: a 30×30 grid, three robots, static and moving obstacles, space-time reservation tables. A* reached goals ~5× faster than Dijkstra by exploring far fewer nodes.</p>
       <div class="chips"><span class="chip">Multi-robot planning</span><span class="chip">A* / Dijkstra / BFS</span><span class="chip">Python</span></div>
       <p style="margin:14px 0 0;display:flex;gap:18px;flex-wrap:wrap"><a class="alink" href="#isro">Case study</a><a class="alink" href="https://www.linkedin.com/posts/gautham-anil-452ab6334_isro-ursc-internshipexperience-ugcPost-7368323474819399680-xlzI/">LinkedIn post ↗</a></p>
     </div><div class="ji"><img src="/media/v3/x-ursc.jpg" alt="Main gate of U R Rao Satellite Centre" loading="lazy"></div></div></div>
     <div class="job"><div class="rv jcard"><div class="jb">
       <div class="when">MAR – APR 2025 · AMRITAPURI, KERALA</div>
-      <h3>Robotics Simulation Intern</h3><div class="org"><img src="/media/v3/s-hut.png" alt="" width="32" height="32">Hut Labs</div>
+      <h3>Robotics Simulation Intern</h3><div class="org"><a class="orglink" href="https://www.amrita.edu/center/hut-labs/" target="_blank" rel="noopener"><img src="/media/v3/s-hut.png" alt="" width="32" height="32"><span class="onm">Hut Labs</span><span class="dom">amrita.edu/hut-labs <b>↗</b></span></a></div>
       <p class="t cl">A pick-and-place ramp robot in ROS 2 and Gazebo, built by seven interns across two teams: the base climbs a ramp, grabs fruit at the top and throws it back down. My part was the manipulator. Published at IEEE ICRM 2025, and it grew into the COCO robot. Mentor: Dr. Rajesh Kannan Megalingam.</p>
       <div class="chips"><span class="chip">ROS 2</span><span class="chip">Gazebo</span><span class="chip">URDF</span><span class="chip">IEEE publication</span></div>
       <p style="margin:14px 0 0;display:flex;gap:18px;flex-wrap:wrap"><a class="alink" href="#coco">Case study</a><a class="alink" href="https://www.linkedin.com/posts/gautham-anil-452ab6334_during-the-short-break-in-march-2025-ugcPost-7354140335809142784-02Me/">LinkedIn post ↗</a></p>
@@ -982,14 +1000,14 @@ footer{max-width:1160px;margin:0 auto;padding:40px 16px 48px;display:flex;justif
     <div class="ed"><div class="im"><img src="/media/v3/grad-stage.jpg" alt="Gautham receiving his B.Tech degree on stage at the Amrita convocation" loading="lazy" style="object-position:center 12%"></div><div class="bd">
       <span class="tag">2022 – 2026 · AMRITAPURI, KERALA · GRADUATED AUG 2026</span>
       <h3><img src="/media/v3/s-amrita.png" alt="" width="32" height="32">B.Tech, Automation &amp; Robotics Engineering</h3>
-      <p>Amrita Vishwa Vidyapeetham · NAAC A++ · NIRF 2024 #7 university</p>
+      <p class="org edorg"><a class="orglink" href="https://www.amrita.edu/campus/amritapuri/" target="_blank" rel="noopener"><span class="onm">Amrita Vishwa Vidyapeetham</span><span class="dom">amrita.edu <b>↗</b></span></a><span class="edmeta">NAAC A++ · NIRF 2024 #7 university</span></p>
       <div class="chips" style="margin-bottom:16px"><span class="chip">Kinematics &amp; dynamics</span><span class="chip">Control systems</span><span class="chip">Embedded systems</span><span class="chip">Sensors &amp; instrumentation</span><span class="chip">Industrial automation &amp; PLC</span><span class="chip">AI in robotics</span></div>
       <div class="prog"><span>PHYSICAL ROBOTICS</span><i>→</i><span>CONTROL</span><i>→</i><span>ROS 2</span><i>→</i><span>SIMULATION</span><i>→</i><span>NAVIGATION</span><i>→</i><span>MULTI-ROBOT</span></div>
       <p style="margin:18px 0 0;display:flex;gap:18px;flex-wrap:wrap"><a class="alink" href="https://www.linkedin.com/feed/update/urn:li:activity:7495009988227166208/">Convocation post on LinkedIn ↗</a></p>
     </div></div>
     <div class="ed"><div class="bd">
       <span class="tag">2010 – 2022 · THIRUVANANTHAPURAM</span>
-      <h3><img src="/media/v3/s-loyola.png" alt="" width="32" height="32">Loyola School</h3>
+      <h3 class="org edh"><a class="orglink" href="https://www.loyolaschooltrivandrum.com/" target="_blank" rel="noopener"><img src="/media/v3/s-loyola.png" alt="" width="32" height="32"><span class="onm">Loyola School</span><span class="dom">loyolaschooltrivandrum.com <b>↗</b></span></a></h3>
       <p>Grades 1–12, the whole run at a single school, primary through higher secondary. Where the schooling, and the tinkering, started.</p>
       <div style="border-top:1px solid var(--line);margin-top:18px;padding-top:18px">
         <span class="tag">OUTREACH · DEC 2024</span>
