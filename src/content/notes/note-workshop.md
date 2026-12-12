@@ -3,7 +3,7 @@ index: "NOTE 05"
 date: "2024-12"
 title: "Fifty students, first microcontrollers"
 tags: ["OUTREACH", "TEACHING", "ARDUINO"]
-linkedinPost: "https://www.linkedin.com/posts/gautham-anil-452ab6334_arduinoworkshop-tinkercad-handsonlearning-ugcPost-7270519204263428097-I9Ao/"
+linkedinPost: "https://www.linkedin.com/posts/gautham-anil21_arduinoworkshop-tinkercad-handsonlearning-ugcPost-7270519204263428097-I9Ao/"
 image:
   src: "/media/archive/workshop-poster.jpg"
   width: 565

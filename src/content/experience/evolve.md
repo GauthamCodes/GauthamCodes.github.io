@@ -18,7 +18,7 @@ map:
   alt: "Map of the Vellayil and Nadakkave area of Kozhikode, Kerala, with the location marked"
   place: "VELLAYIL · KOZHIKODE"
 oneLiner: "Firmware for Arduino + PIC microcontrollers; sensor interfacing"
-linkedinPost: "https://www.linkedin.com/posts/gautham-anil-452ab6334_embeddedsystems-internshipexperience-arduino-ugcPost-7295862139905331200-Heek/"
+linkedinPost: "https://www.linkedin.com/posts/gautham-anil21_embeddedsystems-internshipexperience-arduino-ugcPost-7295862139905331200-Heek/"
 connected:
   - label: "EARLIER BUILDS — THE EMBEDDED ARCHIVE"
     href: "/systems/#archive"

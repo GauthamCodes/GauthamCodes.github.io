@@ -3,7 +3,7 @@ index: "NOTE 02"
 date: "2025-09"
 title: "Inside a satellite centre — the internship note"
 tags: ["ISRO", "URSC", "INTERNSHIP"]
-linkedinPost: "https://www.linkedin.com/posts/gautham-anil-452ab6334_isro-ursc-internshipexperience-ugcPost-7368323474819399680-xlzI/"
+linkedinPost: "https://www.linkedin.com/posts/gautham-anil21_isro-ursc-internshipexperience-ugcPost-7368323474819399680-xlzI/"
 image:
   src: "/media/isro/astar-explore.jpg"
   width: 880
