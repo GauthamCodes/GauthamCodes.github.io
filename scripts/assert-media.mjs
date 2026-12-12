@@ -1,6 +1,7 @@
 // assert-media.mjs — mechanical R15 enforcement, run before every build
 // (`npm run build` = assert → astro build). Fails the build if:
-//   1. any .mp4 exists anywhere under public/       (WebM/VP9 only)
+//   1. any .mp4 under public/ that is not an H.264 fallback sitting beside
+//      a same-name .webm (WebM/VP9 stays the primary format)
 //   2. any file under public/media exceeds 3 MB     (R15 budget)
 //   3. any .webm lacks a sibling <name>-poster.jpg  (poster required)
 import { readdirSync, statSync } from "node:fs"
@@ -19,7 +20,12 @@ function walk(dir) {
     }
     const ext = extname(name).toLowerCase()
     if (ext === ".mp4") {
-      failures.push(`stray .mp4 in public/: ${p} — R15 requires WebM/VP9`)
+      const twin = join(dirname(p), basename(p, ".mp4") + ".webm")
+      try {
+        statSync(twin)
+      } catch {
+        failures.push(`stray .mp4 in public/: ${p} — an .mp4 is only allowed as a fallback beside a same-name .webm`)
+      }
     }
     if (p.includes("media") && st.size > LIMIT) {
       failures.push(`${p} is ${(st.size / 1048576).toFixed(2)} MB — R15 cap is 3 MB`)
