@@ -56,7 +56,7 @@ body::after{content:"";position:fixed;left:50%;top:-30vh;width:120vw;height:80vh
 .manifesto{margin-top:72px!important;padding:56px 16px!important}
 .lede{font-size:16px!important;margin-bottom:28px!important}
 .job{padding-left:34px!important}
-.tl::before{left:7px!important}.tl > .fill{left:6px!important}.job::before{left:0!important}
+.tl::before{left:7px!important}.tl > .fill{left:6px!important}.job::before{left:0!important}.job.tend::before,.tl.done .job.tend::after{left:-3px!important}
 }
 .topnav{transition:transform .35s ease}
 .topnav.hide{transform:translateY(-100%)}
@@ -528,6 +528,19 @@ code{font-family:var(--mono);font-size:.9em;background:var(--card2);padding:1px 
 .job{position:relative;padding:0 0 40px 46px}
 .job::before{content:"";position:absolute;left:4px;top:7px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--ink3)}
 .tl > .fill{left:10px}
+.tl[data-fill-end]::before{bottom:auto;height:calc(var(--end,100%) - 8px);background:linear-gradient(var(--accent),var(--line) 22%,var(--line) 78%,color-mix(in srgb,var(--accent2) 55%,var(--line)))}
+.tl[data-fill-end] > .fill{height:calc(var(--p,0)*var(--end,100%))}
+.job.tend{padding-bottom:0;min-height:30px}
+.job.tend::before{left:1px;top:4px;width:22px;height:22px;border:2px solid var(--accent2);background:var(--bg);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent2) 14%,transparent)}
+.job.tend.on::before{background:radial-gradient(circle,var(--bg) 0 3px,var(--accent2) 4px 100%);border-color:var(--accent2);box-shadow:0 0 0 6px color-mix(in srgb,var(--accent2) 22%,transparent),0 0 26px var(--accent2)}
+.tl.done .job.tend::after{content:"";position:absolute;left:1px;top:4px;width:22px;height:22px;border-radius:50%;border:2px solid var(--accent2);animation:tendpulse 1.6s ease-out 1;pointer-events:none}
+@keyframes tendpulse{from{transform:scale(1);opacity:.9}to{transform:scale(2.6);opacity:0}}
+.tendin{display:inline-flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);padding:2px 0}
+.tendin b{font-size:17px;font-weight:600}
+.tendin .tgo{font-size:14px;color:var(--accent2)}
+.tendin .tgo i{font-style:normal;display:inline-block;transition:transform .25s}
+.tendin:hover .tgo i{transform:translateY(3px)}
+@media (prefers-reduced-motion:reduce){.tl.done .job.tend::after{animation:none;display:none}}
 .job::before{transition:all .35s ease;z-index:2}
 .job.on::before{border-color:var(--accent);background:var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 22%,transparent)}
 .job.cur::before{border-color:var(--accent);background:var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 22%,transparent)}
@@ -844,7 +857,7 @@ footer{max-width:1160px;margin:0 auto;padding:40px 16px 48px;display:flex;justif
   <p class="eyebrow">Experience</p>
   <h2 class="h2">Where I've worked</h2>
   <p class="lede">From embedded firmware to mission planning to robot arms. Each role moved me a layer further up the stack.</p>
-  <div class="tl" data-fill><i class="fill" aria-hidden="true"></i>
+  <div class="tl" data-fill data-fill-end><i class="fill" aria-hidden="true"></i>
     <div class="job cur"><div class="rv jcard"><div class="jb">
       <div class="when">OCT 2026 – PRESENT · MANYATA TECH PARK, BENGALURU</div>
       <h3>Technical Intern</h3><div class="org wm"><a class="orglink" href="https://www.agile-robots.com/" target="_blank" rel="noopener"><span class="wmk wmk-agile"><img src="/media/v3/w-agile.png" alt="Agile Robots" width="104" height="16"></span><span class="wmt">Agile Robots SE</span><span class="dom">agile-robots.com <b>↗</b></span></a></div>
@@ -880,6 +893,7 @@ footer{max-width:1160px;margin:0 auto;padding:40px 16px 48px;display:flex;justif
       <div class="chips"><span class="chip">Arduino</span><span class="chip">PIC16F877A</span><span class="chip">Sensor integration</span><span class="chip">MPLAB</span></div>
       <p style="margin:14px 0 0"><a class="alink" href="https://www.linkedin.com/posts/gautham-anil21_embeddedsystems-internshipexperience-arduino-ugcPost-7295862139905331200-Heek/" target="_blank" rel="noopener">LinkedIn post ↗</a></p>
     </div><div class="ji"><img src="/media/v3/x-evolve.jpg" alt="Firmware bench with a board and breadboard" loading="lazy"></div></div></div>
+    <div class="job tend"><a class="tendin rv" href="#education"><span class="when">2022 · WHERE IT STARTED</span><b>B.Tech, Automation &amp; Robotics at Amrita</b><span class="tgo">See education <i aria-hidden="true">↓</i></span></a></div>
   </div>
 </section>
 
@@ -963,7 +977,7 @@ footer{max-width:1160px;margin:0 auto;padding:40px 16px 48px;display:flex;justif
         <span>▸ OUTREACH: LED AN ARDUINO WORKSHOP FOR ~50 SCHOOL STUDENTS</span>
       </div>
     </div>
-    <figure class="photo" style="margin:0"><img src="/media/v3/about-me.jpg" alt="Gautham Anil with the Agile ONE humanoid at the Agile Robots stand, DIDAC India 2026" loading="lazy" style="object-position:center 65%"></figure>
+    <figure class="photo" style="margin:0"><img src="/media/v3/about-me.jpg" alt="Gautham explaining the Franka FR3 arm to visitors at the Agile Robots stand, DIDAC India 2026" loading="lazy" width="1200" height="1500" style="object-position:center 30%"></figure>
   </div>
 
   <p class="hint">SWIPE <b>→</b></p>
@@ -1134,12 +1148,13 @@ var links=d.querySelectorAll('.navlinks a[href^="#"]'),nav=d.querySelector('.nav
 var secs=[];for(var z=0;z<links.length;z++){var t=d.getElementById(links[z].getAttribute('href').slice(1));if(t)secs.push([t,links[z]])}
 var tick=false;
 var kidsOf=[];for(var f0=0;f0<fills.length;f0++){kidsOf.push(fills[f0].querySelectorAll(':scope > div,:scope > .job'))}
+var ends=[];for(var f1=0;f1<fills.length;f1++){ends.push(fills[f1].hasAttribute('data-fill-end')?fills[f1].querySelector(':scope > .tend'):null)}
 var upd=function(){tick=false;var vh=innerHeight,anchor=vh*0.62,sy=scrollY;
  var h=root.scrollHeight-vh,ps=[],ons=[],act=null;
- for(var f=0;f<fills.length;f++){var rc=fills[f].getBoundingClientRect(),p=(anchor-rc.top)/rc.height;ps.push(p<0?0:p>1?1:p);var ks=kidsOf[f],o=[];for(var x=0;x<ks.length;x++){o.push(ks[x].getBoundingClientRect().top+30<anchor)}ons.push(o)}
+ for(var f=0;f<fills.length;f++){var rc=fills[f].getBoundingClientRect(),len=rc.height;if(ends[f]){len=ends[f].offsetTop+17;fills[f].style.setProperty('--end',len+'px')}var p=(anchor-rc.top)/len;ps.push(p<0?0:p>1?1:p);var ks=kidsOf[f],o=[];for(var x=0;x<ks.length;x++){o.push(ks[x].getBoundingClientRect().top+30<anchor)}ons.push(o)}
  for(var y=0;y<secs.length;y++){if(secs[y][0].getBoundingClientRect().top<vh*0.35)act=secs[y][1]}
  bar.style.setProperty('--sp',h>0?Math.min(sy/h,1):0);
- for(f=0;f<fills.length;f++){fills[f].style.setProperty('--p',ps[f].toFixed(4));var ks2=kidsOf[f];for(x=0;x<ks2.length;x++){ks2[x].classList.toggle('on',ons[f][x])}}
+ for(f=0;f<fills.length;f++){fills[f].style.setProperty('--p',ps[f].toFixed(4));if(ends[f])fills[f].classList.toggle('done',ps[f]>=1);var ks2=kidsOf[f];for(x=0;x<ks2.length;x++){ks2[x].classList.toggle('on',ons[f][x])}}
  if(act!==cur){if(cur)cur.classList.remove('act');if(act){act.classList.add('act');if(nav.scrollWidth>nav.clientWidth){nav.scrollTo({left:act.offsetLeft-nav.clientWidth/2+act.offsetWidth/2,behavior:reduce?'auto':'smooth'})}}cur=act}
 };
 var on=function(){if(!tick){tick=true;requestAnimationFrame(upd)}};
