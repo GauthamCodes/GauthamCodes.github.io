@@ -342,17 +342,17 @@ html{overflow-x:clip}
     </div>
 
     <div class="mosaic" style="display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:200px 200px;gap:12px;">
-      <figure style="position:relative;margin:0;grid-row:span 2;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--card2);">
+      <figure style="position:relative;margin:0;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--card2);grid-row:span 2;">
+        <img src="/media/v3/cell-hero.jpg" alt="The Humanoid Cell at DIDAC India 2026: a Franka Research 3 arm with a camera on its flange beside the Agile ONE humanoid, under the Agile Robots sign" style="width:100%;height:100%;object-fit:cover;object-position:60% center;">
+        <figcaption style="position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;align-items:end;gap:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:#fff;"><span style="background:rgba(0,0,0,.6);padding:5px 9px;border-radius:7px;">HUMANOID CELL · FR3 · DIDAC 2026</span><span style="background:#E8490F;padding:5px 8px;border-radius:7px;">300+ FILMED</span></figcaption>
+      </figure>
+      <figure style="position:relative;margin:0;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--card2);">
         <video src="/media/v3/paamb-gait.webm" poster="/media/v3/paamb-gait-poster.jpg" autoplay muted loop playsinline style="background:#111 url(/media/v3/paamb-gait-poster.jpg) center/cover no-repeat;width:100%;height:100%;object-fit:cover;"></video>
-        <figcaption style="position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;align-items:end;gap:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:#fff;"><span style="background:rgba(0,0,0,.6);padding:5px 9px;border-radius:7px;">PAAMB · 7 JOINTS · REAL HARDWARE</span><span style="background:#E8490F;padding:5px 8px;border-radius:7px;">● REC</span></figcaption>
+        <figcaption style="position:absolute;left:10px;bottom:10px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:#fff;background:rgba(0,0,0,.6);padding:4px 8px;border-radius:7px;">PAAMB · 7 JOINTS · REAL HARDWARE</figcaption>
       </figure>
       <figure style="position:relative;margin:0;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--card2);">
-        <img src="/media/v3/lerobot.jpg" alt="Hand-guiding the LeRobot arm" style="width:100%;height:100%;object-fit:cover;">
-        <figcaption style="position:absolute;left:10px;bottom:10px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:#fff;background:rgba(0,0,0,.6);padding:4px 8px;border-radius:7px;">6-DOF ARM · TEACH &amp; REPLAY</figcaption>
-      </figure>
-      <figure style="position:relative;margin:0;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--card2);">
-        <video src="/media/v3/isro-sim.webm" poster="/media/v3/isro-poster.jpg" autoplay muted loop playsinline style="background:#111 url(/media/v3/isro-poster.jpg) center/cover no-repeat;width:100%;height:100%;object-fit:cover;"></video>
-        <figcaption style="position:absolute;left:10px;bottom:10px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:#fff;background:rgba(0,0,0,.6);padding:4px 8px;border-radius:7px;">ISRO-URSC · MULTI-ROBOT A*</figcaption>
+        <img src="/media/v3/coco-hero.jpg" alt="The COCO mobile manipulator with its arm and gripper in Gazebo Harmonic" style="width:100%;height:100%;object-fit:cover;object-position:35% 60%;">
+        <figcaption style="position:absolute;left:10px;bottom:10px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:#fff;background:rgba(0,0,0,.6);padding:4px 8px;border-radius:7px;">COCO · ROS 2 JAZZY · HARMONIC</figcaption>
       </figure>
     </div>
     </div>
@@ -551,6 +551,7 @@ code{font-family:var(--mono);font-size:.9em;background:var(--card2);padding:1px 
 .pub p{margin:0;color:var(--ink2);font-size:15px}
 .btn{display:inline-block;text-decoration:none;padding:12px 20px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600;font-size:14.5px;white-space:nowrap}
 @media (max-width:720px){.pub{grid-template-columns:1fr}}
+.pubs{display:grid;gap:14px}.pub2{background:var(--card)}.pub2 .ic{background:color-mix(in srgb,var(--accent) 18%,var(--card2));color:var(--accent)}.pub h3{line-height:1.3}
 </style><style>
 .repos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
 .repo{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:22px;display:flex;flex-direction:column;gap:10px}
@@ -595,7 +596,7 @@ footer{max-width:1160px;margin:0 auto;padding:40px 16px 48px;display:flex;justif
 </style><section class="wrap" aria-label="Highlights">
   <div class="stats">
     <div class="stat rv"><b data-count="5">5</b><span>Robotics internships, from Evolve to Agile Robots</span></div>
-    <div class="stat rv" style="--d:.08s"><b>IEEE</b><span>ICRM 2025 paper, on Xplore and Scopus</span></div>
+    <div class="stat rv" style="--d:.08s"><b data-count="3">3</b><span>IEEE ICRM papers: one published, two accepted for 2026</span></div>
     <div class="stat rv" style="--d:.16s"><b data-count="13" data-suf="+">13+</b><span>Robots and systems built, physical and simulated</span></div>
     <div class="stat rv" style="--d:.24s"><b data-count="50" data-pre="~">~50</b><span>School students taught their first microcontroller</span></div>
   </div>
@@ -612,7 +613,41 @@ footer{max-width:1160px;margin:0 auto;padding:40px 16px 48px;display:flex;justif
 <section class="wrap sec" id="work">
   <p class="eyebrow">Selected work</p>
   <h2 class="h2">Systems I've built end to end</h2>
-  <p class="lede">Three deep case studies first. Open any of them for the system design, what I built, what broke and how I fixed it.</p>
+  <p class="lede">Four deep case studies first, starting with what I built at Agile Robots. Open any of them for the system design, what I built, what broke and how I fixed it.</p>
+
+  <!-- HUMANOID CELL -->
+  <article class="cs rv grad-border" id="cell">
+    <div class="cs-head">
+      <div class="cs-media"><img src="/media/v3/cell-wide.jpg" alt="The Humanoid Cell on the Agile Robots stand: a Franka Research 3 arm with a camera on its flange, the Agile ONE humanoid behind it and the operator screen beside it" loading="lazy" style="object-position:45% center"><span class="lbl">AGILE ROBOTS · BOOTH B5 · DIDAC INDIA 2026</span></div>
+      <div class="cs-intro">
+        <span class="tag hot">INDUSTRY · AGILE ROBOTS · 2026</span>
+        <h3>Humanoid Cell: a Franka FR3 as the camera operator</h3>
+        <p class="hook">Three days, one robot arm behind the camera, 300+ visitors filmed.</p>
+        <p class="d">The main FR3 system on the Agile Robots stand at DIDAC India 2026. Visitors picked a robot motion in a custom app, the FR3 filmed them beside the Agile ONE humanoid, and each one left with a watermarked photo and video in their Gmail and WhatsApp.</p>
+        <div class="chips"><span class="chip">Franka Research 3</span><span class="chip">Custom kiosk app</span><span class="chip">Motion presets</span><span class="chip">Watermarked photo + video</span><span class="chip">Gmail + WhatsApp delivery</span></div>
+        <p style="margin:20px 0 0;display:flex;gap:18px;flex-wrap:wrap"><a class="alink" href="https://www.linkedin.com/feed/update/urn:li:activity:7531754346741399552/" target="_blank" rel="noopener">See it on LinkedIn ↗</a></p>
+      </div>
+    </div>
+    <div class="results">
+      <div><b>300+</b><span>Visitors filmed by the FR3</span></div>
+      <div><b>3 days</b><span>Live on the stand at BIEC, Bengaluru</span></div>
+      <div><b>2 channels</b><span>Every clip delivered by Gmail and WhatsApp</span></div>
+    </div>
+    <details class="more">
+      <summary>Read the full case study</summary>
+      <div class="more-body">
+        <div class="cols">
+          <div><h4>THE FLOW</h4><p>A visitor types their details into the kiosk app at the stall, gets a token and picks a robot motion. They step into the cell beside the Agile ONE humanoid, and the FR3, with a camera on its flange, runs that motion and films them.</p><p>Each photo and video is watermarked with the logo, gets its audio, is stored automatically and then goes out to the visitor by Gmail and WhatsApp.</p></div>
+          <div><h4>THE DESIGN CHOICE</h4><p>The first plan was a chatbot that ran the whole thing inside WhatsApp. Visitors at the stall had little or no internet, so sign-up moved to a kiosk and delivery moved to afterwards. Nobody needed a signal to take part.</p></div>
+        </div>
+        <div class="gallery">
+          <figure><img src="/media/v3/cell-me.jpg" alt="Gautham with the Agile ONE humanoid at the Agile Robots stand" loading="lazy" style="object-position:center 30%"><figcaption>ME WITH THE AGILE ONE HUMANOID · BOOTH B5</figcaption></figure>
+          <figure><img src="/media/v3/didac-split.jpg" alt="Gautham beside the FR3, and the same scene as filmed by the robot" loading="lazy" style="object-position:center 35%"><figcaption>BEHIND THE SCENES · AND WHAT THE FR3 SEES</figcaption></figure>
+        </div>
+        <p class="credit">Built at Agile Robots SE for the company's DIDAC India 2026 stand, alongside the Franka GELLO Duo teleoperation demo I also worked on.</p>
+      </div>
+    </details>
+  </article>
 
   <!-- PAAMB -->
   <article class="cs rv grad-border"id="paamb">
@@ -622,7 +657,7 @@ footer{max-width:1160px;margin:0 auto;padding:40px 16px 48px;display:flex;justif
         <span class="tag hot">HARDWARE · 2025–26</span>
         <h3>PAAMB: bioinspired robotic snake for pipeline inspection</h3>
         <p class="hook">Seven joints. Three gaits. A pipeline it has to inspect from the inside.</p>
-        <p class="d">A snake robot's cross-section is its entire footprint. If seven joints can move like one body, hold a camera steady and carry their own sensing, a pipe no person can safely enter becomes inspectable from within.</p>
+        <p class="d">A snake robot's cross-section is its entire footprint. If seven joints can move like one body, hold a camera steady and carry their own sensing, a pipe no person can safely enter becomes inspectable from within. The work is accepted as a paper at IEEE ICRM 2026.</p>
         <div class="chips"><span class="chip">ESP32 ×3</span><span class="chip">PCA9685</span><span class="chip">ESP32-CAM</span><span class="chip">FOMO / TFLite</span><span class="chip">Flask</span><span class="chip">Fusion 360 FEA</span></div>
         <p style="margin:20px 0 0;display:flex;gap:18px;flex-wrap:wrap"><a class="alink" href="https://github.com/GauthamCodes/PAAMB-Bioinspired-Robotic-Snake-for-Pipeline-Surveillance" target="_blank" rel="noopener">Repository ↗</a><a class="alink" href="https://www.linkedin.com/posts/gautham-anil21_robotics-embeddedsystems-mechatronics-ugcPost-7468633458072780801-pXCl/" target="_blank" rel="noopener">Build story on LinkedIn ↗</a></p>
       </div>
@@ -659,7 +694,7 @@ footer{max-width:1160px;margin:0 auto;padding:40px 16px 48px;display:flex;justif
   <!-- COCO -->
   <article class="cs rv grad-border"id="coco">
     <div class="cs-head">
-      <div class="cs-media"><img src="/media/v3/coco.jpg" alt="COCO robot with its arm in a Gazebo world with a ramp" loading="lazy"><span class="lbl">GAZEBO · PICK-AND-PLACE RAMP WORLD</span></div>
+      <div class="cs-media"><img src="/media/v3/coco-hero.jpg" alt="The COCO mobile manipulator with its 3-DOF arm and gripper in Gazebo Harmonic" loading="lazy" style="object-position:35% 60%"><span class="lbl">GAZEBO HARMONIC · AFTER THE JAZZY PORT</span></div>
       <div class="cs-intro">
         <span class="tag hot">ROS 2 · 2025–26</span>
         <h3>COCO: ROS 2 mobile manipulator platform</h3>
@@ -686,10 +721,10 @@ footer{max-width:1160px;margin:0 auto;padding:40px 16px 48px;display:flex;justif
           <div><strong>Three smaller faults on the way:</strong> passive rear wheels misbehaving, the arm oscillating at spawn, and mixed wheel joint axes from the CAD import. All tracked down and fixed.</div>
         </div></div>
         <div class="gallery">
-          <figure><img src="/media/v3/coco-teleop.jpg" alt="Teleop terminal with colcon build" loading="lazy"><figcaption>TELEOP + COLCON · MANIPULATOR TELEOP NODE LIVE</figcaption></figure>
-          <figure><img src="/media/v3/coco.jpg" alt="Gazebo ramp world" loading="lazy"><figcaption>GAZEBO CLASSIC ERA · THE "BEFORE" HALF OF THE PORT</figcaption></figure>
+          <figure><img src="/media/v3/coco-classic.jpg" alt="COCO in the Gazebo Classic ramp world" loading="lazy"><figcaption>BEFORE · HUMBLE + GAZEBO CLASSIC RAMP WORLD</figcaption></figure>
+          <figure><img src="/media/v3/coco-carry.jpg" alt="COCO carrying a red cube in its gripper in Gazebo Harmonic" loading="lazy"><figcaption>AFTER · JAZZY + HARMONIC, ARM CARRYING A CUBE</figcaption></figure>
         </div>
-        <p class="credit">Grew out of a Hut Labs internship: a pick-and-place ramp robot built by seven interns across two teams. My part was the manipulator; teammates built the ramp and base and led the ROS 2 / Gazebo integration. Mentor: Dr. Rajesh Kannan Megalingam.</p>
+        <p class="credit">Grew out of a HuT Labs internship: a pick-and-place ramp robot built by a four-person intern team. My part was the manipulator; teammates built the ramp and base and led the ROS 2 / Gazebo integration. Mentor: Dr. Rajesh Kannan Megalingam.</p>
       </div>
     </details>
   </article>
@@ -749,10 +784,6 @@ footer{max-width:1160px;margin:0 auto;padding:40px 16px 48px;display:flex;justif
   <h3 style="font-size:24px;margin:24px 0 18px;letter-spacing:-0.015em">More systems</h3>
   <p class="hint">SWIPE <b>→</b></p>
   <div class="sys">
-    <article class="sc rv" id="eyrc"><div class="im"><div class="ph"><svg viewBox="0 0 320 180" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a robot arm and a small rover sorting coloured ore on a red planet"><defs><linearGradient id="mars2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A1A2E"/><stop offset=".55" stop-color="#7A2E1C"/><stop offset="1" stop-color="#C8572A"/></linearGradient></defs><rect width="320" height="180" fill="url(#mars2)"/><circle cx="262" cy="34" r="16" fill="#FFB347" opacity=".85"/><g fill="#fff" opacity=".7"><circle cx="40" cy="22" r="1.2"/><circle cx="96" cy="40" r="1"/><circle cx="150" cy="16" r="1.3"/><circle cx="210" cy="52" r="1"/></g><path d="M0 128 Q60 112 120 124 T240 118 T320 126 V180 H0Z" fill="#5A2214" opacity=".7"/><rect x="52" y="124" width="56" height="18" rx="3" fill="#2B3038"/><g stroke="#E9EDF2" stroke-width="9" stroke-linecap="round" fill="none"><path d="M80 124 V96 L112 70 L146 88"/></g><circle cx="80" cy="96" r="6" fill="#4FD1C5"/><circle cx="112" cy="70" r="6" fill="#4FD1C5"/><path d="M146 88 v10" stroke="#9AA4B1" stroke-width="5" stroke-linecap="round"/><g><rect x="138" y="132" width="14" height="14" rx="2" fill="#2C6BFF"/><rect x="158" y="134" width="13" height="13" rx="2" fill="#2FBF71"/><rect x="176" y="131" width="15" height="15" rx="2" fill="#FF7A2B"/></g><g transform="translate(212 118)"><rect x="0" y="0" width="64" height="26" rx="7" fill="#F2F4F7"/><rect x="8" y="-10" width="22" height="12" rx="3" fill="#FFB347"/><circle cx="14" cy="28" r="7" fill="#1C2026"/><circle cx="50" cy="28" r="7" fill="#1C2026"/></g><path d="M196 156 C230 168 268 160 300 150" stroke="#FFB347" stroke-width="2" stroke-dasharray="4 5" fill="none" opacity=".8"/></svg></div></div><div class="bd">
-      <span class="tag">COMPETITION · eYRC 2026–27</span><h4>Strata Cobot: Round 1</h4><p class="hk">Find the ore, move the arm, drive the rover. Three skills a two-robot Mars colony needs.</p>
-      <details class="spec"><summary>Specs</summary><dl class="sheet"><div><dt>CONTEST</dt><dd>e-Yantra Robotics Competition, IIT Bombay · Team 2200</dd></div><div><dt>STACK</dt><dd>ROS 2 Jazzy, Gazebo Harmonic, Python</dd></div><div><dt>SEE</dt><dd>RGB-D camera → colour masks → depth → a 3D frame for every ore</dd></div><div><dt>REACH</dt><dd>UR arm tool steered through five waypoints with closed-loop servoing</dd></div><div><dt>DRIVE</dt><dd>eBot rover follows ten waypoints with its own A* on an inflated map</dd></div><div><dt>LESSON</dt><dd>A loose heading check let the rover drift; tighter turns and more clearance fixed it</dd></div></dl></details>
-      <div class="ft"><a class="alink" href="https://www.e-yantra.org/" target="_blank" rel="noopener">About e-Yantra ↗</a></div></div></article>
     <article class="sc rv"><div class="im"><img src="/media/v3/lerobot.jpg" alt="Hand guiding the 3D-printed arm with live servo feedback on a laptop" loading="lazy"></div><div class="bd">
       <span class="tag">HARDWARE · 2026</span><h4>LeRobot 6-DOF arm: teach and replay</h4><p class="hk">No microcontroller. Six servos on one serial bus, and a bus that sometimes lied.</p>
       <details class="spec"><summary>Specs</summary><dl class="sheet"><div><dt>SERVOS</dt><dd>6× Feetech ST3215, daisy-chained</dd></div><div><dt>CONTROL</dt><dd>Python, 3 threads at 50 Hz: read, control, record</dd></div><div><dt>MODE</dt><dd>Grab the arm, move it, play it back</dd></div><div><dt>DEBUG</dt><dd>Intermittent bus faults chased at protocol level</dd></div></dl></details>
@@ -765,7 +796,7 @@ footer{max-width:1160px;margin:0 auto;padding:40px 16px 48px;display:flex;justif
       <span class="tag">AERIAL · 2025</span><h4>UAV strategic deconfliction</h4><p class="hk">"Is this mission safe to fly?" answered in continuous time, with no missed near-miss.</p>
       <details class="spec"><summary>Specs</summary><dl class="sheet"><div><dt>MATH</dt><dd>Closed-form CPA, solved as a quadratic, not sampled</dd></div><div><dt>WHY EXACT</dt><dd>A 1 s time step can miss a 0.5 s near-miss</dd></div><div><dt>RESOLVER</dt><dd>Searches minimal departure delays</dd></div><div><dt>INTERFACES</dt><dd>Streamlit 3D, FastAPI, CLI</dd></div></dl></details>
       <div class="ft"><a class="alink" href="https://github.com/GauthamCodes/UAV-Strategic-Deconfliction-in-Shared-Airspace-" target="_blank" rel="noopener">Repository ↗</a></div></div></article>
-    <article class="sc rv"><div class="im"><img src="/media/v3/turtlebot.jpg" alt="TurtleBot3 in Gazebo detecting a red ball with Nav2 output in a terminal" loading="lazy"></div><div class="bd">
+    <article class="sc rv"><div class="im"><img src="/media/v3/turtlebot-view.jpg" alt="TurtleBot3 in Gazebo sweeping its lidar toward a red ball" loading="lazy"></div><div class="bd">
       <span class="tag">PERCEPTION · 2025</span><h4>TurtleBot3 red-ball tracker</h4><p class="hk">Find the red ball. Then actually drive to it.</p>
       <details class="spec"><summary>Specs</summary><dl class="sheet"><div><dt>DETECTION</dt><dd>HSV masking, centroid and area → bearing, distance</dd></div><div><dt>BEHAVIOR</dt><dd>Search → detect → Nav2 goal → drive</dd></div><div><dt>LOOP</dt><dd>Closed-loop visual servoing</dd></div></dl></details>
       <div class="ft"><a class="alink" href="https://github.com/GauthamCodes/red_ball_nav" target="_blank" rel="noopener">Repository ↗</a></div></div></article>
@@ -774,10 +805,10 @@ footer{max-width:1160px;margin:0 auto;padding:40px 16px 48px;display:flex;justif
       <span class="tag">AI AGENTS · 2026</span><h4>AI accounts-payable agent</h4><p class="hk">Six agents, three safety gates, seven passing tests.</p>
       <details class="spec"><summary>Specs</summary><dl class="sheet"><div><dt>PATTERN</dt><dd>LangGraph supervisor routing six agents</dd></div><div><dt>SAFETY</dt><dd>Three hard gates before money moves</dd></div><div><dt>API</dt><dd>FastAPI endpoint for the whole pipeline</dd></div><div><dt>TESTS</dt><dd>7/7 end-to-end pytest</dd></div></dl></details>
       <div class="ft"><a class="alink" href="https://github.com/GauthamCodes/ai-ap-employee" target="_blank" rel="noopener">Repository ↗</a></div></div></article>
-    <article class="sc rv"><div class="im"><img src="/media/v3/didac-split.jpg" alt="Gautham at Booth B5 beside the FR3, and the same scene as filmed by the robot" loading="lazy" style="object-position:center 35%"></div><div class="bd">
-      <span class="tag">EVENT TECH · 2026</span><h4>FR3 cinematic booth at DIDAC India</h4><p class="hk">A Franka Research 3 arm as camera operator, and a goodie that lands in each visitor's WhatsApp.</p>
-      <details class="spec"><summary>Specs</summary><dl class="sheet"><div><dt>FLOW</dt><dd>Kiosk sign-up → token → pick a robot motion</dd></div><div><dt>OUTPUT</dt><dd>Branded clip sent to WhatsApp afterwards</dd></div><div><dt>WHY KIOSK</dt><dd>Visitors had little or no internet at the stall</dd></div><div><dt>REACH</dt><dd>300+ visitors filmed over 3 days</dd></div><div><dt>WHERE</dt><dd>Agile Robots, Booth B5, BIEC Bengaluru</dd></div></dl></details>
-      <div class="ft"><a class="alink" href="https://www.linkedin.com/feed/update/urn:li:activity:7531754346741399552/" target="_blank" rel="noopener">See it on LinkedIn ↗</a></div></div></article>
+    <article class="sc rv" id="eyrc"><div class="im"><div class="ph"><svg viewBox="0 0 320 180" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a robot arm and a small rover sorting coloured ore on a red planet"><defs><linearGradient id="mars2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A1A2E"/><stop offset=".55" stop-color="#7A2E1C"/><stop offset="1" stop-color="#C8572A"/></linearGradient></defs><rect width="320" height="180" fill="url(#mars2)"/><circle cx="262" cy="34" r="16" fill="#FFB347" opacity=".85"/><g fill="#fff" opacity=".7"><circle cx="40" cy="22" r="1.2"/><circle cx="96" cy="40" r="1"/><circle cx="150" cy="16" r="1.3"/><circle cx="210" cy="52" r="1"/></g><path d="M0 128 Q60 112 120 124 T240 118 T320 126 V180 H0Z" fill="#5A2214" opacity=".7"/><rect x="52" y="124" width="56" height="18" rx="3" fill="#2B3038"/><g stroke="#E9EDF2" stroke-width="9" stroke-linecap="round" fill="none"><path d="M80 124 V96 L112 70 L146 88"/></g><circle cx="80" cy="96" r="6" fill="#4FD1C5"/><circle cx="112" cy="70" r="6" fill="#4FD1C5"/><path d="M146 88 v10" stroke="#9AA4B1" stroke-width="5" stroke-linecap="round"/><g><rect x="138" y="132" width="14" height="14" rx="2" fill="#2C6BFF"/><rect x="158" y="134" width="13" height="13" rx="2" fill="#2FBF71"/><rect x="176" y="131" width="15" height="15" rx="2" fill="#FF7A2B"/></g><g transform="translate(212 118)"><rect x="0" y="0" width="64" height="26" rx="7" fill="#F2F4F7"/><rect x="8" y="-10" width="22" height="12" rx="3" fill="#FFB347"/><circle cx="14" cy="28" r="7" fill="#1C2026"/><circle cx="50" cy="28" r="7" fill="#1C2026"/></g><path d="M196 156 C230 168 268 160 300 150" stroke="#FFB347" stroke-width="2" stroke-dasharray="4 5" fill="none" opacity=".8"/></svg></div></div><div class="bd">
+      <span class="tag">COMPETITION · eYRC 2026–27</span><h4>Strata Cobot: Round 1</h4><p class="hk">Find the ore, move the arm, drive the rover. Three skills a two-robot Mars colony needs.</p>
+      <details class="spec"><summary>Specs</summary><dl class="sheet"><div><dt>CONTEST</dt><dd>e-Yantra Robotics Competition, IIT Bombay · Team 2200</dd></div><div><dt>STACK</dt><dd>ROS 2 Jazzy, Gazebo Harmonic, Python</dd></div><div><dt>SEE</dt><dd>RGB-D camera → colour masks → depth → a 3D frame for every ore</dd></div><div><dt>REACH</dt><dd>UR arm tool steered through five waypoints with closed-loop servoing</dd></div><div><dt>DRIVE</dt><dd>eBot rover follows ten waypoints with its own A* on an inflated map</dd></div><div><dt>LESSON</dt><dd>A loose heading check let the rover drift; tighter turns and more clearance fixed it</dd></div></dl></details>
+      <div class="ft"><a class="alink" href="https://www.e-yantra.org/" target="_blank" rel="noopener">About e-Yantra ↗</a></div></div></article>
   </div>
 </section>
 
@@ -817,10 +848,10 @@ footer{max-width:1160px;margin:0 auto;padding:40px 16px 48px;display:flex;justif
     <div class="job cur"><div class="rv jcard"><div class="jb">
       <div class="when">OCT 2026 – PRESENT · MANYATA TECH PARK, BENGALURU</div>
       <h3>Technical Intern</h3><div class="org wm"><a class="orglink" href="https://www.agile-robots.com/" target="_blank" rel="noopener"><span class="wmk wmk-agile"><img src="/media/v3/w-agile.png" alt="Agile Robots" width="104" height="16"></span><span class="wmt">Agile Robots SE</span><span class="dom">agile-robots.com <b>↗</b></span></a></div>
-      <p class="t cl">Bringing up the Franka Research 3 arm in simulation. For the company's DIDAC India 2026 stand (Booth B5) I built the FR3 cinematic photo and video booth with kiosk sign-up and WhatsApp delivery, and worked on the Franka GELLO Duo teleoperation demo.</p>
+      <p class="t cl">Bringing up the Franka Research 3 arm in simulation. For the company's DIDAC India 2026 stand (Booth B5) I built the Humanoid Cell, where the FR3 filmed 300+ visitors over 3 days and sent each a watermarked photo and video, and worked on the Franka GELLO Duo teleoperation demo.</p>
       <div class="chips"><span class="chip">Franka FR3</span><span class="chip">FCI</span><span class="chip">Simulation</span><span class="chip">GELLO Duo</span><span class="chip">Event automation</span></div>
-      <p style="margin:14px 0 0;display:flex;gap:18px;flex-wrap:wrap"><a class="alink" href="https://www.linkedin.com/feed/update/urn:li:activity:7531754346741399552/" target="_blank" rel="noopener">LinkedIn post ↗</a></p>
-    </div><div class="ji"><img src="/media/v3/didac-split.jpg" alt="Gautham with the FR3 at the Agile Robots booth, DIDAC India 2026" loading="lazy" style="object-position:center 30%"></div></div></div>
+      <p style="margin:14px 0 0;display:flex;gap:18px;flex-wrap:wrap"><a class="alink" href="#cell">Case study</a><a class="alink" href="https://www.linkedin.com/feed/update/urn:li:activity:7531754346741399552/" target="_blank" rel="noopener">LinkedIn post ↗</a></p>
+    </div><div class="ji"><img src="/media/v3/cell-hero.jpg" alt="The Humanoid Cell: the FR3 and the Agile ONE humanoid at DIDAC India 2026" loading="lazy" style="object-position:60% 40%"></div></div></div>
     <div class="job"><div class="rv jcard"><div class="jb">
       <div class="when">SEP – OCT 2026 · BENGALURU</div>
       <h3>Deployment Intern</h3><div class="org wm"><a class="orglink" href="https://anscer.com/" target="_blank" rel="noopener"><span class="wmk wmk-anscer"><img src="/media/v3/w-anscer.png" alt="ANSCER Robotics" width="83" height="22"></span><span class="wmt">ANSCER Robotics</span><span class="dom">anscer.com <b>↗</b></span></a></div>
@@ -837,15 +868,15 @@ footer{max-width:1160px;margin:0 auto;padding:40px 16px 48px;display:flex;justif
     </div><div class="ji"><img src="/media/v3/x-ursc.jpg" alt="Main gate of U R Rao Satellite Centre" loading="lazy"></div></div></div>
     <div class="job"><div class="rv jcard"><div class="jb">
       <div class="when">MAR – APR 2025 · AMRITAPURI, KERALA</div>
-      <h3>Robotics Simulation Intern</h3><div class="org"><a class="orglink" href="https://www.amrita.edu/center/hut-labs/" target="_blank" rel="noopener"><img src="/media/v3/s-hut.png" alt="" width="32" height="32"><span class="onm">Hut Labs</span><span class="dom">amrita.edu/hut-labs <b>↗</b></span></a></div>
-      <p class="t cl">A pick-and-place ramp robot in ROS 2 and Gazebo, built by seven interns across two teams: the base climbs a ramp, grabs fruit at the top and throws it back down. My part was the manipulator. Published at IEEE ICRM 2025, and it grew into the COCO robot. Mentor: Dr. Rajesh Kannan Megalingam.</p>
+      <h3>Student Intern</h3><div class="org"><a class="orglink" href="https://www.amrita.edu/center/hut-labs/" target="_blank" rel="noopener"><img src="/media/v3/s-hut.png" alt="" width="32" height="32"><span class="onm">HuT Labs</span><span class="dom">amrita.edu/hut-labs <b>↗</b></span></a></div>
+      <p class="t cl">A pick-and-place ramp robot in ROS 2 and Gazebo, built by a four-person intern team: the base climbs a ramp, grabs fruit at the top and throws it back down. My part was the manipulator. Published at IEEE ICRM 2025, and it grew into the COCO robot. Mentor: Dr. Rajesh Kannan Megalingam.</p>
       <div class="chips"><span class="chip">ROS 2</span><span class="chip">Gazebo</span><span class="chip">URDF</span><span class="chip">IEEE publication</span></div>
       <p style="margin:14px 0 0;display:flex;gap:18px;flex-wrap:wrap"><a class="alink" href="#coco">Case study</a><a class="alink" href="https://www.linkedin.com/posts/gautham-anil21_during-the-short-break-in-march-2025-ugcPost-7354140335809142784-02Me/" target="_blank" rel="noopener">LinkedIn post ↗</a></p>
-    </div><div class="ji"><img src="/media/v3/coco.jpg" alt="Pick-and-place ramp platform in Gazebo" loading="lazy"></div></div></div>
+    </div><div class="ji"><img src="/media/v3/hut-teleop.jpg" alt="The COCO base and 3-DOF arm in Gazebo with its TF axes shown" loading="lazy"></div></div></div>
     <div class="job"><div class="rv jcard"><div class="jb">
       <div class="when">JAN – FEB 2025 · KOZHIKODE, KERALA</div>
-      <h3>Embedded Systems Intern</h3><div class="org"><img src="/media/v3/s-evolve.png" alt="" width="32" height="32">Evolve Robotics LLP</div>
-      <p class="t cl">Firmware for Arduino and PIC16F877A microcontrollers in Embedded C, interfacing ultrasonic, IR, IMU and Bluetooth sensors, simulated and debugged in MPLAB before touching hardware.</p>
+      <h3>Project Intern</h3><div class="org"><img src="/media/v3/s-evolve.png" alt="" width="32" height="32">Evolve Robotics LLP</div>
+      <p class="t cl">Firmware for Arduino and PIC16F877A microcontrollers in Embedded C, interfacing ultrasonic, IR, motion and Bluetooth sensors, simulated and debugged in MPLAB before touching hardware.</p>
       <div class="chips"><span class="chip">Arduino</span><span class="chip">PIC16F877A</span><span class="chip">Sensor integration</span><span class="chip">MPLAB</span></div>
       <p style="margin:14px 0 0"><a class="alink" href="https://www.linkedin.com/posts/gautham-anil21_embeddedsystems-internshipexperience-arduino-ugcPost-7295862139905331200-Heek/" target="_blank" rel="noopener">LinkedIn post ↗</a></p>
     </div><div class="ji"><img src="/media/v3/x-evolve.jpg" alt="Firmware bench with a board and breadboard" loading="lazy"></div></div></div>
@@ -854,11 +885,22 @@ footer{max-width:1160px;margin:0 auto;padding:40px 16px 48px;display:flex;justif
 
 
 
-<section class="wrap" style="padding-top:24px" id="publication" aria-label="Publication">
-  <div class="pub">
-    <div class="ic">IEEE</div>
-    <div><span class="tag">PUBLICATION · ICRM 2025 · XPLORE &amp; SCOPUS</span><h3>Published at IEEE ICRM 2025</h3><p>A reproducible ROS 2 differential-drive and 3-DOF arm test platform. Peer-reviewed paper from the Hut Labs simulation work that became the COCO robot. Published January 2026.</p></div>
-    <a class="btn" href="https://ieeexplore.ieee.org/document/11349105" target="_blank" rel="noopener">Read on IEEE Xplore ↗</a>
+<section class="wrap" style="padding-top:24px" id="publication" aria-label="Publications">
+  <div class="pubs">
+    <div class="pub">
+      <div class="ic">IEEE</div>
+      <div><span class="tag hot">PUBLISHED · ICRM 2025 · XPLORE &amp; SCOPUS</span><h3>Design and Implementation of the Platform for Testing a Differential Drive Robot Using ROS2</h3><p>A reproducible ROS 2 differential-drive and 3-DOF arm test platform, from the HuT Labs simulation work that became the COCO robot. Published January 2026.</p></div>
+      <a class="btn" href="https://ieeexplore.ieee.org/document/11349105" target="_blank" rel="noopener">Read on IEEE Xplore ↗</a>
+    </div>
+    <div class="pub pub2">
+      <div class="ic">2026</div>
+      <div><span class="tag">ACCEPTED · IEEE ICRM 2026</span><h3>A Bioinspired Modular Snake Robot for Confined Pipeline Inspection with Visual Defect Detection and Gas Monitoring</h3><p>The PAAMB snake robot: seven modular joints, on-device defect detection and gas sensing.</p></div>
+      <a class="btn" href="#paamb">The robot ↓</a>
+    </div>
+    <div class="pub pub2">
+      <div class="ic">2026</div>
+      <div><span class="tag">ACCEPTED · IEEE ICRM 2026</span><h3>Design and Development of a Low Cost Six Wheeled All Terrain Robot with Rocker Bogie Inspired Spring Assisted Suspension</h3><p>A six-wheeled all-terrain robot with a spring-assisted rocker-bogie suspension.</p></div>
+    </div>
   </div>
 </section>
 
@@ -900,7 +942,7 @@ footer{max-width:1160px;margin:0 auto;padding:40px 16px 48px;display:flex;justif
     <figure><img src="/media/v3/coco-teleop.jpg" alt="Teleop terminal" loading="lazy"><figcaption>COCO · TELEOP + COLCON</figcaption></figure>
     <figure><img src="/media/v3/isro-astar.jpg" alt="A* exploration overlay" loading="lazy"><figcaption>ISRO · EVERY CELL A* EXPANDED</figcaption></figure>
     <figure><img src="/media/v3/a-joy.jpg" alt="joyRobot electronics" loading="lazy"><figcaption>JOYROBOT · ELECTRONICS</figcaption></figure>
-    <figure class="w"><img src="/media/v3/turtlebot.jpg" alt="TurtleBot3 red ball tracking" loading="lazy"><figcaption>TURTLEBOT3 · DETECT → NAV2</figcaption></figure>
+    <figure class="w"><img src="/media/v3/turtlebot-view.jpg" alt="TurtleBot3 red ball tracking" loading="lazy"><figcaption>TURTLEBOT3 · DETECT → NAV2</figcaption></figure>
     <figure class="t"><img src="/media/v3/a-poster.jpg" alt="Arduino workshop poster" loading="lazy"><figcaption>OUTREACH · WORKSHOP POSTER</figcaption></figure>
     <figure class="w v"><video src="/media/v3/paamb-demo.webm" poster="/media/v3/paamb-demo-poster.jpg" muted loop playsinline controls preload="none" style="background:#111 url(/media/v3/paamb-demo-poster.jpg) center/cover no-repeat;"></video><figcaption>PAAMB · GAIT DEMO</figcaption></figure>
   </div>
@@ -969,7 +1011,7 @@ footer{max-width:1160px;margin:0 auto;padding:40px 16px 48px;display:flex;justif
     <div><span class="yr">SEM 5 · 2024</span><div class="th"><img src="/media/v3/a-solar.jpg" alt="Solar cleaning prototype"></div><h4>Solar panel cleaning robot</h4><p>A design-thinking build for a real maintenance problem.</p></div>
     <div><span class="yr">DEC 2024</span><div class="th"><img src="/media/v3/a-workshop.jpg" alt="Workshop team"></div><h4>Taught ~50 students Arduino</h4><p>Led the team and wrote the curriculum.</p></div>
     <div><span class="yr">JAN – FEB 2025</span><div class="th"><img src="/media/v3/x-evolve.jpg" alt="Firmware bench"></div><h4>Evolve Robotics</h4><p>First firmware internship: Arduino, PIC, Embedded C.</p></div>
-    <div class="key"><span class="yr">MAR – APR 2025</span><div class="th"><img src="/media/v3/coco.jpg" alt="COCO in Gazebo"></div><h4>Hut Labs → COCO robot</h4><p>A team ROS 2 build that grew into my IEEE paper.</p></div>
+    <div class="key"><span class="yr">MAR – APR 2025</span><div class="th"><img src="/media/v3/coco-arena.jpg" alt="The COCO robot in its Gazebo arena with a ramp and objects to pick"></div><h4>HuT Labs → COCO robot</h4><p>A team ROS 2 build that grew into my IEEE paper.</p></div>
     <div><span class="yr">JUN 2025</span><div class="th"><img src="/media/v3/a-hand.jpg" alt="Bionic hand"></div><h4>Gesture-controlled bionic hand</h4><p>A printed hand that followed a flex-sensor glove.</p></div>
     <div class="key"><span class="yr">JUL – AUG 2025</span><div class="th"><img src="/media/v3/isro-planner.jpg" alt="ISRO planner view"></div><h4>ISRO-URSC</h4><p>Multi-robot planning at a satellite centre.</p></div>
     <div class="key"><span class="yr">SEP 2025 – MAR 2026</span><div class="th"><img src="/media/v3/paamb.jpeg" alt="PAAMB"></div><h4>PAAMB snake robot</h4><p>Seven joints, three gaits, a pipe to inspect from inside.</p></div>
@@ -1185,7 +1227,7 @@ d.querySelectorAll('.sys,.notes,#now,.ttdw,.skills,.bench').forEach(function(r){
     ['SECTION','Live lab','#lab','GitHub as a lidar scan'],['SECTION','Workbench','#workbench','CAD, FEA, wiring'],
     ['SECTION','About','#about',''],['SECTION','Journey','#journey','18 stops'],['SECTION','Toolkit','#skills',''],
     ['SECTION','Education','#education',''],['SECTION','Field notes','#notes','LinkedIn write-ups'],['SECTION','Contact','#contact',''],
-    ['PROJECT','PAAMB snake robot','#paamb','7 joints, 3 gaits'],['PROJECT','COCO mobile manipulator','#coco','IEEE paper'],
+    ['PROJECT','Humanoid Cell at Agile Robots','#cell','FR3, 300+ filmed'],['PROJECT','PAAMB snake robot','#paamb','7 joints, 3 gaits'],['PROJECT','COCO mobile manipulator','#coco','IEEE paper'],
     ['PROJECT','Multi-robot planner (ISRO)','#isro','A* vs Dijkstra'],
     ['LINK','Résumé','https://gauthamcodes.github.io/resume.pdf','PDF ↗'],['LINK','GitHub','https://github.com/GauthamCodes','↗'],
     ['LINK','LinkedIn','https://www.linkedin.com/in/gautham-anil21/','↗'],['LINK','IEEE paper','https://ieeexplore.ieee.org/document/11349105','↗'],
