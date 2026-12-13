@@ -929,6 +929,10 @@ footer{max-width:1160px;margin:0 auto;padding:40px 16px 48px;display:flex;justif
   <h3 style="font-size:24px;margin:24px 0 18px;letter-spacing:-0.015em">More systems</h3>
   <p class="hint">SWIPE <b>→</b></p>
   <div class="sys">
+    <article class="sc rv" id="rover"><div class="im"><video autoplay muted loop playsinline preload="metadata" poster="/media/v3/rover-reel-poster.jpg" aria-label="The six-wheeled rover driving over dirt, garden pavers and down a slab edge" style="background:#111 url(/media/v3/rover-reel-poster.jpg) center/cover no-repeat;width:100%;height:100%;object-fit:cover;display:block"><source src="/media/v3/rover-reel.mp4" type="video/mp4"><source src="/media/v3/rover-reel.webm" type="video/webm"></video></div><div class="bd">
+      <span class="tag">HARDWARE · IEEE ICRM 2026</span><h4>Six-wheeled all-terrain rover</h4><p class="hk">A low-cost rocker-bogie with springs in it, taken off the desk and over dirt, pavers and slab edges.</p>
+      <details class="spec"><summary>Specs</summary><dl class="sheet"><div><dt>SUSPENSION</dt><dd>Rocker-bogie inspired, spring assisted</dd></div><div><dt>DRIVE</dt><dd>Six geared DC motors, one per wheel</dd></div><div><dt>CONTROL</dt><dd>Raspberry Pi with motor driver boards</dd></div><div><dt>SENSING</dt><dd>Ultrasonic range sensor up front</dd></div><div><dt>TESTED ON</dt><dd>Dirt, garden pavers, slab edges, a doorway threshold</dd></div><div><dt>PAPER</dt><dd>Accepted at IEEE ICRM 2026</dd></div></dl></details>
+      <div class="ft"><a class="alink" href="#publication">The paper ↑</a></div></div></article>
     <article class="sc rv"><div class="im"><img src="/media/v3/lerobot.jpg" alt="Hand guiding the 3D-printed arm with live servo feedback on a laptop" loading="lazy"></div><div class="bd">
       <span class="tag">HARDWARE · 2026</span><h4>LeRobot 6-DOF arm: teach and replay</h4><p class="hk">No microcontroller. Six servos on one serial bus, and a bus that sometimes lied.</p>
       <details class="spec"><summary>Specs</summary><dl class="sheet"><div><dt>SERVOS</dt><dd>6× Feetech ST3215, daisy-chained</dd></div><div><dt>CONTROL</dt><dd>Python, 3 threads at 50 Hz: read, control, record</dd></div><div><dt>MODE</dt><dd>Grab the arm, move it, play it back</dd></div><div><dt>DEBUG</dt><dd>Intermittent bus faults chased at protocol level</dd></div></dl></details>
@@ -1046,6 +1050,7 @@ footer{max-width:1160px;margin:0 auto;padding:40px 16px 48px;display:flex;justif
     <div class="pub pub2">
       <div class="ic">2026</div>
       <div><span class="tag">ACCEPTED · IEEE ICRM 2026</span><h3>Design and Development of a Low Cost Six Wheeled All Terrain Robot with Rocker Bogie Inspired Spring Assisted Suspension</h3><p>A six-wheeled all-terrain robot with a spring-assisted rocker-bogie suspension.</p></div>
+      <a class="btn" href="#rover">The robot ↓</a>
     </div>
   </div>
 </section>
@@ -1107,6 +1112,8 @@ footer{max-width:1160px;margin:0 auto;padding:40px 16px 48px;display:flex;justif
   <div class="bench">
     <figure><img src="/media/v3/paamb-fea.jpg" alt="Static stress FEA on a PAAMB part" loading="lazy"><figcaption>PAAMB · FEA RE-RUN UNTIL FoS &gt; 2.6</figcaption></figure>
     <figure><img src="/media/v3/a-hand-cad.jpg" alt="Fusion 360 model of the bionic hand" loading="lazy"><figcaption>BIONIC HAND · FUSION 360</figcaption></figure>
+    <figure><img src="/media/v3/rover-cad.jpg" alt="Side view CAD of the rover's spring-assisted rocker-bogie" loading="lazy"><figcaption>ROVER · ROCKER-BOGIE + SPRINGS</figcaption></figure>
+    <figure><img src="/media/v3/rover-bench.jpg" alt="The six-wheeled rover on the desk with its motors and wiring exposed" loading="lazy"><figcaption>ROVER · SIX MOTORS ON THE BENCH</figcaption></figure>
     <figure><img src="/media/v3/paamb-dash.jpg" alt="PAAMB dashboard detecting a defect" loading="lazy"><figcaption>PAAMB · LIVE DEFECT DETECTION</figcaption></figure>
     <figure><img src="/media/v3/coco-teleop.jpg" alt="Teleop terminal" loading="lazy"><figcaption>COCO · TELEOP + COLCON</figcaption></figure>
     <figure><img src="/media/v3/isro-astar.jpg" alt="A* exploration overlay" loading="lazy"><figcaption>ISRO · EVERY CELL A* EXPANDED</figcaption></figure>
