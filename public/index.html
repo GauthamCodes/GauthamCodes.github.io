@@ -412,48 +412,50 @@ a:hover>.ava .gli,a:focus-visible>.ava .gli{opacity:.9}
 
 <style>
 .wrap{max-width:1160px;margin:0 auto;padding:0 16px}
-.chain-k{margin:0 0 22px;font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink3)}
+.chain-k{margin:0 0 18px;font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink3)}
 .chain-k b{font-weight:500;color:var(--accent)}
-.chain{--gap:30px;--jt:18px;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);column-gap:var(--gap)}
-.stat{position:relative;display:grid;grid-template-areas:"j" "t" "n" "l";align-content:start;min-width:0}
-.stat::before{content:"";position:absolute;top:calc(var(--jt)/2);left:calc(var(--jt) + 6px);width:calc(100% + var(--gap) - var(--jt) - 12px);height:1px;background:linear-gradient(90deg,var(--accent),color-mix(in oklab,var(--accent) 45%,var(--cyan)));transform-origin:0 50%}
-.stat:last-child::before{width:44px;background:linear-gradient(90deg,color-mix(in oklab,var(--accent) 45%,var(--cyan)),var(--cyan))}
-.stat:last-child::after{content:"";position:absolute;top:calc(var(--jt)/2 - 6px);left:calc(var(--jt) + 50px);width:9px;height:12px;border:1.5px solid var(--cyan);border-right:0;border-radius:2px 0 0 2px;opacity:.85}
-.jt{grid-area:j;position:relative;width:var(--jt);height:var(--jt);border-radius:50%;border:1.5px solid var(--accent);background:radial-gradient(circle,var(--accent) 0 3px,transparent 3.5px),var(--bg);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 12%,transparent),0 0 18px -2px color-mix(in srgb,var(--accent) 70%,transparent);transition:border-color .5s,box-shadow .6s,background .5s}
-.jt::after{content:"";position:absolute;left:50%;top:-6px;width:1.5px;height:7px;margin-left:-.75px;border-radius:1px;background:var(--accent);transform-origin:50% calc(var(--jt)/2 + 5px);transform:rotate(var(--a,0deg));transition:transform .9s cubic-bezier(.3,1.4,.4,1)}
-.stat:nth-child(1) .jt{--a:-35deg}.stat:nth-child(2) .jt{--a:20deg}.stat:nth-child(3) .jt{--a:-10deg}.stat:nth-child(4) .jt{--a:40deg}
-.stat:hover .jt{--a:0deg}
-.tg{grid-area:t;margin-top:20px;font:500 10.5px/1.2 var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--ink3)}
+.pcb{position:relative;border:1px solid var(--line);border-radius:24px;padding:clamp(30px,4vw,44px) clamp(18px,3vw,36px);overflow:hidden;isolation:isolate;
+ background:radial-gradient(circle,color-mix(in srgb,var(--ink) 7%,transparent) 1px,transparent 1.4px) 0 0/18px 18px,radial-gradient(120% 90% at 15% 0%,color-mix(in srgb,var(--cyan) 7%,transparent),transparent 60%),radial-gradient(90% 80% at 100% 100%,color-mix(in srgb,var(--accent) 7%,transparent),transparent 60%),var(--bg2)}
+.pcb::after{content:"";position:absolute;inset:12px;pointer-events:none;z-index:0;background:radial-gradient(circle,var(--bg) 3px,color-mix(in srgb,var(--ink) 24%,transparent) 3.5px 5px,transparent 5.5px) 0 0/14px 14px no-repeat,radial-gradient(circle,var(--bg) 3px,color-mix(in srgb,var(--ink) 24%,transparent) 3.5px 5px,transparent 5.5px) 100% 0/14px 14px no-repeat,radial-gradient(circle,var(--bg) 3px,color-mix(in srgb,var(--ink) 24%,transparent) 3.5px 5px,transparent 5.5px) 0 100%/14px 14px no-repeat,radial-gradient(circle,var(--bg) 3px,color-mix(in srgb,var(--ink) 24%,transparent) 3.5px 5px,transparent 5.5px) 100% 100%/14px 14px no-repeat}
+.pcb-silk{position:absolute;right:22px;bottom:12px;font:500 9.5px/1 var(--mono);letter-spacing:.18em;color:color-mix(in srgb,var(--ink) 26%,transparent);text-transform:uppercase;pointer-events:none}
+.pcb .tr{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:visible}
+.tr .tb{fill:none;stroke:color-mix(in srgb,var(--ink) 16%,transparent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1.3s cubic-bezier(.6,0,.2,1) var(--td,0s),stroke .4s}
+.tr .tp{fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:5 100;stroke-dashoffset:105;opacity:0;filter:drop-shadow(0 0 4px var(--accent))}
+.tr .tp.c{stroke:var(--cyan);filter:drop-shadow(0 0 4px var(--cyan))}
+.tr .via{fill:var(--bg2);stroke:color-mix(in srgb,var(--ink) 26%,transparent);stroke-width:1.4;opacity:0;transition:opacity .5s var(--td,0s),stroke .4s}
+.tr .pad{fill:color-mix(in srgb,var(--ink) 20%,transparent);opacity:0;transition:opacity .5s var(--td,0s)}
+.pcb.on .tr .tb{stroke-dashoffset:0}.pcb.on .tr .via,.pcb.on .tr .pad{opacity:1}
+.pcb.on .tr .tp{opacity:1;animation:pulse var(--pd,3.2s) linear var(--pl,1.4s) infinite}
+.pcb.drawn .tr .tb,.pcb.drawn .tr .via,.pcb.drawn .tr .pad{transition:stroke .4s}
+.tr .hot.tb{stroke:color-mix(in srgb,var(--accent) 75%,transparent)}.tr .hot.via{stroke:var(--accent)}
+.tr .hot.tp{animation-duration:1.1s!important}
+@keyframes pulse{to{stroke-dashoffset:0}}
+.ics{list-style:none;margin:0;padding:0;position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);column-gap:clamp(30px,4.4vw,60px)}
+.ic{position:relative;min-width:0;padding:22px 20px 22px;border-radius:14px;background:linear-gradient(180deg,#151A22,#0B0E13);border:1px solid color-mix(in srgb,var(--ink) 11%,transparent);box-shadow:0 18px 36px -22px #000,inset 0 1px 0 rgba(255,255,255,.05);transition:border-color .4s,box-shadow .5s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.ic::before,.ic::after{content:"";position:absolute;left:18px;right:18px;height:6px;border-radius:1px;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--ink3) 75%,transparent) 0 6px,transparent 6px 14px);transition:filter .4s}
+.ic::before{top:-7px}.ic::after{bottom:-7px}
+.ic .p1{position:absolute;left:12px;top:12px;width:6px;height:6px;border-radius:50%;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent)}
+.ic .led{position:absolute;right:14px;top:14px;width:6px;height:6px;border-radius:50%;background:color-mix(in srgb,var(--ink) 22%,transparent);transition:background .4s,box-shadow .4s}
+.ic.in .led{background:var(--good);box-shadow:0 0 8px var(--good);animation:led 2.6s ease-in-out var(--d,0s) infinite}
+@keyframes led{0%,100%{opacity:1}50%{opacity:.45}}
+.ic:hover,.ic:focus-within{border-color:color-mix(in srgb,var(--accent) 60%,transparent);box-shadow:0 22px 44px -22px #000,0 0 0 1px color-mix(in srgb,var(--accent) 30%,transparent),0 0 34px -10px color-mix(in srgb,var(--accent) 60%,transparent);transform:translateY(-3px)}
+.ic:hover::before,.ic:hover::after{background:repeating-linear-gradient(90deg,var(--accent) 0 6px,transparent 6px 14px)}
+.tg{display:block;margin:6px 0 0 12px;font:500 10.5px/1.2 var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--ink3)}
 .tg i{font-style:normal;color:var(--accent)}
-.nm{grid-area:n;display:flex;align-items:baseline;margin-top:6px;font-family:var(--display);font-weight:600;font-size:clamp(46px,5.6vw,74px);line-height:.95;letter-spacing:-0.055em;font-variant-numeric:tabular-nums}
+.nm{display:flex;align-items:baseline;margin-top:14px;font-family:var(--display);font-weight:600;font-size:clamp(44px,5vw,68px);line-height:.95;letter-spacing:-0.055em;font-variant-numeric:tabular-nums}
 .nm b{font-weight:inherit;background:linear-gradient(180deg,var(--ink) 35%,color-mix(in oklab,var(--ink) 55%,var(--accent)));-webkit-background-clip:text;background-clip:text;color:transparent}
 .nm em{font-style:normal;font-weight:500;font-size:.5em;letter-spacing:0;color:var(--accent);margin:0 .08em}
 .nm em:first-child{margin-left:0;align-self:center}
-.lb{grid-area:l;margin-top:12px;max-width:26ch;font-size:clamp(13.5px,1.15vw,15px);line-height:1.45;color:var(--ink2);text-wrap:pretty}
-html.js .stat::before{transform:scaleX(0);transition:transform 1s cubic-bezier(.6,0,.2,1) calc(var(--d,0s) + .35s)}
-html.js .stat.in::before{transform:none}
-html.js .stat:last-child::after{opacity:0;transform:translateX(-6px);transition:opacity .4s,transform .5s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0s) + 1.1s)}
-html.js .stat:last-child.in::after{opacity:.85;transform:none}
-html.js .stat:not(.in) .jt{border-color:color-mix(in srgb,var(--ink) 28%,transparent);background:radial-gradient(circle,var(--ink3) 0 3px,transparent 3.5px),var(--bg);box-shadow:none}
-html.js .stat:not(.in) .jt::after{background:var(--ink3);transform:rotate(0deg)}
-.stat.in .jt::before{content:"";position:absolute;inset:-1.5px;border-radius:50%;border:1.5px solid var(--accent);animation:jtp 1.3s cubic-bezier(.2,.7,.2,1) var(--d,0s) 1 both;pointer-events:none}
-@keyframes jtp{from{transform:scale(1);opacity:.7}to{transform:scale(2.6);opacity:0}}
+.lb{display:block;margin-top:12px;font-size:clamp(13.5px,1.1vw,14.5px);line-height:1.45;color:var(--ink2);text-wrap:pretty}
+@media (max-width:900px) and (min-width:761px){.ics{column-gap:26px}.ic{padding:20px 16px}}
 @media (max-width:760px){
- .chain-k{margin-bottom:18px}
- .chain{grid-template-columns:1fr;--gap:0px}
- .stat{grid-template-columns:var(--jt) minmax(86px,auto) 1fr;grid-template-areas:"j n t" "j n l";column-gap:14px;padding-bottom:24px;align-items:start}
- .stat:last-child{padding-bottom:30px}
- .stat::before{left:calc(var(--jt)/2 - .5px);top:calc(var(--jt) + 14px);width:1px;height:auto;bottom:-2px;background:linear-gradient(180deg,var(--accent),color-mix(in oklab,var(--accent) 45%,var(--cyan)));transform-origin:50% 0}
- .stat:last-child::before{width:1px;bottom:auto;height:22px;top:calc(var(--jt) + 10px);background:linear-gradient(180deg,color-mix(in oklab,var(--accent) 45%,var(--cyan)),var(--cyan))}
- .stat:last-child::after{left:calc(var(--jt)/2 - 6px);top:calc(var(--jt) + 34px);width:12px;height:9px;border:1.5px solid var(--cyan);border-bottom:0;border-radius:2px 2px 0 0}
- html.js .stat::before{transform:scaleY(0)}
- html.js .stat:last-child::after{transform:translateY(-6px)}
- .jt{margin-top:8px}
- .nm{margin-top:0;font-size:46px}
- .tg{margin-top:4px;font-size:10px}
- .lb{margin-top:6px;max-width:none;font-size:14px;line-height:1.42}
+ .pcb{padding:30px 18px 34px 46px;border-radius:20px}
+ .ics{grid-template-columns:1fr;row-gap:30px}
+ .ic{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"t t" "n l";column-gap:16px;align-items:center;padding:18px 16px 18px}
+ .tg{grid-area:t;margin-top:4px}.nm{grid-area:n;margin-top:10px;font-size:46px}.lb{grid-area:l;margin-top:10px;font-size:14px;line-height:1.42}
+ .pcb-silk{right:16px;bottom:10px}
 }
-@media (prefers-reduced-motion:reduce){html.js .stat::before,html.js .stat:last-child::after{transform:none!important;opacity:.8;transition:none}.stat.in .jt::before{animation:none}.jt,.jt::after{transition:none}}
+@media (prefers-reduced-motion:reduce){.tr .tb,.tr .via,.tr .pad{transition:none}.pcb.on .tr .tp{animation:none;opacity:0}.ic.in .led{animation:none}.ic{transition:none}.ic:hover{transform:none}}
 </style>
 <style>
 .marquee{margin-top:40px;border-block:1px solid var(--line);overflow:hidden;background:var(--bg2);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
@@ -694,13 +696,17 @@ code{font-family:var(--mono);font-size:.9em;background:var(--card2);padding:1px 
 .ghost{text-decoration:none;padding:12px 20px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);font-weight:600;font-size:14.5px}
 footer{max-width:1160px;margin:0 auto;padding:40px 16px 48px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:var(--mono);font-size:12px;color:var(--ink3);letter-spacing:.04em}
 </style><section class="wrap" aria-label="Highlights">
-  <p class="chain-k" aria-hidden="true">base <b>→</b> end effector · 4 joints so far</p>
-  <ol class="chain">
-    <li class="stat rv"><i class="jt" aria-hidden="true"></i><span class="tg"><i>J1</i> · Internships</span><span class="nm"><b data-count="5">5</b></span><span class="lb">Robotics internships, from Evolve to Agile Robots</span></li>
-    <li class="stat rv" style="--d:.18s"><i class="jt" aria-hidden="true"></i><span class="tg"><i>J2</i> · Research</span><span class="nm"><b data-count="3">3</b></span><span class="lb">IEEE ICRM papers: one published, two accepted for 2026</span></li>
-    <li class="stat rv" style="--d:.36s"><i class="jt" aria-hidden="true"></i><span class="tg"><i>J3</i> · Builds</span><span class="nm"><b data-count="13">13</b><em>+</em></span><span class="lb">Robots and systems built, physical and simulated</span></li>
-    <li class="stat rv" style="--d:.54s"><i class="jt" aria-hidden="true"></i><span class="tg"><i>J4</i> · Teaching</span><span class="nm"><em>~</em><b data-count="50">50</b></span><span class="lb">School students taught their first microcontroller</span></li>
-  </ol>
+  <p class="chain-k" aria-hidden="true">signal path <b>→</b> 4 chips on the board</p>
+  <div class="pcb" id="pcb">
+    <svg class="tr" aria-hidden="true"></svg>
+    <ol class="ics">
+      <li class="ic rv"><i class="p1" aria-hidden="true"></i><i class="led" aria-hidden="true"></i><span class="tg"><i>U1</i> · Internships</span><span class="nm"><b data-count="5">5</b></span><span class="lb">Robotics internships, from Evolve to Agile Robots</span></li>
+      <li class="ic rv" style="--d:.18s"><i class="p1" aria-hidden="true"></i><i class="led" aria-hidden="true"></i><span class="tg"><i>U2</i> · Research</span><span class="nm"><b data-count="3">3</b></span><span class="lb">IEEE ICRM papers: one published, two accepted for 2026</span></li>
+      <li class="ic rv" style="--d:.36s"><i class="p1" aria-hidden="true"></i><i class="led" aria-hidden="true"></i><span class="tg"><i>U3</i> · Builds</span><span class="nm"><b data-count="13">13</b><em>+</em></span><span class="lb">Robots and systems built, physical and simulated</span></li>
+      <li class="ic rv" style="--d:.54s"><i class="p1" aria-hidden="true"></i><i class="led" aria-hidden="true"></i><span class="tg"><i>U4</i> · Teaching</span><span class="nm"><em>~</em><b data-count="50">50</b></span><span class="lb">School students taught their first microcontroller</span></li>
+    </ol>
+    <span class="pcb-silk" aria-hidden="true">GA-01 · REV 2026</span>
+  </div>
 </section>
 
 
@@ -1571,7 +1577,7 @@ if(h&&fine){
 
 /* 3. sonar ping: a click or tap on empty space sends out an ultrasonic ping and reads the echo
       from the nearest card, at 100 px to the metre */
-var objs='.tile,.repo,.note,.sc,.cs,.job,.jcard,.stat,.cta,.pub,.lab,.bench figure,.mosaic figure,.ed,.sk';
+var objs='.tile,.repo,.note,.sc,.cs,.job,.jcard,.ic,.cta,.pub,.lab,.bench figure,.mosaic figure,.ed,.sk';
 var pings=0;
 d.addEventListener('click',function(e){
   if(e.button!==0||pings>3||d.documentElement.classList.contains('menu-open')||d.documentElement.classList.contains('no-spark'))return;
@@ -2769,5 +2775,34 @@ window.gaCmd=function(c){var sm=calm()?'auto':'smooth';
 })();</script>
 
 <script>document.addEventListener('keydown',function(e){var p=document.getElementById('pal'),q=document.getElementById('palq');if(e.key==='Escape'&&p&&q&&p.classList.contains('open')&&e.target!==q){q.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))}});</script>
+<script>
+(function(){var pcb=document.getElementById('pcb');if(!pcb||!window.ResizeObserver)return;var svg=pcb.querySelector('.tr'),ics=[].slice.call(pcb.querySelectorAll('.ic')),NS='http://www.w3.org/2000/svg';
+var mk=function(tag,at){var e=document.createElementNS(NS,tag);for(var k in at)e.setAttribute(k,at[k]);return e};
+var draw=function(){var B=pcb.getBoundingClientRect(),R=ics.map(function(c){var r=c.getBoundingClientRect();return{l:r.left-B.left,t:r.top-B.top,r:r.right-B.left,b:r.bottom-B.top,w:r.width,h:r.height}});
+ svg.setAttribute('viewBox','0 0 '+B.width+' '+B.height);svg.innerHTML='';var col=R.length>1&&R[1].t>R[0].b-1,n=0;
+ var tr=function(d,c,o){o=o||{};var td=(n*.07)+'s';var g=mk('path',{d:d,'class':'tb','pathLength':100,'data-c':c});g.style.setProperty('--td',td);svg.appendChild(g);
+  var p=mk('path',{d:d,'class':'tp'+(o.cy?' c':''),'pathLength':100,'data-c':c});p.style.setProperty('--pl',(1.4+n*.37%2.6)+'s');p.style.setProperty('--pd',(o.pd||3.2)+'s');svg.appendChild(p);n++;return td};
+ var via=function(x,y,c,td){var v=mk('circle',{cx:x,cy:y,r:3.6,'class':'via','data-c':c});v.style.setProperty('--td',td);svg.appendChild(v)};
+ var pad=function(x,y,w,h,td){var v=mk('rect',{x:x,y:y,width:w,height:h,rx:1.5,'class':'pad'});v.style.setProperty('--td',td);svg.appendChild(v)};
+ if(!col){
+  for(var i=0;i<R.length-1;i++){var a=R[i],b=R[i+1];for(var j=0;j<2;j++){var x1=a.r,x2=b.l,y1=a.t+a.h*(.34+j*.1),m=Math.max(0,x2-x1-16),y2=y1+Math.max(-m,Math.min(m,(i%2?-1:1)*(10+j*4))),dy=y2-y1,xm=(x1+x2)/2-Math.abs(dy)/2;
+   var td=tr('M'+x1+' '+y1+'H'+xm+'L'+(xm+Math.abs(dy))+' '+y2+'H'+x2,i+' '+(i+1),{pd:2.6+j*.6});}}
+  R.forEach(function(a,i){var x=a.l+a.w*(.3+(i%2)*.35),up=6+(i%3)*10,td=tr('M'+x+' '+(a.t-7)+'V'+(a.t-18-up)+'L'+(x+(i%2?-1:1)*14)+' '+(a.t-32-up)+'V'+(-2),''+i,{cy:1,pd:3.8});via(x+(i%2?-1:1)*14,a.t-32-up,''+i,td);
+   var x2=a.l+a.w*(.62-(i%2)*.28),dn=8+((i+1)%3)*9;td=tr('M'+x2+' '+(a.b+7)+'V'+(a.b+16+dn)+'L'+(x2+(i%2?1:-1)*12)+' '+(a.b+28+dn),''+i,{cy:1,pd:4.2});via(x2+(i%2?1:-1)*12,a.b+28+dn,''+i,td)});
+  var f=R[0],l=R[R.length-1],td=tr('M-2 '+(f.t+f.h*.5)+'H'+f.l,'0',{pd:2.4});pad(-1,f.t+f.h*.5-5,6,10,td);
+  td=tr('M'+l.r+' '+(l.t+l.h*.45)+'H'+(B.width+2),''+(R.length-1),{cy:1,pd:2.4});
+ }else{
+  for(var i=0;i<R.length-1;i++){var a=R[i],b=R[i+1];for(var j=0;j<2;j++){var x=-30+j*9,ya=a.t+a.h*(.35+j*.1),yb=b.t+b.h*(.4+j*.1);
+   tr('M'+a.l+' '+ya+'H'+(a.l+x+(j?0:-0))+'V'+yb+'H'+b.l,i+' '+(i+1),{pd:2.6+j*.6})}}
+  R.forEach(function(a,i){var y=a.t+a.h*.5,td=tr('M'+a.r+' '+y+'H'+(a.r+8)+'L'+(a.r+16)+' '+(y-8),''+i,{cy:1,pd:3.4});via(a.r+16,y-8,''+i,td)});
+ }
+ if(pcb.classList.contains('on'))pcb.classList.add('drawn');
+};
+var hot=function(i,on){[].forEach.call(svg.querySelectorAll('[data-c]'),function(e){if((' '+e.getAttribute('data-c')+' ').indexOf(' '+i+' ')>-1)e.classList.toggle('hot',on)})};
+ics.forEach(function(c,i){c.addEventListener('mouseenter',function(){hot(i,true)});c.addEventListener('mouseleave',function(){hot(i,false)});c.addEventListener('focusin',function(){hot(i,true)});c.addEventListener('focusout',function(){hot(i,false)})});
+var raf=0;new ResizeObserver(function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)}).observe(pcb);
+var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){pcb.classList.add('on');setTimeout(function(){pcb.classList.add('drawn')},2600);io.disconnect()}},{threshold:.2});io.observe(pcb);
+})();
+</script>
 </body>
 </html>
