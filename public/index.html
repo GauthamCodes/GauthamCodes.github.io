@@ -12,7 +12,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0B0D10">
+<meta name="theme-color" content="#07090D">
 <link rel="canonical" href="https://gauthamcodes.github.io/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -26,17 +26,13 @@
 .skip{position:absolute;left:12px;top:-60px;z-index:200;padding:10px 16px;border-radius:10px;background:var(--accent);color:#111;font-weight:700;text-decoration:none}.skip:focus{top:12px}
 :root{
   --display:"Space Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  --bg:#0B0D10;--bg2:#11151A;--card:#141920;--card2:#1A2029;--line:#242B35;
+  --bg:#07090D;--bg2:#0B0E14;--card:#0F131A;--card2:#151A23;--line:#1E2530;
   --ink:#EEF1F4;--ink2:#A6AFBA;--ink3:#848E9A;
   --accent:#FF6A2B;--accent2:#FFB347;--cyan:#4FD1C5;--good:#3DDC97;
   --sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
   color-scheme:dark;
 }
-:root[data-theme="light"]{--bg:#F6F5F1;--bg2:#EEECE6;--card:#FFFFFF;--card2:#F3F1EC;--line:#E0DDD5;--ink:#111418;--ink2:#4A525C;--ink3:#646D77;--accent:#E2500F;--accent2:#C9780A;--cyan:#0E8C80;--good:#14915A;color-scheme:light}
-@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#F6F5F1;--bg2:#EEECE6;--card:#FFFFFF;--card2:#F3F1EC;--line:#E0DDD5;--ink:#111418;--ink2:#4A525C;--ink3:#646D77;--accent:#E2500F;--accent2:#C9780A;--cyan:#0E8C80;--good:#14915A;color-scheme:light}}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0B0D10;--bg2:#11151A;--card:#141920;--card2:#1A2029;--line:#242B35;--ink:#EEF1F4;--ink2:#A6AFBA;--ink3:#848E9A;--accent:#FF6A2B;--accent2:#FFB347;--cyan:#4FD1C5;--good:#3DDC97;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0B0D10;--bg2:#11151A;--card:#141920;--card2:#1A2029;--line:#242B35;--ink:#EEF1F4;--ink2:#A6AFBA;--ink3:#848E9A;--accent:#FF6A2B;--accent2:#FFB347;--cyan:#4FD1C5;--good:#3DDC97;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -63,14 +59,28 @@ body::after{content:"";position:fixed;left:50%;top:-30vh;width:120vw;height:80vh
 .menubtn{display:none;margin-left:auto;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;place-content:center;gap:6px;padding:0}
 .menubtn span{display:block;width:18px;height:2px;border-radius:2px;background:var(--ink);transition:transform .3s ease}
 .menu-open .menubtn span:first-child{transform:translateY(4px) rotate(45deg)}.menu-open .menubtn span:last-child{transform:translateY(-4px) rotate(-45deg)}
-.menu{position:fixed;inset:0;z-index:25;background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);display:flex;flex-direction:column;justify-content:center;padding:90px 28px 40px;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s}
-.menu > a{font-family:var(--display);font-size:clamp(30px,8.5vw,40px);font-weight:650;letter-spacing:-0.03em;text-decoration:none;padding:6px 0;display:flex;align-items:baseline;gap:14px;transform:translateY(16px);opacity:0;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .5s}
-.menu > a i{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.1em}
-.menu-foot{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.mbtn{text-decoration:none;padding:11px 16px;border:1px solid var(--line);border-radius:999px;font-size:14px;background:var(--card)}
+.menu{position:fixed;inset:0;z-index:25;background:color-mix(in srgb,var(--bg) 96%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s}
+.menu::before{content:"";position:fixed;inset:auto -30% -20% auto;width:80vw;height:80vw;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 16%,transparent),transparent);pointer-events:none;z-index:-1}
+.menu-in{min-height:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;padding:86px 20px calc(26px + env(safe-area-inset-bottom))}
+.menu-k{margin:0 2px 12px;font-family:var(--mono);font-size:12px;letter-spacing:.03em;color:var(--ink3)}
+.menu-k b{font-weight:500;color:var(--cyan)}
+.menu-list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.menu-list a{display:grid;grid-template-columns:30px 1fr auto;grid-template-areas:"n t a" "n s a";align-items:center;column-gap:12px;padding:14px 4px 14px 2px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);transform:translateY(12px);opacity:0;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .5s}
+.menu-list .mn{grid-area:n;align-self:start;padding-top:6px;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--accent)}
+.menu-list .mt{grid-area:t;font-family:var(--display);font-size:22px;font-weight:650;letter-spacing:-0.02em;line-height:1.2}
+.menu-list .ms{grid-area:s;margin-top:2px;font-size:13px;color:var(--ink3)}
+.menu-list .ma{grid-area:a;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);color:var(--ink3);font-size:15px;transition:transform .25s,color .25s,border-color .25s,background .25s}
+.menu-list a:active .ma,.menu-list a:hover .ma{transform:translateX(3px);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+.menu-list a.on .mt{color:var(--accent)}
+.menu-list a.on .ma{background:var(--accent);border-color:var(--accent);color:#111}
+.menu-foot{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px}
+.mbtn{display:flex;align-items:center;justify-content:center;gap:4px;text-decoration:none;padding:12px 8px;border:1px solid var(--line);border-radius:14px;font-size:14px;font-weight:500;background:var(--card);color:var(--ink)}
+.menu-meta{margin:auto 2px 0;padding-top:22px;display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--ink3)}
+.menu-meta i{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 0 4px color-mix(in srgb,var(--good) 22%,transparent);flex-shrink:0}
 .menu-open .menu{opacity:1;visibility:visible}
-.menu-open .menu > a{transform:none;opacity:1}
-.menu-open .menu > a:nth-child(2){transition-delay:.03s}.menu-open .menu > a:nth-child(3){transition-delay:.06s}.menu-open .menu > a:nth-child(4){transition-delay:.09s}.menu-open .menu > a:nth-child(5){transition-delay:.12s}.menu-open .menu > a:nth-child(6){transition-delay:.15s}.menu-open .menu > a:nth-child(7){transition-delay:.18s}.menu-open .menu > a:nth-child(8){transition-delay:.21s}
+.menu-open .menu-list a{transform:none;opacity:1}
+.menu-open .menu-list a:nth-child(2){transition-delay:.03s}.menu-open .menu-list a:nth-child(3){transition-delay:.06s}.menu-open .menu-list a:nth-child(4){transition-delay:.09s}.menu-open .menu-list a:nth-child(5){transition-delay:.12s}.menu-open .menu-list a:nth-child(6){transition-delay:.15s}.menu-open .menu-list a:nth-child(7){transition-delay:.18s}.menu-open .menu-list a:nth-child(8){transition-delay:.21s}
+@media (prefers-reduced-motion:reduce){.menu-list a{transform:none;transition:opacity .2s}}
 .menu-open{overflow:hidden}
 @media (max-width:760px){html.js .navlinks{display:none!important}html.js .menubtn{display:grid}}
 @media (min-width:761px){.menu{display:none}}
@@ -159,6 +169,20 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid col
 .wmk-agile{background:#292b38;padding:9px 13px}.wmk-agile img{height:18px!important}
 .wmk-anscer{background:#fff;padding:6px 12px}.wmk-anscer img{height:22px!important}
 .org.wm .wmt{display:none}
+
+/* dark theme polish */
+html{background:var(--bg)}
+body::after{left:0;top:0;width:100%;height:100%;transform:none;background:radial-gradient(60vw 50vh at 12% -6%,color-mix(in srgb,var(--accent) 15%,transparent),transparent 70%),radial-gradient(55vw 55vh at 100% 38%,color-mix(in srgb,var(--cyan) 7%,transparent),transparent 70%),radial-gradient(70vw 50vh at 30% 105%,color-mix(in srgb,#7B5CFF 8%,transparent),transparent 70%)}
+::selection{background:color-mix(in srgb,var(--accent) 45%,transparent);color:#fff}
+html{scrollbar-color:#2A3240 transparent;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#232A35;border-radius:10px;border:2px solid var(--bg)}::-webkit-scrollbar-track{background:transparent}
+.topnav{background:color-mix(in srgb,var(--bg) 70%,transparent)!important;border-bottom-color:transparent!important;box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 6%,transparent)}
+.topnav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--accent) 55%,transparent) 30%,color-mix(in srgb,var(--cyan) 45%,transparent) 70%,transparent);opacity:.7;pointer-events:none}
+.h2{background:linear-gradient(180deg,var(--ink) 35%,color-mix(in srgb,var(--ink) 62%,var(--bg)));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tile,.cs,.sc,.note,.sk,.ed,.pub{border-color:color-mix(in srgb,var(--ink) 8%,transparent)!important;background-image:linear-gradient(180deg,color-mix(in srgb,var(--ink) 4.5%,transparent),transparent 38%),radial-gradient(120% 60% at 0% 0%,color-mix(in srgb,var(--accent) 4%,transparent),transparent 60%);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ink) 9%,transparent),0 24px 60px -40px #000}
+@media (hover:hover) and (pointer:fine){.tile:hover,.cs:hover,.sc:hover,.note:hover,.sk:hover,.pub:hover{border-color:color-mix(in srgb,var(--accent) 38%,transparent)!important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ink) 10%,transparent),0 30px 70px -38px color-mix(in srgb,var(--accent) 45%,transparent)}}
+.mosaic figure{box-shadow:0 30px 80px -40px #000,0 0 0 1px color-mix(in srgb,var(--ink) 7%,transparent)}
+.mosaic figure:first-child{box-shadow:0 30px 90px -35px color-mix(in srgb,var(--accent) 50%,transparent)}
 </style>
 
 <style>
@@ -313,8 +337,21 @@ html{overflow-x:clip}
     </div>
   </nav>
   <div id="menu" class="menu" aria-hidden="true">
-    <a href="#work"><i>01</i>Work</a><a href="#experience"><i>02</i>Experience</a><a href="#lab"><i>03</i>Live lab</a><a href="#about"><i>04</i>About</a><a href="#journey"><i>05</i>Journey</a><a href="#education"><i>06</i>Education</a><a href="#notes"><i>07</i>Notes</a><a href="#contact"><i>08</i>Contact</a>
+    <div class="menu-in">
+    <p class="menu-k" aria-hidden="true">gautham@lab:~$ <b>ls</b> ./sections</p>
+    <nav class="menu-list" aria-label="Sections">
+      <a href="#work"><span class="mn">01</span><span class="mt">Work</span><span class="ms">Four case studies and more builds</span><span class="ma" aria-hidden="true">→</span></a>
+      <a href="#experience"><span class="mn">02</span><span class="mt">Experience</span><span class="ms">Five robotics internships</span><span class="ma" aria-hidden="true">→</span></a>
+      <a href="#lab"><span class="mn">03</span><span class="mt">Live lab</span><span class="ms">My GitHub year as a lidar scan</span><span class="ma" aria-hidden="true">→</span></a>
+      <a href="#about"><span class="mn">04</span><span class="mt">About</span><span class="ms">How I got into robotics</span><span class="ma" aria-hidden="true">→</span></a>
+      <a href="#journey"><span class="mn">05</span><span class="mt">Journey</span><span class="ms">Sixteen years, 18 stops</span><span class="ma" aria-hidden="true">→</span></a>
+      <a href="#education"><span class="mn">06</span><span class="mt">Education</span><span class="ms">B.Tech, Amrita</span><span class="ma" aria-hidden="true">→</span></a>
+      <a href="#notes"><span class="mn">07</span><span class="mt">Notes</span><span class="ms">Write-ups from LinkedIn</span><span class="ma" aria-hidden="true">→</span></a>
+      <a href="#contact"><span class="mn">08</span><span class="mt">Contact</span><span class="ms">Say hello</span><span class="ma" aria-hidden="true">→</span></a>
+    </nav>
     <div class="menu-foot"><a class="mbtn" href="https://gauthamcodes.github.io/resume.pdf" target="_blank" rel="noopener">Résumé ↗</a><a class="mbtn" href="https://github.com/GauthamCodes" target="_blank" rel="noopener">GitHub ↗</a><a class="mbtn" href="https://www.linkedin.com/in/gautham-anil21/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+    <p class="menu-meta"><i></i>TECHNICAL INTERN · AGILE ROBOTS · BENGALURU</p>
+    </div>
   </div>
 
   <div id="top" style="position:relative;max-width:1240px;margin:0 auto;padding:56px 16px 40px;">
@@ -1159,7 +1196,7 @@ var upd=function(){tick=false;var vh=innerHeight,anchor=vh*0.62,sy=scrollY;
 };
 var on=function(){if(!tick){tick=true;requestAnimationFrame(upd)}};
 var btn=d.querySelector('.menubtn'),menu=d.getElementById('menu'),topnav=d.querySelector('.topnav');
-var setMenu=function(o){root.classList.toggle('menu-open',o);btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'Close menu':'Open menu');menu.setAttribute('aria-hidden',!o);if(o)topnav.classList.remove('hide')};
+var setMenu=function(o){root.classList.toggle('menu-open',o);btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'Close menu':'Open menu');menu.setAttribute('aria-hidden',!o);if(o){topnav.classList.remove('hide');var ml=menu.querySelectorAll('.menu-list a'),pick=null;for(var k=0;k<ml.length;k++){var tg=d.getElementById(ml[k].getAttribute('href').slice(1));ml[k].classList.remove('on');if(tg&&tg.getBoundingClientRect().top<innerHeight*0.4)pick=ml[k]}if(pick)pick.classList.add('on')}};
 btn.addEventListener('click',function(){setMenu(!root.classList.contains('menu-open'))});
 menu.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
 d.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
