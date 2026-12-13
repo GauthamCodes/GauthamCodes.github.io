@@ -997,9 +997,10 @@ footer{max-width:1160px;margin:0 auto;padding:40px 16px 48px;display:flex;justif
        <span class="plan-st" aria-live="polite"></span>
      </div>
    </div>
-   <div class="slam-h"><h3>Now let it map a room it has never seen</h3><p>The robot starts blind. Its lidar fills in free floor and walls, it drives to the nearest unexplored edge, and it closes loops when it gets back to a place it knows, like SLAM Toolbox does on a real AMR. Click any mapped spot to send it there.</p></div>
+   <div class="slam-h"><h3>Now let it map a room it has never seen</h3><p>The robot starts blind. Let it explore and its lidar fills in free floor and walls while it drives to the nearest unexplored edge and closes loops like SLAM Toolbox on a real AMR. Or drive it yourself and try to map the room faster than its frontier planner.</p></div>
    <div class="plan slam" id="slam">
-     <canvas role="img" aria-label="A robot explores an unknown room with a lidar and builds an occupancy grid map of free space and walls."></canvas>
+     <canvas tabindex="0" role="img" aria-label="A robot explores an unknown room with a lidar and builds an occupancy grid map of free space and walls. When you drive it, the arrow keys or WASD move the robot while this map has focus."></canvas>
+     <div class="slam-go"><p class="slam-go-k">UNKNOWN ROOM · LIDAR OFF</p><p class="slam-go-t">Nothing is mapped yet.</p><div class="slam-go-b"><button type="button" class="go" data-s="auto">Let it explore</button><button type="button" data-s="drive">Drive it yourself</button></div><p class="slam-go-n">Driving? Use the arrow keys or WASD, or click a mapped spot. Map 90% before the planner does.</p></div>
      <div class="plan-ui">
        <button type="button" class="go" data-s="new">New room</button><button type="button" class="act" data-s="pause" aria-pressed="false">Pause</button><button type="button" class="act" data-s="rays" aria-pressed="true">Lidar rays</button><button type="button" class="act" data-s="graph" aria-pressed="true">Pose graph</button>
        <span class="plan-st slam-st" aria-live="polite"></span>
@@ -2386,6 +2387,18 @@ window.gaGoSection=goTo;
 .slam{margin-top:18px}
 .slam canvas{cursor:crosshair}
 .slam-st b{color:var(--accent2);font-weight:600}
+.slam canvas:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
+.slam-go{position:absolute;left:0;right:0;top:0;height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;text-align:center;background:radial-gradient(60% 70% at 50% 50%,color-mix(in srgb,var(--bg) 80%,transparent),color-mix(in srgb,var(--bg) 30%,transparent))}
+.slam-go[hidden]{display:none}
+.slam-go-k{margin:0;font:600 10.5px var(--mono);letter-spacing:.14em;color:var(--accent2)}
+.slam-go-t{margin:0;font-size:clamp(18px,2.2vw,24px);font-weight:600;color:var(--ink)}
+.slam-go-b{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.slam-go button{font:600 12.5px var(--mono);border-radius:999px;padding:10px 18px;cursor:pointer;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 82%,transparent);color:var(--ink);transition:transform .2s,box-shadow .2s}
+.slam-go button:hover{transform:translateY(-1px)}
+.slam-go .go{border:0;background:linear-gradient(90deg,var(--accent),var(--hue3));color:#0B0E14;box-shadow:0 10px 30px -10px var(--accent)}
+.slam-go button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.slam-go-n{margin:0;max-width:46ch;font:500 11.5px/1.5 var(--mono);color:var(--ink2)}
+@media (max-width:640px){.slam-go{gap:8px;padding:12px}.slam-go button{padding:9px 14px;font-size:12px}.slam-go-n{font-size:10.5px}}
 .nn{position:relative;margin:26px 0 22px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:radial-gradient(120% 140% at 50% 0%,color-mix(in srgb,var(--hue3) 10%,var(--card)),var(--bg2));box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ink) 7%,transparent),0 30px 80px -45px color-mix(in srgb,var(--hue3) 55%,transparent)}
 .nn canvas{display:block;width:100%;height:360px;touch-action:pan-y}
 .nn-cap{position:absolute;left:14px;top:14px;margin:0;font:500 10px var(--mono);letter-spacing:.1em;color:var(--ink3);pointer-events:none}
@@ -2405,9 +2418,12 @@ var mono=(getComputedStyle(R).getPropertyValue('--mono')||'').trim()||'monospace
 var sl=d.getElementById('slam');
 if(sl&&d.createElement('canvas').getContext){(function(){
  var cv=sl.querySelector('canvas'),g=cv.getContext('2d'),st=sl.querySelector('.slam-st'),DP=Math.min(window.devicePixelRatio||1,2);
- var phone=matchMedia('(max-width: 640px)').matches,RAYS=phone?72:120,RANGE=phone?6:8,cs=10,C=0,Rw=0,W=0,H=0;
- var T,M,tried,rob,path=[],trail=[],kf=[],loops=[],hits=[],front=[],known=0,total=1,done=false,doneT=0,t0=0,goal=-1,mine=false,lastClose=-99,sweep=0,closeT=-1e9;
- var paused=false,rays=true,graph=true,inView=false,raf=0,last=0,seed=7,frames=0,stT=0,dirty=true,started=false;
+ var ov=sl.querySelector('.slam-go'),ovK=sl.querySelector('.slam-go-k'),ovT=sl.querySelector('.slam-go-t'),ovN=sl.querySelector('.slam-go-n'),bA=sl.querySelector('.slam-go [data-s=auto]'),bD=sl.querySelector('.slam-go [data-s=drive]');
+ var phone=matchMedia('(max-width: 640px)').matches,RAYS=phone?72:120,RANGE=phone?6:8,SPD=phone?8:11,TURN=7,GOAL=.9,cs=10,C=0,Rw=0,W=0,H=0;
+ var T,M,tried,rob,sx0=0,sy0=0,path=[],trail=[],kf=[],loops=[],hits=[],front=[],known=0,total=1,done=false,doneT=0,t0=0,goal=-1,mine=false,lastClose=-99,sweep=0,closeT=-1e9;
+ var paused=false,rays=true,graph=true,inView=false,ratio=0,raf=0,last=0,seed=7,frames=0,stT=0,dirty=true,started=false;
+ /* mode is '' until someone starts a run, so the room is always blind when a visitor first sees it */
+ var mode='',best=0,keys={},touched=false,wait=0,tick=0;
  var mapC=d.createElement('canvas'),mg=mapC.getContext('2d'),bgC=d.createElement('canvas'),bg=bgC.getContext('2d');
  var DX=[1,-1,0,0,1,1,-1,-1],DY=[0,0,1,-1,1,-1,1,-1];
  var rnd=function(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
@@ -2421,15 +2437,34 @@ if(sl&&d.createElement('canvas').getContext){(function(){
   for(x=hx0;x<=hx1;x++)if(x<gp||x>gp+4)T[id(x,hy)]=1;
   var nb=Math.round(C*Rw/430);for(i=0;i<nb;i++){var bw=2+Math.floor(rnd()*4),bh=2+Math.floor(rnd()*3),bx=3+Math.floor(rnd()*(C-bw-6)),by=3+Math.floor(rnd()*(Rw-bh-6));for(y=by;y<by+bh;y++)for(x=bx;x<bx+bw;x++)T[id(x,y)]=1}}
  function clear3(x,y){for(var oy=-2;oy<=2;oy++)for(var ox=-2;ox<=2;ox++){var xx=x+ox,yy=y+oy;if(xx<1||yy<1||xx>=C-1||yy>=Rw-1||T[id(xx,yy)])return false}return true}
- function newRoom(){seed=(seed+Math.floor(Math.random()*1e6))%2147483646+1;build();M=new Uint8Array(C*Rw);
-  var sx=3,sy=Math.floor(Rw/2),ok=false;for(var r=0;r<C*Rw&&!ok;r++){var x=2+Math.floor(rnd()*Math.min(C*.3,C-4)),y=2+Math.floor(rnd()*(Rw-4));if(clear3(x,y)){sx=x;sy=y;ok=true}}
+ /* a fresh blind map of the same room, with the robot back at its start */
+ function reset(){M=new Uint8Array(C*Rw);tried=new Uint8Array(C*Rw);rob={x:sx0+.5,y:sy0+.5,a:0};path=[];trail=[[rob.x,rob.y]];kf=[[rob.x,rob.y]];loops=[];hits.length=0;known=0;done=false;doneT=0;goal=-1;mine=false;lastClose=-99;closeT=-1e9;t0=performance.now();dirty=true}
+ /* keep: carry on in the current mode (the auto loop). Otherwise the new room waits, blind, for a visitor to start it */
+ function newRoom(keep){seed=(seed+Math.floor(Math.random()*1e6))%2147483646+1;
+  /* build until one open region holds nearly all the floor, so the robot never starts sealed in a small box */
+  var lab,big=1,tries=0,free,bigN;
+  do{build();lab=new Int32Array(C*Rw);free=0;bigN=0;var nl=0;
+   for(var j0=0;j0<C*Rw;j0++){if(T[j0]||lab[j0])continue;nl++;var q0=[j0],h0=0,n0=0;lab[j0]=nl;
+    while(h0<q0.length){var c0=q0[h0++];n0++;var x0=c0%C,y0=(c0/C)|0;for(var m=0;m<4;m++){var k0=id(x0+DX[m],y0+DY[m]);if(!T[k0]&&!lab[k0]){lab[k0]=nl;q0.push(k0)}}}
+    free+=n0;if(n0>bigN){bigN=n0;big=nl}}
+  }while(bigN<free*.9&&++tries<30);
+  var sx=3,sy=Math.floor(Rw/2),ok=false;for(var r=0;r<C*Rw*2&&!ok;r++){var x=2+Math.floor(rnd()*(r<C*Rw?Math.min(C*.3,C-4):C-4)),y=2+Math.floor(rnd()*(Rw-4));if(lab[id(x,y)]===big&&clear3(x,y)){sx=x;sy=y;ok=true}}
   if(!ok){for(var yy=sy-2;yy<=sy+2;yy++)for(var xx=sx-2;xx<=sx+2;xx++)T[id(xx,yy)]=0}
-  rob={x:sx+.5,y:sy+.5,a:0};tried=new Uint8Array(C*Rw);path=[];trail=[[rob.x,rob.y]];kf=[[rob.x,rob.y]];loops=[];known=0;done=false;goal=-1;mine=false;lastClose=-99;closeT=-1e9;t0=performance.now();
+  sx0=sx;sy0=sy;best=0;
   /* how much free floor the robot could ever reach, for the explored percentage */
   var seen=new Uint8Array(C*Rw),q=[id(sx,sy)],h=0;seen[q[0]]=1;total=0;while(h<q.length){var j=q[h++];total++;var px=j%C,py=(j/C)|0;for(var n=0;n<4;n++){var k=id(px+DX[n],py+DY[n]);if(!seen[k]&&!T[k]){seen[k]=1;q.push(k)}}}
-  scan();dirty=true;status(true);
-  if(calm()){var guard=0;while(!done&&guard++<6000)step(.06);draw(performance.now())}
-  else kick()}
+  reset();
+  if(keep&&mode){scan();status(true);kick()}else{mode='';wait=0;showPanel('pre');status(true);draw(performance.now())}}
+ /* how long the frontier planner needs to map 90% of this room, so a visitor driving by hand has a time to beat */
+ function planner(){if(best)return best;var keep=mode;mode='auto';reset();scan();var n=0;while(known<total*GOAL&&!done&&n<8000){step(.05);n++}best=Math.max(1,Math.round(n*.05));mode=keep;reset();return best}
+ function go(m){if(!C)size();mode=m;touched=true;paused=false;var pb=sl.querySelector('[data-s=pause]');if(pb){pb.setAttribute('aria-pressed','false');pb.textContent='Pause'}
+  if(m==='drive')planner();reset();scan();showPanel('');status(true);last=0;kick();
+  if(m==='drive'){try{cv.focus({preventScroll:true})}catch(e){}}}
+ function showPanel(k){if(!ov)return;if(!k){ov.hidden=true;return}ov.hidden=false;
+  if(k==='pre'){ovK.textContent='UNKNOWN ROOM · LIDAR OFF';ovT.textContent='Nothing is mapped yet.';bA.textContent='Let it explore';bD.textContent='Drive it yourself';
+   ovN.textContent=phone?'Driving? Tap a mapped spot to send the robot there. Map 90% before the planner does.':'Driving? Use the arrow keys or WASD, or click a mapped spot. Map 90% before the planner does.'}
+  else{var me=Math.round((doneT-t0)/1000),win=me<=best;ovK.textContent='ROOM MAPPED · 90%';ovT.textContent='You: '+me+' s · Planner: '+best+' s';bA.textContent='Watch the planner';bD.textContent='Try again';
+   ovN.textContent=win?'You beat the frontier planner. Nice driving.':'The planner wins this one. It always heads for the nearest unknown edge.'}}
  function scan(){var ox=rob.x,oy=rob.y,ch=false;hits.length=0;
   for(var k=0;k<RAYS;k++){var a=rob.a+k/RAYS*6.2832,dx=Math.cos(a),dy=Math.sin(a),dd=0,hx=ox,hy=oy,hit=0;
    while(dd<RANGE){dd+=.3;hx=ox+dx*dd;hy=oy+dy*dd;var cx=hx|0,cy=hy|0;if(cx<0||cy<0||cx>=C||cy>=Rw)break;var j=id(cx,cy);
@@ -2439,6 +2474,8 @@ if(sl&&d.createElement('canvas').getContext){(function(){
  function blocked(x,y){if(x<1||y<1||x>=C-1||y>=Rw-1)return true;if(M[id(x,y)]!==1)return true;for(var oy=-1;oy<=1;oy++)for(var ox=-1;ox<=1;ox++)if(M[id(x+ox,y+oy)]===2)return true;return false}
  function isFront(j){return M[j]===1&&!tried[j]&&(M[j-1]===0||M[j+1]===0||M[j-C]===0||M[j+C]===0)}
  function hard(x,y){return x<1||y<1||x>=C-1||y>=Rw-1||M[id(x,y)]!==1}
+ /* the real walls stop a hand-driven robot, whether or not they are on the map yet */
+ function free(x,y){for(var oy=-1;oy<=1;oy+=2)for(var ox=-1;ox<=1;ox+=2){var cx=(x+ox*.38)|0,cy=(y+oy*.38)|0;if(cx<1||cy<1||cx>=C-1||cy>=Rw-1||T[id(cx,cy)])return false}return true}
  function bfs(test,loose){var s0=id(rob.x|0,rob.y|0),prev=new Int32Array(C*Rw).fill(-1),q=[s0],h=0;prev[s0]=s0;
   while(h<q.length){var j=q[h++],x=j%C,y=(j/C)|0;if(j!==s0&&test(j)){var p=[];while(prev[j]!==j){p.push([j%C+.5,((j/C)|0)+.5]);j=prev[j]}return p.reverse()}
    /* keep a cell of clearance from walls, but let the robot step out if it has drifted close to one */
@@ -2446,23 +2483,33 @@ if(sl&&d.createElement('canvas').getContext){(function(){
    for(var n=0;n<8;n++){var nx=x+DX[n],ny=y+DY[n];if(bl(nx,ny))continue;if(n>3&&(hard(nx,y)||hard(x,ny)))continue;var k=id(nx,ny);if(prev[k]<0){prev[k]=j;q.push(k)}}}
   return null}
  function plan(){var p=bfs(function(j){return isFront(j)})||bfs(function(j){return isFront(j)},true);if(!p||!p.length){path=[];goal=-1;return false}path=p;var e=p[p.length-1];goal=id(e[0]|0,e[1]|0);mine=false;return true}
- function finish(now){if(done)return;done=true;doneT=now||performance.now();status(true)}
- function step(dt){if(done)return;if(!mine&&known>=total*.95){finish();return}
-  if(!path.length||(!mine&&goal>=0&&!isFront(goal))){if(mine&&!path.length)mine=false;if(!plan()){finish();return}}
+ function finish(now){if(done)return;done=true;doneT=now||performance.now();status(true);if(mode==='drive'){keys={};showPanel('end')}}
+ function moved(){var lt=trail[trail.length-1];if(Math.hypot(rob.x-lt[0],rob.y-lt[1])>.35){trail.push([rob.x,rob.y]);if(trail.length>1400)trail.shift()}
+  var lk=kf[kf.length-1];if(Math.hypot(rob.x-lk[0],rob.y-lk[1])>2.6){kf.push([rob.x,rob.y]);var n=kf.length-1;
+   if(n-lastClose>6)for(var i=0;i<n-14;i++){if(Math.hypot(kf[i][0]-rob.x,kf[i][1]-rob.y)<1.9){loops.push([i,n]);lastClose=n;closeT=performance.now();break}}}}
+ function step(dt){if(done||!mode)return;
+  if(mode==='drive'){if(known>=total*GOAL){finish();return}
+   var kx=(keys.f?1:0)-(keys.b?1:0),kt=(keys.r?1:0)-(keys.l?1:0);
+   if(kx||kt){path=[];goal=-1;mine=false;rob.a+=kt*TURN*.5*dt;
+    if(kx){var v=kx*SPD*dt,nx=rob.x+Math.cos(rob.a)*v,ny=rob.y+Math.sin(rob.a)*v;if(free(nx,ny)){rob.x=nx;rob.y=ny}else if(free(nx,rob.y))rob.x=nx;else if(free(rob.x,ny))rob.y=ny}
+    moved();scan();return}
+   if(!path.length)return}
+  else{if(!mine&&known>=total*.95){finish();return}
+   if(!path.length||(!mine&&goal>=0&&!isFront(goal))){if(mine&&!path.length)mine=false;if(!plan()){finish();return}}}
   var tg=path[0],dx=tg[0]-rob.x,dy=tg[1]-rob.y,dist=Math.sqrt(dx*dx+dy*dy);
   if(dist<.3){path.shift();if(!path.length){if(mine){mine=false}else{/* reached a frontier: if the lidar still cannot see past it, stop chasing it */var gx=rob.x|0,gy=rob.y|0;for(var oy=-1;oy<=1;oy++)for(var ox=-1;ox<=1;ox++)tried[id(gx+ox,gy+oy)]=1}goal=-1}return}
-  var want=Math.atan2(dy,dx),da=Math.atan2(Math.sin(want-rob.a),Math.cos(want-rob.a)),turn=16*dt;rob.a+=Math.max(-turn,Math.min(turn,da));
-  var v=Math.abs(da)>.8?0:18*Math.cos(da)*dt;if(v>dist)v=dist;rob.x+=Math.cos(rob.a)*v;rob.y+=Math.sin(rob.a)*v;
-  var lt=trail[trail.length-1];if(Math.hypot(rob.x-lt[0],rob.y-lt[1])>.35){trail.push([rob.x,rob.y]);if(trail.length>1400)trail.shift()}
-  var lk=kf[kf.length-1];if(Math.hypot(rob.x-lk[0],rob.y-lk[1])>2.6){kf.push([rob.x,rob.y]);var n=kf.length-1;
-   if(n-lastClose>6)for(var i=0;i<n-14;i++){if(Math.hypot(kf[i][0]-rob.x,kf[i][1]-rob.y)<1.9){loops.push([i,n]);lastClose=n;closeT=performance.now();break}}}
-  scan()}
- function status(force){if(!st)return;var now=performance.now();if(!force&&now-stT<300)return;stT=now;var pc=Math.min(100,Math.round(known/Math.max(1,total)*100));
-  st.innerHTML=(done?'Room mapped: <b>'+pc+'%</b> in '+Math.round(((doneT||now)-t0)/1000)+' s':(mine?'Driving to your goal · ':'Exploring · ')+'<b>'+pc+'%</b> mapped')+' · '+kf.length+' keyframes · <b>'+loops.length+'</b> loop closure'+(loops.length===1?'':'s')}
+  var want=Math.atan2(dy,dx),da=Math.atan2(Math.sin(want-rob.a),Math.cos(want-rob.a)),turn=TURN*dt;rob.a+=Math.max(-turn,Math.min(turn,da));
+  var v2=Math.abs(da)>.8?0:SPD*Math.cos(da)*dt;if(v2>dist)v2=dist;rob.x+=Math.cos(rob.a)*v2;rob.y+=Math.sin(rob.a)*v2;
+  moved();scan()}
+ function status(force){if(!st)return;var now=performance.now();if(!force&&now-stT<300)return;stT=now;var pc=Math.min(100,Math.round(known/Math.max(1,total)*100)),s=Math.round(((done?doneT:now)-t0)/1000);
+  var lp=' · '+kf.length+' keyframes · <b>'+loops.length+'</b> loop closure'+(loops.length===1?'':'s');
+  if(!mode){st.innerHTML='Lidar off · <b>0%</b> mapped · '+(wait>=1&&!calm()?'starting on its own in <b>'+Math.max(1,Math.ceil(4-wait))+'</b>':'pick how to explore');return}
+  if(mode==='drive'){st.innerHTML=done?'You mapped <b>90%</b> in <b>'+s+' s</b> · planner: <b>'+best+' s</b>':'Your run · <b>'+pc+'%</b> of 90% · <b>'+s+' s</b> · planner: '+best+' s'+lp;return}
+  st.innerHTML=(done?'Room mapped: <b>'+pc+'%</b> in '+s+' s':(mine?'Driving to your goal · ':'Exploring · ')+'<b>'+pc+'%</b> mapped')+lp}
  function size(){var w=+sl.clientWidth;if(!(w>40&&w<6000))return;cs=w<560?8:10;C=Math.floor(w/cs);Rw=w<560?40:42;W=C*cs;H=Rw*cs;
-  cv.width=W*DP;cv.height=H*DP;cv.style.height=H+'px';[mapC,bgC].forEach(function(c){c.width=W*DP;c.height=H*DP});
+  cv.width=W*DP;cv.height=H*DP;cv.style.height=H+'px';if(ov)ov.style.height=H+'px';[mapC,bgC].forEach(function(c){c.width=W*DP;c.height=H*DP});
   bg.setTransform(DP,0,0,DP,0,0);bg.clearRect(0,0,W,H);bg.strokeStyle=col('--ink',.045);bg.lineWidth=1;bg.beginPath();for(var k=-H;k<W;k+=9){bg.moveTo(k,H);bg.lineTo(k+H,0)}bg.stroke();bg.fillStyle=col('--ink',.06);for(var y=2;y<Rw;y+=4)for(var x=2;x<C;x+=4)bg.fillRect(x*cs-.75,y*cs-.75,1.5,1.5);
-  newRoom()}
+  newRoom(false)}
  function drawMap(){mg.setTransform(1,0,0,1,0,0);mg.clearRect(0,0,mapC.width,mapC.height);mg.setTransform(DP,0,0,DP,0,0);
   var j,x,y,n;mg.fillStyle=col('--bg',.92);for(j=0;j<C*Rw;j++)if(M[j])mg.fillRect((j%C)*cs,((j/C)|0)*cs,cs,cs);
   mg.fillStyle=col('--cyan',.075);for(j=0;j<C*Rw;j++)if(M[j]===1)mg.fillRect((j%C)*cs,((j/C)|0)*cs,cs,cs);
@@ -2476,13 +2523,13 @@ if(sl&&d.createElement('canvas').getContext){(function(){
   g.setTransform(DP,0,0,DP,0,0);g.clearRect(0,0,W,H);g.drawImage(bgC,0,0,W,H);g.drawImage(mapC,0,0,W,H);
   var px=function(v){return v*cs},rx=px(rob.x),ry=px(rob.y),i;
   if(trail.length>1){g.strokeStyle=col('--accent2',.55);g.lineWidth=1.5;g.beginPath();g.moveTo(px(trail[0][0]),px(trail[0][1]));for(i=1;i<trail.length;i++)g.lineTo(px(trail[i][0]),px(trail[i][1]));g.lineTo(rx,ry);g.stroke()}
-  if(graph&&kf.length){g.strokeStyle=col('--ink',.22);g.lineWidth=1;g.beginPath();g.moveTo(px(kf[0][0]),px(kf[0][1]));for(i=1;i<kf.length;i++)g.lineTo(px(kf[i][0]),px(kf[i][1]));g.stroke();
+  if(graph&&kf.length&&mode){g.strokeStyle=col('--ink',.22);g.lineWidth=1;g.beginPath();g.moveTo(px(kf[0][0]),px(kf[0][1]));for(i=1;i<kf.length;i++)g.lineTo(px(kf[i][0]),px(kf[i][1]));g.stroke();
    var fresh=now-closeT<1400;g.setLineDash([3,3]);g.lineWidth=1.4;for(i=0;i<loops.length;i++){var a=kf[loops[i][0]],b=kf[loops[i][1]],hot=fresh&&i===loops.length-1;g.strokeStyle=col('--hue3',hot?.95:.5);g.beginPath();g.moveTo(px(a[0]),px(a[1]));g.lineTo(px(b[0]),px(b[1]));g.stroke()}g.setLineDash([]);
    g.fillStyle=col('--cyan',.9);for(i=0;i<kf.length;i++){g.beginPath();g.arc(px(kf[i][0]),px(kf[i][1]),2.2,0,6.284);g.fill()}
    if(fresh&&loops.length){var lb=kf[loops[loops.length-1][1]],lx=px(lb[0]),ly=px(lb[1]);g.globalAlpha=1-(now-closeT)/1400;g.font='600 9.5px '+mono;var tx='LOOP CLOSURE',tw=g.measureText(tx).width+10,bx=Math.min(W-tw-4,Math.max(4,lx-tw/2)),by=ly-26<4?ly+12:ly-26;g.fillStyle=col('--hue3');g.fillRect(bx,by,tw,15);g.fillStyle='#07090D';g.fillText(tx,bx+5,by+10.8);g.globalAlpha=1}}
   if(path.length&&!done){g.strokeStyle=col(mine?'--accent':'--hue3',.75);g.setLineDash([4,4]);g.lineWidth=1.4;g.beginPath();g.moveTo(rx,ry);for(i=0;i<path.length;i++)g.lineTo(px(path[i][0]),px(path[i][1]));g.stroke();g.setLineDash([]);
    var e=path[path.length-1],pr=6+Math.sin(now/180)*2*(calm()?0:1);g.strokeStyle=col(mine?'--accent':'--hue3');g.lineWidth=1.6;g.beginPath();g.arc(px(e[0]),px(e[1]),pr,0,6.284);g.stroke()}
-  if(rays&&!done){if(!calm()){sweep=(sweep+.07)%6.2832;var gr=g.createRadialGradient(rx,ry,0,rx,ry,RANGE*cs);gr.addColorStop(0,col('--cyan',.22));gr.addColorStop(1,col('--cyan',0));g.fillStyle=gr;g.beginPath();g.moveTo(rx,ry);g.arc(rx,ry,RANGE*cs,sweep,sweep+.6);g.closePath();g.fill()}
+  if(rays&&!done&&mode){if(!calm()){sweep=(sweep+.07)%6.2832;var gr=g.createRadialGradient(rx,ry,0,rx,ry,RANGE*cs);gr.addColorStop(0,col('--cyan',.22));gr.addColorStop(1,col('--cyan',0));g.fillStyle=gr;g.beginPath();g.moveTo(rx,ry);g.arc(rx,ry,RANGE*cs,sweep,sweep+.6);g.closePath();g.fill()}
    var rg=g.createRadialGradient(rx,ry,0,rx,ry,RANGE*cs);rg.addColorStop(0,col('--cyan',.32));rg.addColorStop(1,col('--cyan',.02));g.strokeStyle=rg;g.lineWidth=1;g.beginPath();for(i=0;i<hits.length;i+=3){g.moveTo(rx,ry);g.lineTo(px(hits[i]),px(hits[i+1]))}g.stroke();
    g.fillStyle=col('--accent2');g.shadowColor=col('--accent2');g.shadowBlur=6;for(i=0;i<hits.length;i+=3)if(hits[i+2])g.fillRect(px(hits[i])-1.3,px(hits[i+1])-1.3,2.6,2.6);g.shadowBlur=0}
   /* a small differential-drive AMR: body, two wheels, a lidar puck and a heading wedge */
@@ -2490,7 +2537,7 @@ if(sl&&d.createElement('canvas').getContext){(function(){
   g.fillStyle=col('--ink',.85);g.fillRect(-rr*.55,-rr-1.5,rr*1.1,3);g.fillRect(-rr*.55,rr-1.5,rr*1.1,3);
   g.fillStyle=col('--bg');g.strokeStyle=col('--accent');g.lineWidth=2;g.beginPath();if(g.roundRect)g.roundRect(-rr,-rr*.82,rr*2,rr*1.64,rr*.45);else g.rect(-rr,-rr*.82,rr*2,rr*1.64);g.fill();g.stroke();g.shadowBlur=0;
   g.fillStyle=col('--accent');g.beginPath();g.moveTo(rr*.95,0);g.lineTo(rr*.3,-rr*.42);g.lineTo(rr*.3,rr*.42);g.closePath();g.fill();
-  g.fillStyle=col('--cyan');g.beginPath();g.arc(-rr*.2,0,rr*.3,0,6.284);g.fill();g.restore();
+  g.fillStyle=col(mode?'--cyan':'--ink',mode?1:.35);g.beginPath();g.arc(-rr*.2,0,rr*.3,0,6.284);g.fill();g.restore();
   g.font='500 8.5px '+mono;var lgx=8,lgy=H-12;g.fillStyle='rgba(5,7,11,.72)';g.fillRect(lgx-4,lgy-12,phone?178:212,18);
   g.fillStyle=col('--cyan',.5);g.fillRect(lgx,lgy-7,7,7);g.fillStyle=col('--accent');g.fillRect(lgx+44,lgy-7,7,7);g.fillStyle=col('--hue3');g.fillRect(lgx+(phone?100:108),lgy-6,4,4);
   g.fillStyle='rgba(225,240,244,.8)';g.fillText('FREE',lgx+11,lgy);g.fillText('WALL',lgx+55,lgy);g.fillText('FRONTIER',lgx+(phone?108:116),lgy);
@@ -2498,25 +2545,35 @@ if(sl&&d.createElement('canvas').getContext){(function(){
   status(false)}
  function frame(now){raf=0;var dt=last?Math.min((now-last)/1000,.05):.016;last=now;
   if(!paused&&!done)step(dt);
-  if(done&&now-doneT>3800&&!paused&&inView){newRoom();return}
+  if(done&&mode==='auto'&&!calm()&&now-doneT>3800&&!paused&&inView){newRoom(true);return}
   draw(now);
-  if(inView&&!d.hidden&&(!paused||now-closeT<1400))raf=requestAnimationFrame(frame);else last=0}
- function kick(){if(!raf&&!calm())raf=requestAnimationFrame(frame);else if(calm())draw(performance.now())}
- sl.querySelector('.plan-ui').addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');if(!b)return;var k=b.getAttribute('data-s');
-  if(k==='new'){if(!started){started=true;size()}else newRoom()}
+  if(mode&&inView&&!d.hidden&&(!done||now-doneT<1500||(mode==='auto'&&!calm()))&&(!paused||now-closeT<1400))raf=requestAnimationFrame(frame);else last=0}
+ function kick(){if(raf||!W)return;if(mode&&inView&&!d.hidden)raf=requestAnimationFrame(frame);else draw(performance.now())}
+ sl.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button[data-s]');if(!b)return;var k=b.getAttribute('data-s');
+  if(k==='auto'||k==='drive')go(k);
+  else if(k==='new'){touched=true;if(!C)size();else newRoom(false)}
   else if(k==='pause'){paused=!paused;b.setAttribute('aria-pressed',paused?'true':'false');b.textContent=paused?'Resume':'Pause';last=0;kick()}
   else if(k==='rays'){rays=!rays;b.setAttribute('aria-pressed',rays?'true':'false');kick()}
   else if(k==='graph'){graph=!graph;b.setAttribute('aria-pressed',graph?'true':'false');kick()}});
- cv.addEventListener('click',function(e){if(!M)return;var r=cv.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/cs),y=Math.floor((e.clientY-r.top)/cs);if(x<1||y<1||x>=C-1||y>=Rw-1)return;
-  var tgt=-1,best=1e9;for(var oy=-2;oy<=2;oy++)for(var ox=-2;ox<=2;ox++){var xx=x+ox,yy=y+oy;if(!blocked(xx,yy)){var dd=ox*ox+oy*oy;if(dd<best){best=dd;tgt=id(xx,yy)}}}
+ cv.addEventListener('click',function(e){if(!M||!mode)return;var r=cv.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/cs),y=Math.floor((e.clientY-r.top)/cs);if(x<1||y<1||x>=C-1||y>=Rw-1)return;
+  var tgt=-1,best2=1e9;for(var oy=-2;oy<=2;oy++)for(var ox=-2;ox<=2;ox++){var xx=x+ox,yy=y+oy;if(!blocked(xx,yy)){var dd=ox*ox+oy*oy;if(dd<best2){best2=dd;tgt=id(xx,yy)}}}
   if(tgt<0){if(st)st.innerHTML='That spot is not mapped yet. Pick a lighter, mapped cell.';stT=performance.now()+1500;return}
   var p=bfs(function(j){return j===tgt});if(!p){if(st)st.innerHTML='The robot cannot reach that spot from here.';stT=performance.now()+1500;return}
-  path=p;goal=tgt;mine=true;if(done){done=false;t0=performance.now()-1}if(calm()){var gd=0;while(path.length&&gd++<3000)step(.06);mine=false;draw(performance.now())}else kick()});
+  path=p;goal=tgt;mine=true;if(done&&mode==='auto'){done=false;t0=performance.now()-1}kick()});
+ /* hand driving: arrow keys or WASD while the map has focus */
+ var KM={ArrowUp:'f',w:'f',W:'f',ArrowDown:'b',s:'b',S:'b',ArrowLeft:'l',a:'l',A:'l',ArrowRight:'r',d:'r',D:'r'};
+ cv.addEventListener('keydown',function(e){var k=KM[e.key];if(!k||mode!=='drive'||done||e.ctrlKey||e.metaKey||e.altKey)return;e.preventDefault();e.stopPropagation();keys[k]=1;kick()});
+ cv.addEventListener('keyup',function(e){var k=KM[e.key];if(k){delete keys[k];e.stopPropagation()}});
+ cv.addEventListener('blur',function(){keys={}});
  var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){var nc=Math.floor(sl.clientWidth/(sl.clientWidth<560?8:10));if(nc!==C)size()},200)});
  d.addEventListener('visibilitychange',function(){if(!d.hidden)kick()});
- /* start the run only once the card is properly on screen, so the robot is seen starting blind */
- if('IntersectionObserver' in window)new IntersectionObserver(function(es){var e=es[0];inView=e.isIntersecting;if(inView&&!started&&e.intersectionRatio>=.3){started=true;size()}else if(inView&&started)kick()},{threshold:[0,.3,.6]}).observe(sl);else{inView=true;started=true;size()}
- window.gaSlam=function(){if(!started){started=true;size()}else newRoom()};
+ /* nothing moves until someone presses a button, or the whole card has sat on screen for a few seconds;
+    then a short countdown shows in the status line, so a visitor always sees the robot start blind */
+ if('IntersectionObserver' in window)new IntersectionObserver(function(es){var e=es[0];inView=e.isIntersecting;ratio=e.intersectionRatio;if(inView&&!started){started=true;size()}else if(inView)kick()},{threshold:[0,.25,.5,.75,.9,1],rootMargin:'200px 0px 0px 0px'}).observe(sl);else{inView=true;ratio=1;started=true;size()}
+ setInterval(function(){if(mode||touched||!started||calm()||d.hidden){wait=0;return}
+  var r=cv.getBoundingClientRect(),vh=innerHeight||1,vis=Math.max(0,Math.min(r.bottom,vh)-Math.max(r.top,0))/Math.max(1,r.height);
+  if(vis>=.85){wait+=.25;status(true);if(wait>=4)go('auto')}else if(wait){wait=0;status(true)}},250);
+ window.gaSlam=function(){if(!started){started=true;size()}if(!mode)go('auto');else newRoom(true)};
 })()}
 
 /* 2. a small neural network under the toolkit: tools on the left, what I build with them on the right.
