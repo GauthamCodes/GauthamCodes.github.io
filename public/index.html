@@ -618,6 +618,7 @@ code{font-family:var(--mono);font-size:.9em;background:var(--card2);padding:1px 
 @media (hover:hover) and (pointer:fine){.sc:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}}
 .sc .im{aspect-ratio:16/9;background:linear-gradient(135deg,var(--card2),var(--bg2));position:relative;overflow:hidden}
 .sc .im img{width:100%;height:100%;object-fit:cover}
+.sc .im .lbl{position:absolute;left:10px;bottom:10px;z-index:1;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:#fff;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:5px 9px;border-radius:7px;pointer-events:none}
 .sc .bd{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
 .sc h4{margin:0;font-size:19px;letter-spacing:-0.01em;line-height:1.3}
 .sc .hk{margin:0;color:var(--ink2);font-size:14.5px}
@@ -929,7 +930,7 @@ footer{max-width:1160px;margin:0 auto;padding:40px 16px 48px;display:flex;justif
   <h3 style="font-size:24px;margin:24px 0 18px;letter-spacing:-0.015em">More systems</h3>
   <p class="hint">SWIPE <b>→</b></p>
   <div class="sys">
-    <article class="sc rv" id="rover"><div class="im"><video autoplay muted loop playsinline preload="metadata" poster="/media/v3/rover-reel-poster.jpg" aria-label="The six-wheeled rover driving over dirt, garden pavers and down a slab edge" style="background:#111 url(/media/v3/rover-reel-poster.jpg) center/cover no-repeat;width:100%;height:100%;object-fit:cover;display:block"><source src="/media/v3/rover-reel.mp4" type="video/mp4"><source src="/media/v3/rover-reel.webm" type="video/webm"></video></div><div class="bd">
+    <article class="sc rv" id="rover"><div class="im"><video autoplay muted loop playsinline preload="metadata" poster="/media/v3/rover-reel-poster.jpg" aria-label="The six-wheeled rover driving over dirt, garden pavers and down a slab edge" style="background:#111 url(/media/v3/rover-reel-poster.jpg) center/cover no-repeat;width:100%;height:100%;object-fit:cover;display:block"><source src="/media/v3/rover-reel.mp4" type="video/mp4"><source src="/media/v3/rover-reel.webm" type="video/webm"></video><span class="lbl">DIRT · PAVERS · SLAB EDGES</span></div><div class="bd">
       <span class="tag">HARDWARE · IEEE ICRM 2026</span><h4>Six-wheeled all-terrain rover</h4><p class="hk">A low-cost rocker-bogie with springs in it, taken off the desk and over dirt, pavers and slab edges.</p>
       <details class="spec"><summary>Specs</summary><dl class="sheet"><div><dt>SUSPENSION</dt><dd>Rocker-bogie inspired, spring assisted</dd></div><div><dt>DRIVE</dt><dd>Six geared DC motors, one per wheel</dd></div><div><dt>CONTROL</dt><dd>Raspberry Pi with motor driver boards</dd></div><div><dt>SENSING</dt><dd>Ultrasonic range sensor up front</dd></div><div><dt>TESTED ON</dt><dd>Dirt, garden pavers, slab edges, a doorway threshold</dd></div><div><dt>PAPER</dt><dd>Accepted at IEEE ICRM 2026</dd></div></dl></details>
       <div class="ft"><a class="alink" href="#publication">The paper ↑</a></div></div></article>
@@ -1112,8 +1113,8 @@ footer{max-width:1160px;margin:0 auto;padding:40px 16px 48px;display:flex;justif
   <div class="bench">
     <figure><img src="/media/v3/paamb-fea.jpg" alt="Static stress FEA on a PAAMB part" loading="lazy"><figcaption>PAAMB · FEA RE-RUN UNTIL FoS &gt; 2.6</figcaption></figure>
     <figure><img src="/media/v3/a-hand-cad.jpg" alt="Fusion 360 model of the bionic hand" loading="lazy"><figcaption>BIONIC HAND · FUSION 360</figcaption></figure>
-    <figure><img src="/media/v3/rover-cad.jpg" alt="Side view CAD of the rover's spring-assisted rocker-bogie" loading="lazy"><figcaption>ROVER · ROCKER-BOGIE + SPRINGS</figcaption></figure>
-    <figure><img src="/media/v3/rover-bench.jpg" alt="The six-wheeled rover on the desk with its motors and wiring exposed" loading="lazy"><figcaption>ROVER · SIX MOTORS ON THE BENCH</figcaption></figure>
+    <figure><img src="/media/v3/rover-cad.jpg" alt="Blueprint-style side view of the rover's spring-assisted rocker-bogie CAD" loading="lazy"><figcaption>ROVER · ROCKER-BOGIE + SPRINGS</figcaption></figure>
+    <figure class="t"><img src="/media/v3/rover-bench.jpg" alt="Three-quarter view of the six-wheeled rover on the bench, showing its springs, motors and wiring" loading="lazy"><figcaption>ROVER · SPRINGS + SIX MOTORS</figcaption></figure>
     <figure><img src="/media/v3/paamb-dash.jpg" alt="PAAMB dashboard detecting a defect" loading="lazy"><figcaption>PAAMB · LIVE DEFECT DETECTION</figcaption></figure>
     <figure><img src="/media/v3/coco-teleop.jpg" alt="Teleop terminal" loading="lazy"><figcaption>COCO · TELEOP + COLCON</figcaption></figure>
     <figure><img src="/media/v3/isro-astar.jpg" alt="A* exploration overlay" loading="lazy"><figcaption>ISRO · EVERY CELL A* EXPANDED</figcaption></figure>
