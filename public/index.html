@@ -2516,7 +2516,7 @@ if(sl&&d.createElement('canvas').getContext){(function(){
   else{if(!mine&&known>=total*.95){finish();return}
    if(!path.length||(!mine&&goal>=0&&!isFront(goal))){if(mine&&!path.length)mine=false;if(!plan()){finish();return}}}
   var tg=path[0],dx=tg[0]-rob.x,dy=tg[1]-rob.y,dist=Math.sqrt(dx*dx+dy*dy);
-  if(dist<.3){path.shift();if(!path.length){if(mine){mine=false}else{/* reached a frontier: if the lidar still cannot see past it, stop chasing it */var gx=rob.x|0,gy=rob.y|0;for(var oy=-1;oy<=1;oy++)for(var ox=-1;ox<=1;ox++)tried[id(gx+ox,gy+oy)]=1}goal=-1}return}
+  if(dist<.3){path.shift();if(!path.length){/* reached a frontier, the planner's or a tapped one: if the lidar still cannot see past it, stop chasing it */var gx=rob.x|0,gy=rob.y|0;for(var oy=-1;oy<=1;oy++)for(var ox=-1;ox<=1;ox++)tried[id(gx+ox,gy+oy)]=1;mine=false;goal=-1}return}
   var want=Math.atan2(dy,dx),da=Math.atan2(Math.sin(want-rob.a),Math.cos(want-rob.a)),turn=TURN*dt;rob.a+=Math.max(-turn,Math.min(turn,da));
   var v2=Math.abs(da)>.8?0:SPD*Math.cos(da)*dt;if(v2>dist)v2=dist;rob.x+=Math.cos(rob.a)*v2;rob.y+=Math.sin(rob.a)*v2;
   moved();scan()}
@@ -2578,9 +2578,12 @@ if(sl&&d.createElement('canvas').getContext){(function(){
  cv.addEventListener('click',function(e){if(!M||!mode)return;var r=cv.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/cs),y=Math.floor((e.clientY-r.top)/cs);if(x<0||y<0||x>=C||y>=Rw)return;
   if(done&&mode==='drive')return;
   /* every mapped cell the robot can roll to, walls kept out, narrow gaps allowed */
-  var s0=id(rob.x|0,rob.y|0),seen=new Uint8Array(C*Rw),q=[s0],h=0,tgt=-1,best2=1e9;seen[s0]=1;
+  var s0=id(rob.x|0,rob.y|0),seen=new Uint8Array(C*Rw),q=[s0],h=0,tgt=-1,best2=1e9,ftg=-1,fb=1e9,unk=M[id(x,y)]===0;seen[s0]=1;
+  /* a tap on unmapped floor aims for the mapped edge nearest it, where the lidar can see further, not a dead-end pocket that only happens to be closer */
   while(h<q.length){var j=q[h++],jx=j%C,jy=(j/C)|0,dd=(jx-x)*(jx-x)+(jy-y)*(jy-y)+(blocked(jx,jy)?1.5:0);if(j!==s0&&dd<best2){best2=dd;tgt=j}
+   if(unk&&j!==s0&&(M[j-1]===0||M[j+1]===0||M[j-C]===0||M[j+C]===0)){var fd=dd+(tried[j]?400:0);if(fd<fb){fb=fd;ftg=j}}
    for(var n=0;n<8;n++){var nx=jx+DX[n],ny=jy+DY[n];if(hard(nx,ny))continue;if(n>3&&(hard(nx,jy)||hard(jx,ny)))continue;var k=id(nx,ny);if(!seen[k]){seen[k]=1;q.push(k)}}}
+  if(ftg>=0){tgt=ftg;best2=Math.max(fb,best2)}
   if(tgt<0){if(st)st.innerHTML='Map a little more first, then tap again.';stT=performance.now()+1500;return}
   var p=bfs(function(j){return j===tgt})||bfs(function(j){return j===tgt},true);if(!p||!p.length)return;
   if(best2>2.5&&st){st.innerHTML=M[id(x,y)]===0?'Not mapped yet · heading to the nearest mapped edge':'Heading as close as it can get';stT=performance.now()+1500}
