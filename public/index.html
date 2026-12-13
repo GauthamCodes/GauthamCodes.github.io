@@ -2405,7 +2405,7 @@ var mono=(getComputedStyle(R).getPropertyValue('--mono')||'').trim()||'monospace
 var sl=d.getElementById('slam');
 if(sl&&d.createElement('canvas').getContext){(function(){
  var cv=sl.querySelector('canvas'),g=cv.getContext('2d'),st=sl.querySelector('.slam-st'),DP=Math.min(window.devicePixelRatio||1,2);
- var phone=matchMedia('(max-width: 640px)').matches,RAYS=phone?72:120,RANGE=phone?6:7.5,cs=10,C=0,Rw=0,W=0,H=0;
+ var phone=matchMedia('(max-width: 640px)').matches,RAYS=phone?72:120,RANGE=phone?6:8,cs=10,C=0,Rw=0,W=0,H=0;
  var T,M,tried,rob,path=[],trail=[],kf=[],loops=[],hits=[],front=[],known=0,total=1,done=false,doneT=0,t0=0,goal=-1,mine=false,lastClose=-99,sweep=0,closeT=-1e9;
  var paused=false,rays=true,graph=true,inView=false,raf=0,last=0,seed=7,frames=0,stT=0,dirty=true,started=false;
  var mapC=d.createElement('canvas'),mg=mapC.getContext('2d'),bgC=d.createElement('canvas'),bg=bgC.getContext('2d');
@@ -2451,8 +2451,8 @@ if(sl&&d.createElement('canvas').getContext){(function(){
   if(!path.length||(!mine&&goal>=0&&!isFront(goal))){if(mine&&!path.length)mine=false;if(!plan()){finish();return}}
   var tg=path[0],dx=tg[0]-rob.x,dy=tg[1]-rob.y,dist=Math.sqrt(dx*dx+dy*dy);
   if(dist<.3){path.shift();if(!path.length){if(mine){mine=false}else{/* reached a frontier: if the lidar still cannot see past it, stop chasing it */var gx=rob.x|0,gy=rob.y|0;for(var oy=-1;oy<=1;oy++)for(var ox=-1;ox<=1;ox++)tried[id(gx+ox,gy+oy)]=1}goal=-1}return}
-  var want=Math.atan2(dy,dx),da=Math.atan2(Math.sin(want-rob.a),Math.cos(want-rob.a)),turn=11*dt;rob.a+=Math.max(-turn,Math.min(turn,da));
-  var v=Math.abs(da)>.7?0:12*Math.cos(da)*dt;if(v>dist)v=dist;rob.x+=Math.cos(rob.a)*v;rob.y+=Math.sin(rob.a)*v;
+  var want=Math.atan2(dy,dx),da=Math.atan2(Math.sin(want-rob.a),Math.cos(want-rob.a)),turn=16*dt;rob.a+=Math.max(-turn,Math.min(turn,da));
+  var v=Math.abs(da)>.8?0:18*Math.cos(da)*dt;if(v>dist)v=dist;rob.x+=Math.cos(rob.a)*v;rob.y+=Math.sin(rob.a)*v;
   var lt=trail[trail.length-1];if(Math.hypot(rob.x-lt[0],rob.y-lt[1])>.35){trail.push([rob.x,rob.y]);if(trail.length>1400)trail.shift()}
   var lk=kf[kf.length-1];if(Math.hypot(rob.x-lk[0],rob.y-lk[1])>2.6){kf.push([rob.x,rob.y]);var n=kf.length-1;
    if(n-lastClose>6)for(var i=0;i<n-14;i++){if(Math.hypot(kf[i][0]-rob.x,kf[i][1]-rob.y)<1.9){loops.push([i,n]);lastClose=n;closeT=performance.now();break}}}
@@ -2526,8 +2526,8 @@ if(nn&&d.createElement('canvas').getContext){(function(){
  var cv=nn.querySelector('canvas'),g=cv.getContext('2d'),DP=Math.min(window.devicePixelRatio||1,2),phone=matchMedia('(max-width: 640px)').matches;
  var IN=[['ROS 2',/^ROS 2/,[0,1]],['Nav2',/^Nav2/,[1]],['ros2_control',/^ros2_control/,[0]],['Gazebo',/^Gazebo/,[0,1]],['Python',/^Python/,[0,1,2,3]],['C / C++',/^C \/ C\+\+/,[0,3]],['OpenCV',/^OpenCV/,[2]],['ESP32',/^ESP32/,[3]]];
  var OUT=phone?['Manipulation','Navigation','Perception','Embedded']:['Manipulation','Navigation','Perception','Embedded control'];
- var L=[IN.length,7,6,OUT.length],P=[],W=0,H=0,seed=11,conf=[0,0,0,0],disp=[0,0,0,0],fire=-1,fireT=-1e9,hovO=-1,hovI=-1,inView=false,raf=0,auto=4,lastAuto=0,sparks=[],chips=[],runs=0,lastF=0;
- var pillW=phone?84:116,pillH=phone?20:24,cardW=phone?108:178,cardH=phone?34:40,STEP=340;
+ var L=[IN.length,phone?5:7,phone?4:6,OUT.length],P=[],W=0,H=0,seed=11,conf=[0,0,0,0],disp=[0,0,0,0],fire=-1,fireT=-1e9,hovO=-1,hovI=-1,inView=false,raf=0,auto=4,lastAuto=0,sparks=[],chips=[],runs=0,lastF=0;
+ var pillW=phone?96:116,pillH=phone?20:24,cardW=phone?100:178,cardH=phone?34:40,STEP=340;
  var rnd=function(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
  var w=[];for(var l=0;l<3;l++){w[l]=[];for(var a=0;a<L[l];a++){w[l][a]=[];for(var b=0;b<L[l+1];b++)w[l][a][b]=rnd()*2-1}}
  var outOf=function(h2){return h2%OUT.length};
@@ -2579,7 +2579,7 @@ if(nn&&d.createElement('canvas').getContext){(function(){
    g.fillStyle=col('--bg');g.strokeStyle=v>.05?col(c,.55+.45*v):col('--ink',.25);g.lineWidth=1.5;g.beginPath();g.arc(xy[0],xy[1],phone?5:6,0,6.284);g.fill();g.stroke();
    if(v>.05){g.fillStyle=col(c,.4+.6*v);g.beginPath();g.arc(xy[0],xy[1],(phone?5:6)*.55,0,6.284);g.fill()}}
   /* input pills */
-  g.font=(phone?'500 9.5px ':'500 11px ')+mono;g.textBaseline='middle';g.textAlign='left';
+  g.font=(phone?'500 9px ':'500 11px ')+mono;g.textBaseline='middle';g.textAlign='left';
   for(n=0;n<L[0];n++){var v0=hovO>=0?(traceIn.indexOf(n)>=0?1:0):lvl(0,n,t);if(hovI===n)v0=Math.max(v0,.9);var xy0=P[0][n],px=xy0[0]-pillW,py=xy0[1]-pillH/2;
    if(v0>.05){g.shadowColor=col('--accent',.8);g.shadowBlur=18*v0}
    g.fillStyle=v0>.05?col('--accent',.12*v0+.04):col('--ink',.035);rr(px,py,pillW,pillH,pillH/2);g.fill();g.shadowBlur=0;
@@ -2602,7 +2602,7 @@ if(nn&&d.createElement('canvas').getContext){(function(){
   g.textBaseline='alphabetic';g.font='500 9px '+mono;g.fillStyle=col('--ink',.42);g.textAlign='right';
   var hdr=phone?('pass '+('000'+runs).slice(-4)):('forward pass '+('000'+runs).slice(-4)+' · softmax');g.fillText(hdr,W-14,22);
   g.textAlign='center';g.fillStyle=col('--ink',.36);g.font='500 8.5px '+mono;
-  g.fillText(phone?'TOOLS':'TOOLS · 8',P[0][0][0]-pillW/2,H-10);g.fillText(phone?'H1':'HIDDEN · 7',P[1][0][0],H-10);g.fillText(phone?'H2':'HIDDEN · 6',P[2][0][0],H-10);g.fillText(phone?'BUILD':'WHAT I BUILD · 4',P[3][0][0]+cardW/2,H-10);g.textAlign='left'}
+  g.fillText(phone?'TOOLS':'TOOLS · 8',P[0][0][0]-pillW/2,H-10);g.fillText(phone?'H1':'HIDDEN · '+L[1],P[1][0][0],H-10);g.fillText(phone?'H2':'HIDDEN · '+L[2],P[2][0][0],H-10);g.fillText(phone?'BUILD':'WHAT I BUILD · 4',P[3][0][0]+cardW/2,H-10);g.textAlign='left'}
  function frame(now){raf=0;
   if(hovO<0&&hovI<0&&now-lastAuto>3200){lastAuto=now;auto=(auto+1+Math.floor(rnd()*3))%IN.length;trigger(auto);setChips([auto])}
   if(sparks.length<6&&now-fireT>STEP*4&&rnd()<.12){var l=Math.floor(rnd()*3);sparks.push({l:l,a:Math.floor(rnd()*L[l]),b:Math.floor(rnd()*L[l+1]),t:now,d:900+rnd()*700})}
