@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>(function(){var c={},t=0;window.gaRGB=function(n,a){var now=Date.now();if(now-t>250){c={};t=now}var r=c[n];if(!r){var h=getComputedStyle(document.documentElement).getPropertyValue(n).trim();if(h.charAt(0)==='#'){if(h.length===4)h='#'+h[1]+h[1]+h[2]+h[2]+h[3]+h[3];var x=parseInt(h.slice(1,7),16);r=[x>>16&255,x>>8&255,x&255]}else{var m=h.match(/[\d.]+/g);r=m&&m.length>2?[+m[0],+m[1],+m[2]]:[255,106,43]}c[n]=r}return 'rgba('+(r[0]|0)+','+(r[1]|0)+','+(r[2]|0)+','+(a==null?1:a)+')'}})();try{var qt=(location.search.match(/[?&]theme=([a-z]+)/)||[])[1];if(qt&&/^(ember|aurora|synthwave|plasma|glacier|circuit|flow)$/.test(qt))localStorage.setItem('ga-theme',qt)}catch(e){}</script>
+<script>(function(){var c={},t=0;window.gaRGB=function(n,a){var now=Date.now();if(now-t>90){c={};t=now}var r=c[n];if(!r){var h=getComputedStyle(document.documentElement).getPropertyValue(n).trim();if(h.charAt(0)==='#'){if(h.length===4)h='#'+h[1]+h[1]+h[2]+h[2]+h[3]+h[3];var x=parseInt(h.slice(1,7),16);r=[x>>16&255,x>>8&255,x&255]}else{var m=h.match(/[\d.]+/g);r=m&&m.length>2?[+m[0],+m[1],+m[2]]:[255,106,43]}c[n]=r}return 'rgba('+(r[0]|0)+','+(r[1]|0)+','+(r[2]|0)+','+(a==null?1:a)+')'}})();try{var qt=(location.search.match(/[?&]theme=([a-z]+)/)||[])[1];if(qt&&/^(ember|aurora|synthwave|plasma|glacier|circuit|flow)$/.test(qt))localStorage.setItem('ga-theme',qt)}catch(e){}</script>
 <script>try{var gt=localStorage.getItem('ga-theme');if(gt&&gt!=='ember')document.documentElement.dataset.theme=gt;if(localStorage.getItem('ga-glow')==='0')document.documentElement.classList.add('no-glow');if(localStorage.getItem('ga-reti')==='0')document.documentElement.classList.add('no-reti');['trail','spark','scan'].forEach(function(k){if(localStorage.getItem('ga-'+k)==='0')document.documentElement.classList.add('no-'+k)});if(localStorage.getItem('ga-calm')==='1')document.documentElement.classList.add('calm')}catch(e){}try{var R0=document.documentElement;if(!sessionStorage.getItem('ga-boot')&&localStorage.getItem('ga-boot')!=='0'&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(navigator.connection&&(navigator.connection.saveData||/2g|3g/.test(navigator.connection.effectiveType||'')))){R0.classList.add('boot-pre');setTimeout(function(){R0.classList.remove('boot-pre')},2600)}sessionStorage.setItem('ga-boot','1')}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -132,7 +132,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid col
 .sec::before,.sec>.eyebrow::before,.sec>.h2::after,.cta::before,.grad,.mq{animation-play-state:paused}
 .sec.live::before,.sec.live>.eyebrow::before,.sec.live>.h2::after,.cta.live::before,.live .grad,.grad.live,.marquee.live .mq{animation-play-state:running}
 .menu{-webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important}
-.tag{width:fit-content;max-width:100%}
+.tag{width:fit-content;max-width:100%;line-height:1.55;border-radius:12px}
 .rail-dots{display:none;justify-content:center;gap:6px;margin:2px 0 6px}
 .rail-dots i{width:6px;height:6px;border-radius:99px;background:var(--line);transition:width .35s cubic-bezier(.2,.7,.2,1),background .35s}
 .rail-dots i.on{width:20px;background:var(--accent)}
@@ -376,7 +376,7 @@ html{overflow-x:clip}
         <a href="#work" style="text-decoration:none;padding:14px 24px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#111;font-weight:700;font-size:15px;box-shadow:0 10px 30px -10px var(--accent);">See what I've built →</a>
         <a href="#journey" style="text-decoration:none;padding:14px 24px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px;">My journey</a>
       </div>
-      <div style="margin-top:28px;display:flex;gap:10px 18px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--ink3);letter-spacing:.06em;">
+      <div style="margin-top:28px;display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--ink3);letter-spacing:.06em;">
         <span>📍 BENGALURU</span><a href="https://gauthamcodes.github.io/resume.pdf" style="color:var(--accent);text-decoration:none" target="_blank" rel="noopener">RÉSUMÉ ↗</a>
       </div>
     </div>
@@ -796,7 +796,7 @@ footer{max-width:1160px;margin:0 auto;padding:40px 16px 48px;display:flex;justif
       </div>
     </div>
     <div class="results">
-      <div><b>~5× faster</b><span>A* vs Dijkstra: 1.2 ms vs 6.0 ms</span></div>
+      <div><b>~5× faster</b><span>A* vs Dijkstra: 1.2&nbsp;ms vs 6.0&nbsp;ms</span></div>
       <div><b>0 conflicts</b><span>3 robots, 3 goals, reservation table</span></div>
       <div><b>30 × 30</b><span>Grid with static and moving obstacles</span></div>
     </div>
@@ -1000,7 +1000,7 @@ footer{max-width:1160px;margin:0 auto;padding:40px 16px 48px;display:flex;justif
    <div class="slam-h"><h3>Now let it map a room it has never seen</h3><p>The robot starts blind. Let it explore and its lidar fills in free floor and walls while it drives to the nearest unexplored edge and closes loops like SLAM Toolbox on a real AMR. Or drive it yourself and try to map the room faster than its frontier planner.</p></div>
    <div class="plan slam" id="slam">
      <canvas tabindex="0" role="img" aria-label="A robot explores an unknown room with a lidar and builds an occupancy grid map of free space and walls. When you drive it, the arrow keys or WASD move the robot while this map has focus."></canvas>
-     <div class="slam-go"><p class="slam-go-k">UNKNOWN ROOM · LIDAR OFF</p><p class="slam-go-t">Nothing is mapped yet.</p><div class="slam-go-b"><button type="button" class="go" data-s="auto">Let it explore</button><button type="button" data-s="drive">Drive it yourself</button></div><p class="slam-go-n">Driving? Use the arrow keys or WASD, or click a mapped spot. Map 90% before the planner does.</p></div>
+     <div class="slam-go"><p class="slam-go-k">UNKNOWN ROOM · LIDAR OFF</p><p class="slam-go-t">Nothing is mapped yet.</p><div class="slam-go-b"><button type="button" class="go" data-s="auto">Let it explore</button><button type="button" data-s="drive">Drive it yourself</button></div><p class="slam-go-n">Driving? Use the arrow keys or WASD, or click anywhere on the map. Map 90% before the planner does.</p></div>
      <div class="plan-ui">
        <button type="button" class="go" data-s="new">New room</button><button type="button" class="act" data-s="pause" aria-pressed="false">Pause</button><button type="button" class="act" data-s="rays" aria-pressed="true">Lidar rays</button><button type="button" class="act" data-s="graph" aria-pressed="true">Pose graph</button>
        <span class="plan-st slam-st" aria-live="polite"></span>
@@ -1050,7 +1050,7 @@ footer{max-width:1160px;margin:0 auto;padding:40px 16px 48px;display:flex;justif
   <p class="hint">SWIPE <b>→</b></p>
   <div class="bento" id="now">
     <article class="tile s4 glow">
-      <span class="tag hot">RIGHT NOW · AGILE ROBOTS SE · OCT 2026 –</span>
+      <span class="tag hot">RIGHT NOW · AGILE ROBOTS SE · SINCE OCT 2026</span>
       <h3>Bringing up the Franka Research 3 in simulation</h3>
       <p>Technical intern at Agile Robots, Manyata Tech Park. I'm getting the 7-DOF FR3 moving reliably in a simulated environment as the base for further manipulation work.</p>
       <ul class="bul">
@@ -1474,7 +1474,7 @@ if(top&&d.createElement('canvas').getContext){
       cx.globalAlpha=fade;cx.fillStyle=css('--bg','#07090D');cx.strokeStyle=cy;cx.lineWidth=2;cx.beginPath();cx.arc(pos.x,pos.y,6,0,7);cx.fill();cx.stroke();
       cx.fillStyle=cy;cx.beginPath();cx.arc(pos.x,pos.y,2,0,7);cx.fill();
       cx.globalAlpha=.55*fade;cx.fillStyle=css('--ink3','#848E9A');cx.font='10px '+css('--mono','monospace');
-      cx.fillText('goal ('+goal.i+', '+goal.j+')  '+(moving?'planning…':'reached'),Math.min(gp.x+16,W-150),gp.y-12);
+      cx.fillText('goal ('+goal.i+', '+goal.j+')  '+(moving?'planning…':'reached'),Math.max(6,Math.min(gp.x+16,W-150)),Math.max(14,gp.y-12));
       cx.globalAlpha=1;
       if(!busy&&!ptr){bot=null;goal=null;path=[]}
     }
@@ -1774,14 +1774,15 @@ if(img&&d.createElement('canvas').getContext){(function(){
     var h=pj(hand[0],hand[1],hand[2]),hr=9+Math.sin(t*3)*1.5*(still?0:1);cx.strokeStyle='#fff';cx.beginPath();cx.arc(h[0],h[1],hr,0,6.284);cx.moveTo(h[0]-16,h[1]);cx.lineTo(h[0]-5,h[1]);cx.moveTo(h[0]+5,h[1]);cx.lineTo(h[0]+16,h[1]);cx.moveTo(h[0],h[1]-16);cx.lineTo(h[0],h[1]-5);cx.moveTo(h[0],h[1]+5);cx.lineTo(h[0],h[1]+16);cx.stroke();
     cx.fillStyle='#fff';cx.fillText(hand[3]||'hand',h[0]+12,h[1]-12);cx.globalAlpha=1}
    /* depth legend, and a depth probe under the pointer */
-   cx.font='500 8.5px '+mono;var lg=cx.createLinearGradient(10,0,84,0),lt;
+   /* the key fades out as the split closes over it, so it is never shown cut in half */
+   cx.globalAlpha=Math.max(0,Math.min(1,(sx0-150)/50));cx.font='500 8.5px '+mono;var lg=cx.createLinearGradient(10,0,84,0),lt;
    if(mode===4){stops.forEach(function(s){lg.addColorStop(s[0],'rgb('+s[1]+','+s[2]+','+s[3]+')')});lt='DEPTH 0.4 → 4.0 m'}
    else if(mode===1){IRON.forEach(function(s){lg.addColorStop(s[0],'rgb('+s[1]+','+s[2]+','+s[3]+')')});lt='THERMAL · SIMULATED'}
    else if(mode===3){for(var hq=0;hq<=6;hq++)lg.addColorStop(hq/6,'hsl('+hq*60+',90%,60%)');lt='SURFACE NORMALS'}
    else if(mode===2){[[0,'#FF46A5'],[.33,'#FF46A5'],[.34,'#5AE6FF'],[.66,'#5AE6FF'],[.67,'#7A5AD8'],[1,'#7A5AD8']].forEach(function(s){lg.addColorStop(s[0],s[1])});lt='PERSON · ROBOT · SCENE'}
    else{[[0,'#FF4D6D'],[.5,'#5CE68A'],[1,'#4D8BFF']].forEach(function(s){lg.addColorStop(s[0],s[1])});lt='RGB · TRUE COLOUR'}
-   cx.fillStyle='rgba(5,7,11,.72)';cx.fillRect(6,H-58,122,26);cx.fillStyle=lg;cx.fillRect(10,H-42,74,4);cx.fillStyle='rgba(225,240,244,.8)';cx.fillText(lt,10,H-47);cx.fillText(N.toLocaleString('en')+' pts',90,H-37.5);
-   if(W>=240){cx.fillStyle='rgba(225,240,244,.45)';cx.fillText('/camera/points · 30 Hz',10,H-64)}
+   var nT=N.toLocaleString('en')+' pts',bw2=Math.max(cx.measureText(lt).width,84+cx.measureText(nT).width)+10;/* the key's box grows to fit its words, so the point count never spills out of it */cx.fillStyle='rgba(5,7,11,.72)';cx.fillRect(6,H-58,bw2,26);cx.fillStyle=lg;cx.fillRect(10,H-42,74,4);cx.fillStyle='rgba(225,240,244,.8)';cx.fillText(lt,10,H-47);cx.fillText(nT,90,H-37.5);
+   if(W>=240){cx.fillStyle='rgba(225,240,244,.45)';cx.fillText('/camera/points · 30 Hz',10,H-64)}cx.globalAlpha=1;
    if(fine&&ptr.on&&!drag&&ptr.x<sx0-4){var zz=depth(ptr.x,ptr.y,.3),lab='z '+(.4+zz*3.6).toFixed(2)+' m';cx.strokeStyle='rgba(255,255,255,.8)';cx.lineWidth=1;cx.beginPath();cx.arc(ptr.x,ptr.y,5,0,6.284);cx.stroke();
     cx.font='600 9.5px '+mono;var lw=cx.measureText(lab).width+10,lx=ptr.x+10+lw>sx0?ptr.x-10-lw:ptr.x+10;cx.fillStyle='rgba(5,7,11,.8)';cx.fillRect(lx,ptr.y-22,lw,15);cx.fillStyle='#fff';cx.fillText(lab,lx+5,ptr.y-11.5)}
    cx.restore()}
@@ -1887,7 +1888,7 @@ if(mf&&d.createElement('canvas').getContext){(function(){
    if(W>=560){cx.font='600 10px '+mono;cx.fillStyle=gaRGB('--cyan',.9);cx.fillText('/joint_states',12,22);cx.font='500 10px '+mono;
     for(i=0;i<7;i++){var yb=40+i*16,frac=clamp((J[i]+2.9)/5.8,0,1);cx.fillStyle='rgba(225,236,242,.78)';cx.fillText('J'+(i+1),12,yb);cx.fillStyle='rgba(255,255,255,.16)';cx.fillRect(34,yb-5,64,2);cx.fillStyle=i%2?gaRGB('--cyan'):gaRGB('--accent');cx.fillRect(34+frac*60,yb-7.5,4,6);cx.fillStyle='rgba(225,236,242,.6)';cx.fillText(deg(J[i]),106,yb)}}
    cx.font='500 10px '+mono;cx.fillStyle='rgba(225,236,242,.7)';var eeT='EE  x '+tip[0].toFixed(2)+'  y '+tip[2].toFixed(2)+'  z '+tip[1].toFixed(2)+' m',stT=still?'STATIC POSE':reach<1?'OUT OF REACH · CLOSEST POSE':(ptr.on||Date.now&&now<tapUntil)?'TARGET LOCKED · IK SOLVED':'IDLE · PATROLLING';
-   cx.fillText(eeT,12,H-14);var sw=cx.measureText(stT).width;cx.fillStyle=reach<1?'rgba(255,120,110,.9)':gaRGB('--accent2',.9);cx.fillText(stT,W-12-sw,H-14);cx.globalAlpha=1}
+   var ew=cx.measureText(eeT).width,sw=cx.measureText(stT).width,two=ew+sw+36>W;cx.fillText(eeT,two?(W-ew)/2:12,H-14);cx.fillStyle=reach<1?'rgba(255,120,110,.9)':gaRGB('--accent2',.9);/* on a narrow screen the state goes on its own line above the position, so the two never overlap */cx.fillText(stT,two?(W-sw)/2:W-12-sw,two?H-30:H-14);cx.globalAlpha=1}
   if(!still&&inview&&!d.hidden)raf=requestAnimationFrame(frame)}
  function kick(){if(!raf)raf=requestAnimationFrame(frame)}
  size();var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(size,150)});
@@ -1945,6 +1946,11 @@ d.documentElement.addEventListener('mouseleave',function(){rt.classList.remove('
 <style>
 /* round 5: colour themes (all dark), ambient aurora glow, and more colour across the page */
 :root{--hue3:#9B7BFF;--hue4:#FF6FA8}
+/* smooth colour: the theme colours are registered as real colours, so the browser blends them every frame when a theme changes or the Flow theme moves on */
+@property --accent{syntax:'<color>';inherits:true;initial-value:#FF6A2B}@property --accent2{syntax:'<color>';inherits:true;initial-value:#FFB347}@property --cyan{syntax:'<color>';inherits:true;initial-value:#4FD1C5}@property --hue3{syntax:'<color>';inherits:true;initial-value:#9B7BFF}@property --hue4{syntax:'<color>';inherits:true;initial-value:#FF6FA8}@property --bg{syntax:'<color>';inherits:true;initial-value:#07090D}@property --bg2{syntax:'<color>';inherits:true;initial-value:#0B0E14}@property --card{syntax:'<color>';inherits:true;initial-value:#0F131A}@property --card2{syntax:'<color>';inherits:true;initial-value:#151A23}@property --line{syntax:'<color>';inherits:true;initial-value:#1E2530}
+:root{transition:--accent 1.6s cubic-bezier(.45,0,.2,1),--accent2 1.6s cubic-bezier(.45,0,.2,1),--cyan 1.6s cubic-bezier(.45,0,.2,1),--hue3 1.6s cubic-bezier(.45,0,.2,1),--hue4 1.6s cubic-bezier(.45,0,.2,1),--bg 1.6s cubic-bezier(.45,0,.2,1),--bg2 1.6s cubic-bezier(.45,0,.2,1),--card 1.6s cubic-bezier(.45,0,.2,1),--card2 1.6s cubic-bezier(.45,0,.2,1),--line 1.6s cubic-bezier(.45,0,.2,1)}
+:root.flowing{transition-timing-function:linear}
+@media (prefers-reduced-motion:reduce){:root{transition:none}}
 :root[data-theme=aurora]{--accent:#34E8B0;--accent2:#5CC8FF;--cyan:#A78BFA;--hue3:#F472B6;--hue4:#FDE68A;--bg:#050B12;--bg2:#08111A;--card:#0B1520;--card2:#101C29;--line:#1A2735}
 :root[data-theme=synthwave]{--accent:#FF3D81;--accent2:#FFB703;--cyan:#22D3EE;--hue3:#B45CFF;--hue4:#FF8A3D;--bg:#0A0612;--bg2:#100A1A;--card:#140D20;--card2:#1B1229;--line:#2A1D3A}
 :root[data-theme=plasma]{--accent:#E879F9;--accent2:#A78BFA;--cyan:#4BE3FF;--hue3:#FF8A3D;--hue4:#FDE047;--bg:#09071A;--bg2:#0E0B22;--card:#130F2A;--card2:#191433;--line:#271F45}
@@ -1967,14 +1973,16 @@ body{background:transparent}
 .sec:nth-of-type(4n)>.eyebrow{color:var(--accent2)}.sec:nth-of-type(4n)>.eyebrow::before{background:var(--accent2)}
 .h2{background:linear-gradient(100deg,var(--ink) 0,var(--ink) 34%,color-mix(in srgb,var(--accent2) 70%,var(--ink)) 70%,color-mix(in srgb,var(--hue3) 78%,var(--ink)))!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent}
 .sec>.h2::after{background:linear-gradient(90deg,var(--accent),var(--accent2),var(--hue3),var(--cyan),var(--accent))!important;background-size:300% 100%!important}
-#top h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2),var(--hue3),var(--hue4),var(--accent))!important;background-size:300% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;animation:hsh 9s linear infinite}
+/* only the coloured word shimmers; the hidden screen-reader copy and the per-letter wrappers stay plain, so nothing paints a block over the first letter */
+#top h1>span:not(.h1sr):not(.trk){background:linear-gradient(90deg,var(--accent),var(--accent2),var(--hue3),var(--hue4),var(--accent))!important;background-size:300% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;animation:hsh 9s linear infinite}
 @keyframes hsh{to{background-position:-300% 0}}
+#top h1 .trk .g{background-image:linear-gradient(90deg,var(--accent),var(--accent2),var(--hue3),var(--hue4))}
 .topnav a[href="#top"]>span:first-child{background:linear-gradient(135deg,var(--accent),var(--accent2) 55%,var(--hue3))!important}
 .fx-spot>.spot{background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--accent) 9%,transparent),color-mix(in srgb,var(--hue3) 5%,transparent) 30%,transparent 50%)!important}
 .fx-spot>.spot::after{background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),var(--accent),color-mix(in srgb,var(--hue3) 75%,transparent) 32%,color-mix(in srgb,var(--cyan) 45%,transparent) 52%,transparent 72%)!important}
 ::selection{background:color-mix(in srgb,var(--hue3) 45%,transparent);color:#fff}
 .no-reti .reti{display:none!important}
-@media (prefers-reduced-motion:reduce){.aura i,#top h1 span{animation:none}}
+@media (prefers-reduced-motion:reduce){.aura i,#top h1>span{animation:none}}
 /* theme picker */
 .thm{position:fixed;right:16px;bottom:16px;z-index:40;font-family:var(--mono)}
 .thm-b{position:relative;width:46px;height:46px;border-radius:50%;border:0;padding:0;cursor:pointer;background:conic-gradient(from 0deg,var(--accent),var(--accent2),var(--hue3),var(--cyan),var(--hue4),var(--accent));box-shadow:0 12px 34px -12px color-mix(in srgb,var(--accent) 70%,transparent);display:grid;place-items:center;transition:transform .25s}
@@ -2101,10 +2109,12 @@ html.boot-pre{background:#05070A}
 <script>(function(){
 var d=document,R=d.documentElement,RM=matchMedia('(prefers-reduced-motion: reduce)').matches,FINE=matchMedia('(hover: hover) and (pointer: fine)').matches;
 var ls=function(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
+/* touch screens get touch wording on the skills network */
+var nnc=d.querySelector('.nn-cap');if(nnc&&!FINE)nnc.textContent='SKILLS → CAPABILITIES · TAP A TOOL OR AN OUTPUT';
 var hex=function(h){h=(h||'').trim();if(h.indexOf('rgb')===0){var m=h.match(/[\d.]+/g);return [+m[0],+m[1],+m[2]]}if(h[0]==='#'&&h.length===4)h='#'+h[1]+h[1]+h[2]+h[2]+h[3]+h[3];var n=parseInt(h.slice(1,7),16);return isNaN(n)?[255,106,43]:[n>>16&255,n>>8&255,n&255]};
 var mix=function(a,b,t){return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]};
 var css=function(c,a){return 'rgba('+(c[0]|0)+','+(c[1]|0)+','+(c[2]|0)+','+(a===undefined?1:a)+')'};
-var vars={},vt=-1e9;function V(){var n=performance.now();if(n-vt>400){vt=n;var s=getComputedStyle(R);['--accent','--accent2','--cyan','--hue3','--hue4','--bg','--bg2','--line','--ink3'].forEach(function(k){vars[k]=hex(s.getPropertyValue(k))})}return vars}
+var vars={},vt=-1e9;function V(){var n=performance.now();if(n-vt>120){vt=n;var s=getComputedStyle(R);['--accent','--accent2','--cyan','--hue3','--hue4','--bg','--bg2','--line','--ink3'].forEach(function(k){vars[k]=hex(s.getPropertyValue(k))})}return vars}
 
 /* 1. colour flow: blends smoothly through all six dark palettes */
 var KEYS=['--accent','--accent2','--cyan','--hue3','--hue4','--bg','--bg2','--card','--card2','--line'];
@@ -2114,12 +2124,21 @@ var P=[['#FF6A2B','#FFB347','#4FD1C5','#9B7BFF','#FF6FA8','#07090D','#0B0E14','#
 ['#E879F9','#A78BFA','#4BE3FF','#FF8A3D','#FDE047','#09071A','#0E0B22','#130F2A','#191433','#271F45'],
 ['#38BDF8','#7DD3FC','#2DD4BF','#A78BFA','#F0ABFC','#050A12','#08101B','#0C1623','#111D2D','#1B2A3C'],
 ['#A3E635','#FACC15','#22D3EE','#F472B6','#FB923C','#070A07','#0B100B','#101710','#151F15','#1F2B1F']].map(function(p){return p.map(hex)});
-var SPD={slow:22000,medium:11000,fast:5500},spd=SPD[ls('ga-flow-speed')]?ls('ga-flow-speed'):'medium',ft=0,fl=0,fon=false,t0=performance.now()-Math.random()*60000;
-function flowTick(n){if(!fon)return;fl=requestAnimationFrame(flowTick);var gap=d.hidden?2000:(R.classList.contains('calm')?900:(innerWidth<640?220:110));if(n-ft<gap)return;ft=n;
- var per=SPD[spd],x=((n-t0)/per)%P.length,i=Math.floor(x),f=x-i,e=f<.25?0:(f-.25)/.75;e=e*e*(3-2*e);var a=P[i],b=P[(i+1)%P.length];
- KEYS.forEach(function(k,j){var c=mix(a[j],b[j],e);R.style.setProperty(k,'rgb('+(c[0]|0)+','+(c[1]|0)+','+(c[2]|0)+')')});if(n-mt>1500){mt=n;syncMeta()}}
-function syncFlow(){var on=R.dataset.theme==='flow';if(on===fon)return;fon=on;if(on){ft=0;fl=requestAnimationFrame(flowTick)}else{cancelAnimationFrame(fl);KEYS.forEach(function(k){R.style.removeProperty(k)})}}
-var tm=d.querySelector('meta[name=theme-color]'),mt=0,syncMeta=function(){if(tm)tm.setAttribute('content',getComputedStyle(R).getPropertyValue('--bg').trim()||'#07090D')};new MutationObserver(function(){syncFlow();syncMeta()}).observe(R,{attributes:true,attributeFilter:['data-theme']});syncFlow();syncMeta();
+var SPD={slow:26000,medium:14000,fast:7000},spd=SPD[ls('ga-flow-speed')]?ls('ga-flow-speed'):'medium',ft=-1e9,fl=0,fon=false,t0=performance.now()-Math.random()*60000;
+/* blend in OKLCH, the way eyes see colour, so the in-between shades stay bright instead of passing through grey */
+var lin=function(v){v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)},gam=function(v){v=v<=.0031308?v*12.92:1.055*Math.pow(v,1/2.4)-.055;return Math.max(0,Math.min(255,Math.round(v*255)))};
+var toL=function(c){var r=lin(c[0]),g=lin(c[1]),b=lin(c[2]),l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),s=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b),L=.2104542553*l+.793617785*m-.0040720468*s,A=1.9779984951*l-2.428592205*m+.4505937099*s,B=.0259040371*l+.7827717662*m-.808675766*s;return [L,Math.sqrt(A*A+B*B),Math.atan2(B,A)]};
+var fromL=function(o){var A=o[1]*Math.cos(o[2]),B=o[1]*Math.sin(o[2]),l=o[0]+.3963377774*A+.2158037573*B,m=o[0]-.1055613458*A-.0638541728*B,s=o[0]-.0894841775*A-1.291485548*B;l*=l*l;m*=m*m;s*=s*s;return [gam(4.0767416621*l-3.3077115913*m+.2309699292*s),gam(-1.2684380046*l+2.6097574011*m-.3413193965*s),gam(-.0041960863*l-.7034186147*m+1.707614701*s)]};
+var PL=P.map(function(p){return p.map(toL)});
+var mixL=function(a,b,t){var dh=b[2]-a[2];if(dh>Math.PI)dh-=2*Math.PI;if(dh<-Math.PI)dh+=2*Math.PI;var ca=a[1],cb=b[1];/* a near-grey colour has no real hue, so borrow the other one's */var h=ca<.02?b[2]:cb<.02?a[2]:a[2]+dh*t;return fromL([a[0]+(b[0]-a[0])*t,ca+(cb-ca)*t,h])};
+var boot=true,REG=!!(window.CSS&&CSS.registerProperty&&CSS.supports&&CSS.supports('color','oklch(50% .1 10)'));
+function flowAt(n){var per=SPD[spd],x=((n-t0)/per)%P.length;if(x<0)x+=P.length;var i=Math.floor(x),f=x-i,e=f<.12?0:(f-.12)/.88;e=e*e*e*(e*(e*6-15)+10);var a=PL[i],b=PL[(i+1)%P.length];
+ KEYS.forEach(function(k,j){var c=mixL(a[j],b[j],e);R.style.setProperty(k,'rgb('+c[0]+','+c[1]+','+c[2]+')')})}
+/* with real colour blending the browser fills in every frame between gentle steps; older browsers get small, quick steps instead */
+function flowTick(n){if(!fon)return;fl=requestAnimationFrame(flowTick);var gap=d.hidden?4000:REG?(R.classList.contains('calm')?2400:(innerWidth<640?1400:1000)):(R.classList.contains('calm')?900:(innerWidth<640?220:110));if(n-ft<gap)return;
+ var first=ft<0;ft=n;if(REG&&!first)R.style.transitionDuration=gap+'ms';flowAt(first?n:n+gap);/* on page load the colours start in place; picking Flow later glides into it */if(first&&REG&&boot){R.style.transitionDuration='0s';requestAnimationFrame(function(){R.style.transitionDuration=''})}boot=false;if(n-mt>1500){mt=n;syncMeta()}}
+function syncFlow(){var on=R.dataset.theme==='flow';if(on===fon)return;fon=on;if(on){ft=-1e9;R.classList.add('flowing');fl=requestAnimationFrame(flowTick)}else{cancelAnimationFrame(fl);R.classList.remove('flowing');R.style.transitionDuration='';KEYS.forEach(function(k){R.style.removeProperty(k)})}setTimeout(syncMeta,1800)}
+var tm=d.querySelector('meta[name=theme-color]'),mt=0,syncMeta=function(){if(tm)tm.setAttribute('content',getComputedStyle(R).getPropertyValue('--bg').trim()||'#07090D')};new MutationObserver(function(){syncFlow();syncMeta()}).observe(R,{attributes:true,attributeFilter:['data-theme']});syncFlow();syncMeta();if(!fon)boot=false;
 var sp=d.querySelector('.thm-s');if(sp){[].forEach.call(sp.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.dataset.s===spd?'true':'false');
  b.addEventListener('click',function(){var keep=((performance.now()-t0)/SPD[spd]);spd=b.dataset.s;t0=performance.now()-keep*SPD[spd];ls('ga-flow-speed',spd);[].forEach.call(sp.querySelectorAll('button'),function(o){o.setAttribute('aria-pressed',o===b?'true':'false')})})})}
 
@@ -2242,7 +2261,7 @@ html{scrollbar-color:color-mix(in srgb,var(--accent) 38%,var(--line)) transparen
 .deck button:hover{color:var(--ink);border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
 .deck button[aria-pressed=true]{color:var(--ink);border-color:transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(120deg,var(--accent),var(--hue3),var(--cyan)) border-box;box-shadow:0 10px 26px -14px color-mix(in srgb,var(--accent) 70%,transparent)}
 .deck button[aria-pressed=true] img{filter:none}
-.deck-cap{margin:0;font:500 10px/1.45 var(--mono);letter-spacing:.1em;color:var(--ink3)}
+.deck-cap,.about .deck-cap{margin:0;font:500 10px/1.45 var(--mono);letter-spacing:.1em;color:var(--ink3)}
 .deck-cap::before{content:"\25B8  ";color:var(--accent)}
 @media (max-width:820px){.aph{max-width:300px}}
 @media (max-width:640px){.aph{max-width:250px}.deck button{justify-content:center;padding:4px}.deck img{width:44px;height:44px}
@@ -2388,7 +2407,7 @@ window.gaGoSection=goTo;
 .slam canvas{cursor:crosshair}
 .slam-st b{color:var(--accent2);font-weight:600}
 .slam canvas:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
-.slam-go{position:absolute;left:0;right:0;top:0;height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;text-align:center;background:radial-gradient(60% 70% at 50% 50%,color-mix(in srgb,var(--bg) 80%,transparent),color-mix(in srgb,var(--bg) 30%,transparent))}
+.slam-go{position:absolute;left:0;right:0;top:0;height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;text-align:center;background:radial-gradient(60% 70% at 50% 50%,color-mix(in srgb,var(--bg) 93%,transparent),color-mix(in srgb,var(--bg) 40%,transparent));-webkit-backdrop-filter:blur(1.5px);backdrop-filter:blur(1.5px)}
 .slam-go[hidden]{display:none}
 .slam-go-k{margin:0;font:600 10.5px var(--mono);letter-spacing:.14em;color:var(--accent2)}
 .slam-go-t{margin:0;font-size:clamp(18px,2.2vw,24px);font-weight:600;color:var(--ink)}
@@ -2462,7 +2481,7 @@ if(sl&&d.createElement('canvas').getContext){(function(){
   if(m==='drive'){try{cv.focus({preventScroll:true})}catch(e){}}}
  function showPanel(k){if(!ov)return;if(!k){ov.hidden=true;return}ov.hidden=false;
   if(k==='pre'){ovK.textContent='UNKNOWN ROOM · LIDAR OFF';ovT.textContent='Nothing is mapped yet.';bA.textContent='Let it explore';bD.textContent='Drive it yourself';
-   ovN.textContent=phone?'Driving? Tap a mapped spot to send the robot there. Map 90% before the planner does.':'Driving? Use the arrow keys or WASD, or click a mapped spot. Map 90% before the planner does.'}
+   ovN.textContent=phone?'Driving? Tap anywhere on the map and the robot heads there. Map 90% before the planner does.':'Driving? Use the arrow keys or WASD, or click anywhere on the map. Map 90% before the planner does.'}
   else{var me=Math.round((doneT-t0)/1000),win=me<=best;ovK.textContent='ROOM MAPPED · 90%';ovT.textContent='You: '+me+' s · Planner: '+best+' s';bA.textContent='Watch the planner';bD.textContent='Try again';
    ovN.textContent=win?'You beat the frontier planner. Nice driving.':'The planner wins this one. It always heads for the nearest unknown edge.'}}
  function scan(){var ox=rob.x,oy=rob.y,ch=false;hits.length=0;
@@ -2538,9 +2557,9 @@ if(sl&&d.createElement('canvas').getContext){(function(){
   g.fillStyle=col('--bg');g.strokeStyle=col('--accent');g.lineWidth=2;g.beginPath();if(g.roundRect)g.roundRect(-rr,-rr*.82,rr*2,rr*1.64,rr*.45);else g.rect(-rr,-rr*.82,rr*2,rr*1.64);g.fill();g.stroke();g.shadowBlur=0;
   g.fillStyle=col('--accent');g.beginPath();g.moveTo(rr*.95,0);g.lineTo(rr*.3,-rr*.42);g.lineTo(rr*.3,rr*.42);g.closePath();g.fill();
   g.fillStyle=col(mode?'--cyan':'--ink',mode?1:.35);g.beginPath();g.arc(-rr*.2,0,rr*.3,0,6.284);g.fill();g.restore();
-  g.font='500 8.5px '+mono;var lgx=8,lgy=H-12;g.fillStyle='rgba(5,7,11,.72)';g.fillRect(lgx-4,lgy-12,phone?178:212,18);
+  g.font='500 8.5px '+mono;var lgx=8,lgy=H-12;/* the key steps out of the way when the robot drives under it */g.globalAlpha=rob&&rob.y*cs>H-40&&rob.x*cs<(phone?200:236)?.12:1;g.fillStyle='rgba(5,7,11,.72)';g.fillRect(lgx-4,lgy-12,phone?178:212,18);
   g.fillStyle=col('--cyan',.5);g.fillRect(lgx,lgy-7,7,7);g.fillStyle=col('--accent');g.fillRect(lgx+44,lgy-7,7,7);g.fillStyle=col('--hue3');g.fillRect(lgx+(phone?100:108),lgy-6,4,4);
-  g.fillStyle='rgba(225,240,244,.8)';g.fillText('FREE',lgx+11,lgy);g.fillText('WALL',lgx+55,lgy);g.fillText('FRONTIER',lgx+(phone?108:116),lgy);
+  g.fillStyle='rgba(225,240,244,.8)';g.fillText('FREE',lgx+11,lgy);g.fillText('WALL',lgx+55,lgy);g.fillText('FRONTIER',lgx+(phone?108:116),lgy);g.globalAlpha=1;
   if(!phone){g.fillStyle='rgba(225,240,244,.45)';g.fillText('/map · nav_msgs/OccupancyGrid',W-170,H-8)}
   status(false)}
  function frame(now){raf=0;var dt=last?Math.min((now-last)/1000,.05):.016;last=now;
@@ -2555,10 +2574,16 @@ if(sl&&d.createElement('canvas').getContext){(function(){
   else if(k==='pause'){paused=!paused;b.setAttribute('aria-pressed',paused?'true':'false');b.textContent=paused?'Resume':'Pause';last=0;kick()}
   else if(k==='rays'){rays=!rays;b.setAttribute('aria-pressed',rays?'true':'false');kick()}
   else if(k==='graph'){graph=!graph;b.setAttribute('aria-pressed',graph?'true':'false');kick()}});
- cv.addEventListener('click',function(e){if(!M||!mode)return;var r=cv.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/cs),y=Math.floor((e.clientY-r.top)/cs);if(x<1||y<1||x>=C-1||y>=Rw-1)return;
-  var tgt=-1,best2=1e9;for(var oy=-2;oy<=2;oy++)for(var ox=-2;ox<=2;ox++){var xx=x+ox,yy=y+oy;if(!blocked(xx,yy)){var dd=ox*ox+oy*oy;if(dd<best2){best2=dd;tgt=id(xx,yy)}}}
-  if(tgt<0){if(st)st.innerHTML='That spot is not mapped yet. Pick a lighter, mapped cell.';stT=performance.now()+1500;return}
-  var p=bfs(function(j){return j===tgt});if(!p){if(st)st.innerHTML='The robot cannot reach that spot from here.';stT=performance.now()+1500;return}
+ /* tap or click: send the robot to that spot, or as close to it as the map allows, so a tap never leaves it standing still */
+ cv.addEventListener('click',function(e){if(!M||!mode)return;var r=cv.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/cs),y=Math.floor((e.clientY-r.top)/cs);if(x<0||y<0||x>=C||y>=Rw)return;
+  if(done&&mode==='drive')return;
+  /* every mapped cell the robot can roll to, walls kept out, narrow gaps allowed */
+  var s0=id(rob.x|0,rob.y|0),seen=new Uint8Array(C*Rw),q=[s0],h=0,tgt=-1,best2=1e9;seen[s0]=1;
+  while(h<q.length){var j=q[h++],jx=j%C,jy=(j/C)|0,dd=(jx-x)*(jx-x)+(jy-y)*(jy-y)+(blocked(jx,jy)?1.5:0);if(j!==s0&&dd<best2){best2=dd;tgt=j}
+   for(var n=0;n<8;n++){var nx=jx+DX[n],ny=jy+DY[n];if(hard(nx,ny))continue;if(n>3&&(hard(nx,jy)||hard(jx,ny)))continue;var k=id(nx,ny);if(!seen[k]){seen[k]=1;q.push(k)}}}
+  if(tgt<0){if(st)st.innerHTML='Map a little more first, then tap again.';stT=performance.now()+1500;return}
+  var p=bfs(function(j){return j===tgt})||bfs(function(j){return j===tgt},true);if(!p||!p.length)return;
+  if(best2>2.5&&st){st.innerHTML=M[id(x,y)]===0?'Not mapped yet · heading to the nearest mapped edge':'Heading as close as it can get';stT=performance.now()+1500}
   path=p;goal=tgt;mine=true;if(done&&mode==='auto'){done=false;t0=performance.now()-1}kick()});
  /* hand driving: arrow keys or WASD while the map has focus */
  var KM={ArrowUp:'f',w:'f',W:'f',ArrowDown:'b',s:'b',S:'b',ArrowLeft:'l',a:'l',A:'l',ArrowRight:'r',d:'r',D:'r'};
