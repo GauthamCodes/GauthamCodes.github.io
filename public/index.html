@@ -1378,6 +1378,132 @@ d.querySelectorAll('.sys,.notes,#now,.ttdw,.skills,.bench').forEach(function(r){
 })();
 </script>
 
+<style>/* robotics fx: occupancy-grid planner in the hero, servo-tracking headline, sonar ping */
+.gridcv{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.h1sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.trk .w{display:inline-block;white-space:nowrap}
+.trk .ch{display:inline-block;transform:perspective(520px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .45s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.trk .g{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ping{position:fixed;left:0;top:0;width:0;height:0;z-index:90;pointer-events:none}
+.ping::before,.ping::after{content:"";position:absolute;left:-40px;top:-40px;width:80px;height:80px;border-radius:50%;border:1.5px solid var(--cyan);opacity:0;animation:ping 1.1s cubic-bezier(.2,.6,.3,1) forwards}
+.ping::after{animation-delay:.18s;border-color:color-mix(in srgb,var(--cyan) 60%,transparent)}
+.ping b{position:absolute;left:12px;top:-26px;font:500 10.5px/1 var(--mono);letter-spacing:.06em;color:var(--cyan);white-space:nowrap;background:color-mix(in srgb,var(--bg) 80%,transparent);padding:4px 6px;border-radius:6px;border:1px solid color-mix(in srgb,var(--cyan) 30%,transparent);opacity:0;animation:pingt 1.2s ease forwards}
+@keyframes ping{0%{transform:scale(.1);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+@keyframes pingt{0%{opacity:0;transform:translateY(4px)}15%{opacity:1;transform:none}70%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.gridcv,.ping{display:none}.trk .ch{transform:none;transition:none}}
+</style>
+<script>
+(function(){
+var d=document,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(still)return;
+var fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
+var css=function(n,f){return getComputedStyle(d.documentElement).getPropertyValue(n).trim()||f};
+var skipEl='a,button,input,textarea,select,summary,label,video,iframe,canvas,[role=option],[role=tab],.pal,.menu,.mosaic';
+
+/* 1. hero occupancy grid: the grid lights up around the pointer like a lidar return,
+      and a small robot steps node to node toward it, leaving its planned path behind */
+var top=d.getElementById('top');
+if(top&&d.createElement('canvas').getContext){
+  var cv=d.createElement('canvas');cv.className='gridcv';cv.setAttribute('aria-hidden','true');top.insertBefore(cv,top.children[1]||null);
+  var cx=cv.getContext('2d'),S=56,W=0,H=0,dpr=1,ptr=null,goal=null,bot=null,pos=null,path=[],last=0,raf=0,seen=true,moved=false,fade=0,ac=css('--accent','#FF6A2B'),cy=css('--cyan','#4FD1C5');
+  var size=function(){var r=top.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);kick()};
+  var node=function(x,y){return {i:Math.max(0,Math.min(Math.floor(W/S),Math.round(x/S))),j:Math.max(0,Math.min(Math.floor(H/S),Math.round(y/S)))}};
+  var px=function(n){return {x:n.i*S+.5,y:n.j*S+.5}};
+  var aim=function(x,y){goal=node(x,y);if(!bot){bot={i:goal.i>3?1:Math.floor(W/S)-1,j:1};pos=px(bot);path=[{n:{i:bot.i,j:bot.j},t:performance.now()}]}fade=1;kick()};
+  var frame=function(now){raf=0;if(!seen)return;
+    var was=moved;moved=false;cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);var busy=false;
+    if(ptr){ /* sensor spotlight */
+      var R=fine?210:150,g=cx.createRadialGradient(ptr.x,ptr.y,0,ptr.x,ptr.y,R);
+      g.addColorStop(0,'rgba(79,209,197,.55)');g.addColorStop(1,'rgba(79,209,197,0)');
+      cx.strokeStyle=g;cx.lineWidth=1;cx.beginPath();
+      var x0=Math.floor((ptr.x-R)/S)*S+.5,y0=Math.floor((ptr.y-R)/S)*S+.5;
+      for(var x=x0;x<ptr.x+R;x+=S){cx.moveTo(x,ptr.y-R);cx.lineTo(x,ptr.y+R)}
+      for(var y=y0;y<ptr.y+R;y+=S){cx.moveTo(ptr.x-R,y);cx.lineTo(ptr.x+R,y)}
+      cx.stroke();cx.fillStyle=cy;
+      for(x=x0;x<ptr.x+R;x+=S)for(y=y0;y<ptr.y+R;y+=S){var dd=Math.hypot(x-ptr.x,y-ptr.y);if(dd<R){cx.globalAlpha=Math.pow(1-dd/R,2)*.9;cx.fillRect(x-1.5,y-1.5,3,3)}}
+      cx.globalAlpha=1;
+    }
+    if(bot&&goal){ /* step one grid node at a time, diagonal moves allowed */
+      if(now-last>85&&(bot.i!==goal.i||bot.j!==goal.j)){bot.i+=Math.sign(goal.i-bot.i);bot.j+=Math.sign(goal.j-bot.j);last=now;path.push({n:{i:bot.i,j:bot.j},t:now});if(path.length>40)path.shift()}
+      var tp=px(bot);pos.x+=(tp.x-pos.x)*.3;pos.y+=(tp.y-pos.y)*.3;
+      var moving=bot.i!==goal.i||bot.j!==goal.j||Math.abs(tp.x-pos.x)+Math.abs(tp.y-pos.y)>.5;
+      if(!ptr&&!moving){fade-=.012}else fade=Math.min(1,fade+.08);
+      busy=moving||fade>0;
+      cx.lineCap='round';cx.lineJoin='round';
+      for(var k=1;k<path.length;k++){var a=px(path[k-1].n),b=k===path.length-1?pos:px(path[k].n),age=(now-path[k].t)/2600,al=Math.max(0,1-age)*fade;if(al<=0)continue;busy=true;
+        cx.strokeStyle=ac;cx.globalAlpha=al*.85;cx.lineWidth=2;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke();
+        cx.fillStyle=ac;cx.beginPath();cx.arc(a.x,a.y,2.6,0,7);cx.fill()}
+      var gp=px(goal);cx.globalAlpha=.7*fade;cx.strokeStyle=cy;cx.lineWidth=1.2;cx.setLineDash([3,4]);cx.beginPath();cx.arc(gp.x,gp.y,9,0,7);cx.stroke();cx.setLineDash([]);
+      cx.beginPath();cx.moveTo(gp.x-14,gp.y);cx.lineTo(gp.x-5,gp.y);cx.moveTo(gp.x+5,gp.y);cx.lineTo(gp.x+14,gp.y);cx.moveTo(gp.x,gp.y-14);cx.lineTo(gp.x,gp.y-5);cx.moveTo(gp.x,gp.y+5);cx.lineTo(gp.x,gp.y+14);cx.stroke();
+      cx.globalAlpha=fade;cx.fillStyle=css('--bg','#07090D');cx.strokeStyle=cy;cx.lineWidth=2;cx.beginPath();cx.arc(pos.x,pos.y,6,0,7);cx.fill();cx.stroke();
+      cx.fillStyle=cy;cx.beginPath();cx.arc(pos.x,pos.y,2,0,7);cx.fill();
+      cx.globalAlpha=.55*fade;cx.fillStyle=css('--ink3','#848E9A');cx.font='10px '+css('--mono','monospace');
+      cx.fillText('goal ('+goal.i+', '+goal.j+')  '+(moving?'planning…':'reached'),Math.min(gp.x+16,W-150),gp.y-12);
+      cx.globalAlpha=1;
+      if(!busy&&!ptr){bot=null;goal=null;path=[]}
+    }
+    if(was||busy)raf=requestAnimationFrame(frame);
+  };
+  var kick=function(){if(!raf&&seen)raf=requestAnimationFrame(frame)};
+  var local=function(e){var r=top.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}};
+  if(fine){
+    top.addEventListener('pointermove',function(e){ptr=local(e);moved=true;aim(ptr.x,ptr.y)});
+    top.addEventListener('pointerleave',function(){ptr=null;moved=true;kick()});
+  }else{
+    top.addEventListener('click',function(e){if(e.target.closest(skipEl))return;var p=local(e);aim(p.x,p.y)});
+    /* one short demo run so phones see the planner once */
+    setTimeout(function(){if(!goal&&W){bot={i:1,j:Math.max(1,Math.floor(H/S)-3)};pos=px(bot);path=[{n:{i:bot.i,j:bot.j},t:performance.now()}];goal={i:Math.min(Math.floor(W/S)-1,bot.i+4),j:Math.max(1,bot.j-3)};fade=1;kick()}},1400);
+  }
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting;kick()}).observe(top);
+  addEventListener('resize',size);size();
+}
+
+/* 2. headline letters turn toward the pointer, like servos tracking a target */
+var h=top&&top.querySelector('h1');
+if(h&&fine){
+  var label=h.textContent.replace(/\s+/g,' ').trim(),sr=d.createElement('span');sr.className='h1sr';sr.textContent=label;
+  var box=d.createElement('span');box.className='trk';box.setAttribute('aria-hidden','true');
+  var chars=[];
+  [].slice.call(h.childNodes).forEach(function(n){
+    if(n.nodeName==='BR'){box.appendChild(d.createElement('br'));return}
+    var grad=n.nodeType===1,txt=n.textContent.replace(/\s+/g,' ');if(!txt)return;
+    if(n.nodeType===3){txt=txt.replace(/^\s+/,box.childNodes.length&&box.lastChild.nodeName!=='BR'?' ':'')}
+    txt.split(/( )/).forEach(function(wd){
+      if(wd===' '){box.appendChild(d.createTextNode(' '));return}if(!wd)return;
+      var w=d.createElement('span');w.className='w';
+      for(var i=0;i<wd.length;i++){var c=d.createElement('span');c.className='ch';c.textContent=wd[i];
+        if(grad&&/\S/.test(wd[i])){c.classList.add('g');c.style.backgroundSize=(wd.length*100)+'% 100%';c.style.backgroundPosition=(wd.length>1?i/(wd.length-1)*100:0)+'% 0'}
+        w.appendChild(c);chars.push(c)}
+      box.appendChild(w);
+    });
+  });
+  h.textContent='';h.appendChild(sr);h.appendChild(box);
+  var tq=false,mp=null,hv=true;
+  var turn=function(){tq=false;if(!mp||!hv)return;for(var i=0;i<chars.length;i++){var r=chars[i].getBoundingClientRect(),dx=mp.x-(r.left+r.width/2),dy=mp.y-(r.top+r.height/2),dist=Math.hypot(dx,dy)||1,k=Math.min(1,320/dist)*.6+.4;
+    chars[i].style.setProperty('--ry',(Math.max(-1,Math.min(1,dx/500))*16*k).toFixed(2)+'deg');chars[i].style.setProperty('--rx',(Math.max(-1,Math.min(1,-dy/400))*14*k).toFixed(2)+'deg')}};
+  addEventListener('pointermove',function(e){mp={x:e.clientX,y:e.clientY};if(!tq){tq=true;requestAnimationFrame(turn)}},{passive:true});
+  d.documentElement.addEventListener('mouseleave',function(){mp=null;for(var i=0;i<chars.length;i++){chars[i].style.removeProperty('--rx');chars[i].style.removeProperty('--ry')}});
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){hv=es[0].isIntersecting}).observe(h);
+}
+
+/* 3. sonar ping: a click or tap on empty space sends out an ultrasonic ping and reads the echo
+      from the nearest card, at 100 px to the metre */
+var objs='.tile,.repo,.note,.sc,.cs,.job,.jcard,.stat,.cta,.pub,.lab,.bench figure,.mosaic figure,.ed,.sk';
+var pings=0;
+d.addEventListener('click',function(e){
+  if(e.button!==0||pings>3||d.documentElement.classList.contains('menu-open'))return;
+  var t=e.target;if(!t||!t.closest||t.closest(skipEl))return;
+  var sel=getSelection&&getSelection();if(sel&&String(sel).length)return;
+  var x=e.clientX,y=e.clientY,best=1e9,els=d.querySelectorAll(objs);
+  for(var i=0;i<els.length;i++){var r=els[i].getBoundingClientRect();if(r.bottom<y-600||r.top>y+600||!r.width)continue;
+    var inside=x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom,dd=inside?Math.min(x-r.left,r.right-x,y-r.top,r.bottom-y):Math.hypot(Math.max(r.left-x,0,x-r.right),Math.max(r.top-y,0,y-r.bottom));
+    if(dd<best)best=dd}
+  var p=d.createElement('div');p.className='ping';p.setAttribute('aria-hidden','true');p.style.transform='translate('+x+'px,'+y+'px)';
+  var b=d.createElement('b');b.textContent=best<1e8?'echo '+(best/100).toFixed(2)+' m':'no echo';p.appendChild(b);
+  d.body.appendChild(p);pings++;setTimeout(function(){p.remove();pings--},1300);
+});
+})();
+</script>
 <script>document.addEventListener('keydown',function(e){var p=document.getElementById('pal'),q=document.getElementById('palq');if(e.key==='Escape'&&p&&q&&p.classList.contains('open')&&e.target!==q){q.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))}});</script>
 </body>
 </html>
