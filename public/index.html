@@ -315,15 +315,9 @@ html{overflow-x:clip}
 <style>
 /* round 14: a small illustrated avatar in place of the GA initials */
 .ava{display:inline-block;flex-shrink:0;width:36px;height:36px;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 0 0 1.5px color-mix(in srgb,var(--ink) 16%,transparent),0 6px 16px -6px color-mix(in srgb,var(--accent) 70%,transparent)}
-.ava svg{display:block;width:100%;height:100%}
-.ava .lny{stroke:var(--accent2)}
-.ava .hd{transform-origin:32px 46px;transition:transform .6s cubic-bezier(.3,1.5,.45,1)}
-.ava .ey{transform-box:fill-box;transform-origin:center;animation:avblink 6s infinite}
-.ava .gli{opacity:.4;transition:opacity .3s}
-a:hover>.ava .hd,a:focus-visible>.ava .hd{transform:rotate(-8deg)}
-a:hover>.ava .gli,a:focus-visible>.ava .gli{opacity:.9}
-@keyframes avblink{0%,94%,100%{transform:none}96%{transform:scaleY(.1)}}
-@media (prefers-reduced-motion:reduce){.ava .ey{animation:none}.ava .hd{transition:none}}
+.ava img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.3,1.5,.45,1)}
+a:hover>.ava img,a:focus-visible>.ava img{transform:scale(1.08) rotate(-4deg)}
+@media (prefers-reduced-motion:reduce){.ava img{transition:none}}
 </style>
 </head>
 <body>
@@ -333,7 +327,7 @@ a:hover>.ava .gli,a:focus-visible>.ava .gli{opacity:.9}
   <nav class="topnav" style="position:sticky;top:0;z-index:30;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1160px;margin:0 auto;padding:12px 16px;">
       <a href="#top" style="display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;flex-shrink:0;">
-        <span class="ava" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><path d="M4 66C5 54 15 48.5 32 48.5S59 54 60 66Z" fill="#111216"/><path d="M26 40h12v6.5c0 3-2.7 5.3-6 5.3s-6-2.3-6-5.3Z" fill="#9A5F3F"/><path d="M25 48.6c1.8 2.6 4.2 3.9 7 3.9s5.2-1.3 7-3.9" fill="none" stroke="#2A2B31" stroke-width="1.6"/><path class="lny" d="M26.5 50.5L29.5 66M37.5 50.5L34.5 66" fill="none" stroke-width="2.2" stroke-linecap="round"/><g class="hd"><g transform="translate(32 46) scale(.92) translate(-32 -46)"><ellipse cx="19.6" cy="31.5" rx="3" ry="4.3" fill="#A9694A"/><ellipse cx="44.4" cy="31.5" rx="3" ry="4.3" fill="#A9694A"/><path d="M20 25.5C20 17 25.5 13 32 13s12 4 12 12.5V33c0 8-5.6 13-12 13s-12-5-12-13Z" fill="#B97A56"/><path d="M20.6 35.2c1.2 6.6 5.6 10.8 11.4 10.8s10.2-4.2 11.4-10.8c-2.4 4.2-6.6 5.9-11.4 5.9s-9-1.7-11.4-5.9Z" fill="#000" opacity=".14"/><path d="M18.4 29C16 22 16.6 15 20 11c1-4 5-6.4 8.6-6 2.4-1.8 6.8-1.8 9.4-.2 3.6-.2 7.4 2.6 8.4 6.6 2.2 3.2 2 8.6.2 12.6-.6 2-1 3.6-1.4 5-.6-4-1.8-7.2-3.8-9.2-3.8 1.8-9.8 1.6-13.8-.4-2.8-1-5.2.2-6.4 3-1 2-2 4.2-2.8 6.6Z" fill="#121216"/><path d="M19.6 23.5l.4 7.6 1.6-2.4Z M44.4 23.5l-.4 7.6-1.6-2.4Z" fill="#121216"/><path d="M22.4 12.6c2.6-3.4 7.4-4.8 11.6-3.6M21.2 17.8c2.2-3 6.4-4.6 10.4-4M33.4 8.6c3.6-.4 7.6 1.6 9.6 4.8M36.2 13c3 .6 5.8 2.6 7 5.4" fill="none" stroke="#3A3A46" stroke-width="1.1" stroke-linecap="round"/><path d="M22.6 24.6Q26 22.9 29.6 24.2M34.4 24.2Q38 22.9 41.4 24.6" fill="none" stroke="#121216" stroke-width="1.9" stroke-linecap="round"/><g class="ey" fill="#1A1210"><ellipse cx="26" cy="29.9" rx="1.35" ry="1.5"/><ellipse cx="38" cy="29.9" rx="1.35" ry="1.5"/></g><g fill="rgba(255,255,255,.1)" stroke="#0D0D10" stroke-width="1.8" stroke-linejoin="round"><rect x="21.4" y="25.9" width="9.2" height="7.6" rx="2.2"/><rect x="33.4" y="25.9" width="9.2" height="7.6" rx="2.2"/></g><path d="M30.6 28.6Q32 27.4 33.4 28.6M21.4 28H19M42.6 28H45" fill="none" stroke="#0D0D10" stroke-width="1.6" stroke-linecap="round"/><path class="gli" d="M23.3 31.4l2.6-3.6M35.3 31.4l2.6-3.6" stroke="#fff" stroke-width=".8" stroke-linecap="round"/><path d="M32.2 31.2c-.6 2-.9 3.4-.2 4.4.4.5 1.2.6 1.9.4" fill="none" stroke="#8E553A" stroke-width="1" stroke-linecap="round"/><path d="M28.2 39.2c2 1.5 5.2 1.6 7.8-.6" fill="none" stroke="#5B2C1F" stroke-width="1.4" stroke-linecap="round"/></g></g></svg></span>
+        <span class="ava" aria-hidden="true"><img src="/media/v3/avatar.jpg" alt="" width="36" height="36" decoding="async"></span>
         <span class="navname">Gautham Anil</span>
       </a>
       <button class="menubtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
